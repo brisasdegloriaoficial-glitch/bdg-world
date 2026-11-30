@@ -309,6 +309,14 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         }
+        /* ===== ACCESOS A LA VISTA EN PORTADA Y AL FINAL (29-nov-2026) ===== */
+        .accesos-portada, .accesos-final { display:flex; flex-direction:column; align-items:center; gap:12px; margin:20px auto 0; max-width:640px; }
+        .fila-descargas, .fila-tienda { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; }
+        .boton-descarga { font-size:12.5px; padding:12px 18px; min-width:250px; }
+        .boton-tienda { font-size:13px; padding:12px 18px; min-width:250px; }
+        .boton-compartir { background:none; border:none; color:var(--dorado-claro); font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; padding:4px 8px; }
+        .accesos-final .boton-jugar-principal { margin-bottom:4px; }
+        @media (max-width:700px) { .boton-descarga, .boton-tienda { width:100%; max-width:360px; min-width:0; } }
     </style>
 </head>
 <body>
@@ -357,15 +365,17 @@
                 <a class="hero-como-jugar" href="#sobre-el-juego">¿Cómo se juega?</a>
             </div>
             <p class="hero-gratis">Entra y prueba el juego gratis. No necesitas comprar nada para comenzar.</p>
-            <details class="otras-formas">
-                <summary>Otras formas de jugar y compartir</summary>
-                <div class="otras-formas-contenido">
-                    <a class="boton-secundario" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
-                    <a class="boton-secundario" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
-                    <button id="boton-compartir" class="boton-secundario" onclick="compartirJuego()"><span id="texto-compartir">COMPARTIR JUEGO</span></button>
-                    <a class="boton-secundario" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
+            <div class="accesos-portada">
+                <div class="fila-descargas">
+                    <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
+                    <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
                 </div>
-            </details>
+                <div class="fila-tienda">
+                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
+                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
+                </div>
+                <button id="boton-compartir" class="boton-compartir" onclick="compartirJuego()"><span id="texto-compartir">COMPARTIR JUEGO</span></button>
+            </div>
 
             <div id="aviso-inicio" class="aviso-desliza" aria-label="Desliza hacia abajo">DESLIZA PARA DESCUBRIR<span>&#8595;</span></div>
 
@@ -527,7 +537,7 @@
             if (navigator.share) {
                 navigator.share(datos).catch(function () {});
             } else {
-                copiarTexto(ENLACE_JUEGO, 'texto-compartir', 'ENLACE COPIADO', 'COMPARTIR');
+                copiarTexto(ENLACE_JUEGO, 'texto-compartir', 'ENLACE COPIADO', 'COMPARTIR JUEGO');
             }
         }
         // CORREO: abre el programa de correo y ademas copia la direccion,
@@ -863,6 +873,24 @@
 
         </div>
     </details>
+
+    <section id="jugar-final" class="seccion" style="text-align:center;">
+        <div class="seccion-interior">
+            <span class="antetitulo-seccion">Empieza ya</span>
+            <h2>Entra a la pista</h2>
+            <div class="accesos-final">
+                <button class="boton-dorado boton-jugar-principal" type="button" onclick="window.scrollTo(0,0); mostrarJuego()">JUGAR GRATIS</button>
+                <div class="fila-descargas">
+                    <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
+                    <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
+                </div>
+                <div class="fila-tienda">
+                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
+                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <footer class="pie">
         <div class="pie-interior">
