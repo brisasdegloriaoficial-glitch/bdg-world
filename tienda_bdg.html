@@ -568,9 +568,9 @@
                 <table class="tabla-seg">
                     <tr><td>Pista</td><td>Grama o arena</td></tr>
                     <tr><td>Distancias cortas</td><td>800 m (grama) · 1100 m (arena) · 1200 m (grama)</td></tr>
-                    <tr><td>Distancias medianas</td><td>1600 m (grama) · 1800 m (arena)</td></tr>
-                    <tr><td>Distancias largas</td><td>2000 m (grama) · 2400 m (grama) · 2500 m (arena, 3 vueltas) · 3000 m (grama)</td></tr>
-                    <tr><td>Estilo</td><td>Puntero, mediofondista o rematador</td></tr>
+                    <tr><td>Distancias medianas</td><td>1600 m (grama) · 1700 m (arena) · 1800 m (grama)</td></tr>
+                    <tr><td>Distancias largas</td><td>2000 m (grama) · 2500 m (arena, 3 vueltas) · 3000 m (grama)</td></tr>
+                    <tr><td>Estilo</td><td>Puntero, fondista o rematador</td></tr>
                     <tr><td>Clima</td><td>Seco, lluvia o nieve</td></tr>
                     <tr><td>Condición de pista</td><td>Va con el clima: normal, mojada o con restos de nieve</td></tr>
                     <tr><td>Horario</td><td>Diurno o nocturno</td></tr>
@@ -602,7 +602,7 @@
 
         <section class="grupo-mk"><h4 class="titulo-grupo">II. Competición y desarrollo</h4>
         <div class="punto-mk"><h4><span>6</span>Carreras diarias y cuidados</h4>
-            <p>Cada día tienes carreras gratis que dan puntos y recompensas. Después, tu caballo descansa un día y recupera toda su fuerza, sin gastar nada. <b>¿Quieres seguir disfrutando de las carreras oficiales? Compite, mejora tu caballo y gana skins.</b> O recupéralo al instante:</p>
+            <p>Cada día tienes carreras gratis que dan puntos y recompensas. Después, tu caballo descansa un día y recupera toda su fuerza, sin gastar nada. <b>¿Quieres seguir disfrutando de las carreras oficiales? Compite, mejora tu caballo y gana tu equipo.</b> O recupéralo al instante:</p>
             <table class="tabla-mk">
                 <tr><td>Heno: 10 % de energía</td><td>10 Centi</td></tr>
                 <tr><td>Avena: 20 % de energía</td><td>20 Centi</td></tr>
@@ -616,7 +616,7 @@
                 <tr><td>Trabajo de remate: 10 % de energía + mejor cierre</td><td>20 Centi</td></tr>
                 <tr><td>Trabajo de fondo: 10 % de energía + más aguante</td><td>20 Centi</td></tr>
             </table>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">La energía que recuperas es para correr de más el mismo día: entrenar, practicar o divertirte. <b>Con el entrenamiento tu caballo mejora, sube su valor y se vende mejor en el Marketplace.</b><br><br><b>Puntos:</b> las carreras gratis y las de pago dan puntos y skins; las de pago dan muchos más puntos y más skins. <b>Las recompensas en Gloria son solo de las competencias con recarga o inscripción.</b>
+            <details class="explica"><summary>Ver explicación</summary><div class="nota">La energía que recuperas es para correr de más el mismo día: entrenar, practicar o divertirte. <b>Con el entrenamiento tu caballo mejora, sube su valor y se vende mejor en el Marketplace.</b><br><br><b>Puntos:</b> las carreras gratis y las de pago dan puntos; las de pago dan muchos más puntos. <b>Las recompensas en Gloria son solo de las competencias con recarga o inscripción.</b>
                 <table class="tabla-seg">
                     <tr><td>Puesto</td><td>Gratis · De pago</td></tr>
                     <tr><td>1.º</td><td>10 · 100 puntos</td></tr>
@@ -1247,11 +1247,11 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     function precio(texto) {
         const moneda = texto.includes("Gloria") ? "gloria" : "centi";
-        return '<button class="precio" type="button" data-pronto="Este artículo se vende muy pronto."><img src="' + IMAGENES["moneda_" + moneda] + '" alt="">' + texto + "</button>";
+        return '<button class="precio" type="button" style="filter:grayscale(1);opacity:.6" data-pronto="Este artículo se vende muy pronto."><img src="' + IMAGENES["moneda_" + moneda] + '" alt="">' + texto + "</button>";
     }
     function tarjeta(a, chico) {
         const clases = ["tile", a.liga || "", a.fondo || "", a.ancho ? "ancho" : ""].join(" ");
-        return '<article class="' + clases + '">' + (a.liga ? '<span class="etiqueta">Liga Cobre</span>' : "") +
+        return '<article class="' + clases + '"><span class="etiqueta" style="background:linear-gradient(180deg,#e0413a,#9d1414);color:#fff">MUY PRONTO</span>' +
             '<div class="arte">' + dibujo(a.dibujo, a.liga || "cobre", a.tam || (chico ? 66 : 90)) + "</div>" +
             '<div class="info"><b>' + a.nombre + "</b>" + (a.texto && !chico ? "<small>" + a.texto + "</small>" : "") + precio(a.precio) + "</div></article>";
     }
