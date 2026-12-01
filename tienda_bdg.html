@@ -20,6 +20,8 @@
   Los demás artículos se muestran con su precio y "Muy pronto".
   Ligas del equipo: Cobre, Plata, Oro; Platino y Diamante próximamente.
   Las imágenes de categorías y monedas van metidas dentro de este archivo (IMAGENES, al final).
+  1-dic-2026: EQUIPO DE CARRERA a la venta (látigo, botas, brida, corazón) por equipo completo: Cobre 3, Plata 6, Oro 10,
+  Platino 20, Diamante 30 Gloria. El precio lo pone el cobrador (/comprar-equipo); aquí solo se muestra. 1 Gloria = 1.000 Centi.
 -->
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500;600;700;800&family=Noto+Serif:wght@500&display=swap');
@@ -639,22 +641,22 @@
         </section>
 
         <section class="grupo-mk"><h4 class="titulo-grupo">III. Personalización y monedas</h4>
-        <div class="punto-mk"><h4><span>9</span>Apariencia y servicios</h4>
+        <div class="punto-mk"><h4><span>9</span>Equipo de carrera y servicios</h4>
             <table class="tabla-mk">
-                <tr><td>Skin Cobre</td><td>100 Centi</td></tr>
-                <tr><td>Skin Plata</td><td>200 Centi</td></tr>
-                <tr><td>Skin Oro</td><td>3 Gloria</td></tr>
-                <tr><td>Skin Platino</td><td>8 Gloria</td></tr>
-                <tr><td>Skin Diamante</td><td>20 Gloria</td></tr>
+                <tr><td>Equipo de Cobre (4 piezas)</td><td>3 Gloria</td></tr>
+                <tr><td>Equipo de Plata (4 piezas)</td><td>6 Gloria</td></tr>
+                <tr><td>Equipo de Oro (4 piezas)</td><td>10 Gloria</td></tr>
+                <tr><td>Equipo de Platino (4 piezas)</td><td>20 Gloria</td></tr>
+                <tr><td>Equipo de Diamante (4 piezas)</td><td>30 Gloria</td></tr>
                 <tr><td>Cambio de nombre</td><td>100 Centi</td></tr>
                 <tr><td>Stud propio (nombre y colores)</td><td>500 Centi</td></tr>
             </table>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">Cada skin se usa al llegar a su liga, para que tu caballo y su skin vayan a la par. Las skins se ganan gratis jugando y figurando: mientras más arriba llegas, más skins ganas, y al cierre de cada temporada corta se entregan skins altas como recompensa. También puedes vender tus skins en el Marketplace. Al final de la temporada larga, las skins se pierden junto con los caballos. La apariencia es solo estética: no da ventaja en la carrera.</div></details>
+            <details class="explica"><summary>Ver explicación</summary><div class="nota">El equipo tiene cuatro piezas: el látigo da fuerza y empuje al latigazo; las botas, mejor arranque en la salida y en el remate; la brida, estabilidad en curvas, charcos y nieve; y el corazón hace que la estamina se gaste más lento. Cada metal da una ventaja pequeña: ayuda, pero no decide la carrera. El equipo completo de cada liga se gana gratis al pasar su tramo de niveles. Durante la Beta, el equipo ganado jugando se reinicia al comenzar la Temporada 1; el adquirido con Gloria se respeta.</div></details>
         </div>
 
         <div class="punto-mk"><h4><span>10</span>Las monedas</h4>
             <p><b>Gloria</b> es la moneda que se recarga. <b>Centi</b> es la moneda gratis: la ganas jugando. <b>$BDG</b> es la moneda del ecosistema de IA Power Tech.</p>
-            <div class="nota">1 Gloria = 1 USD = 100 Centi.</div>
+            <div class="nota">1 Gloria = 1 USD = 1.000 Centi. Conversión: 1 Gloria = 1.000 $BDG, sin promesa de precio.</div>
         </div>
 
         </section>
@@ -662,7 +664,7 @@
         <p class="cierre">Brisas de Gloria · Tu habilidad marca la diferencia.</p>
     </section>
 
-    <p class="pie">Los artículos se abren muy pronto. El equipo de cada liga se abre al subir de liga.<br>IA Power Tech · Proyecto BDG · Brisas de Gloria<br><a href="/preguntas_frecuentes.html" style="color:#c5a059;text-decoration:underline;">Preguntas frecuentes</a> · <a href="/terminos_legales.html" style="color:#c5a059;text-decoration:underline;">Términos legales</a></p>
+    <p class="pie">El equipo de carrera ya está a la venta. Los demás artículos se abren muy pronto.<br>IA Power Tech · Proyecto BDG · Brisas de Gloria<br><a href="/preguntas_frecuentes.html" style="color:#c5a059;text-decoration:underline;">Preguntas frecuentes</a> · <a href="/terminos_legales.html" style="color:#c5a059;text-decoration:underline;">Términos legales</a></p>
     <!-- ===== MI STUD (24-nov-2026): nombre, chaquetilla, mantilla, caballos y skins del jugador ===== -->
     <section class="stud marco oculto" id="seccion_stud">
         <h2 class="titulo-mistud"><i></i><span class="foil">MI STUD</span><i></i></h2>
@@ -687,7 +689,7 @@
             </div>
             <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span class="nombre">Gloria</span><b id="saldo_gloria">0</b><button class="mas" type="button" id="mas_gloria" aria-label="Recargar Gloria">+</button></div>
             <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span class="nombre">Centi</span><b id="saldo_centi">0</b><a class="mas" href="/" aria-label="Ganar Centi">+</a></div>
-            <div class="cambio2"><i></i><span>1 Gloria = 1 USD = 100 Centi</span><i></i></div>
+            <div class="cambio2"><i></i><span>1 Gloria = 1 USD = 1.000 Centi</span><i></i></div>
             <button class="boton-grande" type="button" id="boton_obtener_monedas">OBTENER MONEDAS</button>
             <div class="recarga oculto" id="panel_recarga">
                 <input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto a recargar en USDT">
@@ -833,14 +835,19 @@ const DIBUJOS = {
       <rect x="40.6" y="85.4" width="14.8" height="3.8" rx="1.6" fill="{MD}"/>`,
     brida: `
       ${CABEZA_DETALLE}
-      <g fill="none" stroke="#c5a059" stroke-width="2.6" stroke-linecap="round">
+      <g fill="none" stroke="{M}" stroke-width="2.6" stroke-linecap="round">
         <path d="M34 23 C44 38 62 60 79 77"/>
         <path d="M35 25 L48.5 24"/>
         <path d="M34 25 C36 38 40 50 45 59"/>
         <path d="M74.5 49.5 C73 58 70 67 65.5 73"/>
         <path d="M78 81 C62 87 48 85 28 96" stroke="#8a6a2a"/>
       </g>
-      <circle cx="80" cy="78.5" r="3.8" fill="none" stroke="url(#met-plata)" stroke-width="2"/>`,
+      <circle cx="80" cy="78.5" r="3.8" fill="none" stroke="{M}" stroke-width="2"/>`,
+    corazon: `
+      <ellipse cx="48" cy="88" rx="26" ry="3.2" fill="#000" opacity=".3"/>
+      <path d="M48 82 C30 68 14 56 14 38 C14 26 23 18 33 18 C40 18 45 22 48 28 C51 22 56 18 63 18 C73 18 82 26 82 38 C82 56 66 68 48 82 Z" fill="{M}" stroke="{MD}" stroke-width="1.6"/>
+      <path d="M24 38 C24 31 29 26 35 26" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+      <path d="M26 50 H38 L42 42 L48 58 L53 46 H70" fill="none" stroke="{MD}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
     bozal: `
       ${CABEZA_DETALLE}
       <g fill="none" stroke-linecap="round">
@@ -1036,24 +1043,19 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     // ---------- CATEGORÍAS Y ARTÍCULOS (precios aprobados; se venden muy pronto) ----------
     const CATEGORIAS = [
         { clave: "caballos", nombre: "Caballos", imagen: "cat_caballos" },
-        { clave: "jinete", nombre: "Equipo del jinete", imagen: "cat_jinete" },
-        { clave: "equipo_caballo", nombre: "Equipo del caballo", imagen: "cat_equipo" },
+        { clave: "equipo", nombre: "Equipo de carrera", imagen: "cat_jinete" },
         { clave: "comida", nombre: "Comida", imagen: "cat_comida" },
         { clave: "entrenamiento", nombre: "Entrenamiento", imagen: "cat_entrenamiento" },
         { clave: "cuidados", nombre: "Cuidados", imagen: "cat_cuidados" }
     ];
     const ARTICULOS = {
-        jinete: [
-            { dibujo: "latigo", nombre: "Látigo de cobre", precio: "1 Gloria", liga: "cobre", tam: 104 },
-            { dibujo: "casco", nombre: "Casco de cobre", precio: "1 Gloria", liga: "cobre" },
-            { dibujo: "botas", nombre: "Botas de cobre", precio: "1 Gloria", liga: "cobre" },
-            { dibujo: "guantes", nombre: "Guantes de cobre", precio: "50 Centi", liga: "cobre" },
-            { dibujo: "lentes", nombre: "Lentes de carrera", texto: "Cristal ámbar contra el polvo", precio: "50 Centi", ancho: true }
-        ],
-        equipo_caballo: [
-            { dibujo: "silla", nombre: "Silla de cobre", precio: "1.5 Gloria", liga: "cobre" },
-            { dibujo: "brida", nombre: "Brida y riendas", precio: "30 Centi" },
-            { dibujo: "bozal", nombre: "Bozal de color", precio: "20 Centi" }
+        // EQUIPO DE CARRERA: se vende el equipo completo. Precios solo para mostrar: el que cobra es el cobrador.
+        equipo: [
+            { metal: "cobre", nombre: "Equipo de Cobre", precio: 3 },
+            { metal: "plata", nombre: "Equipo de Plata", precio: 6 },
+            { metal: "oro", nombre: "Equipo de Oro", precio: 10 },
+            { metal: "platino", nombre: "Equipo de Platino", precio: 20 },
+            { metal: "diamante", nombre: "Equipo de Diamante", precio: 30 }
         ],
         comida: [
             { dibujo: "avena", nombre: "Avena", texto: "20 % de energía", precio: "20 Centi", fondo: "campo" },
@@ -1087,7 +1089,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     const COLORES_STUD = { principal: "Chaquetilla", secundario: "Segundo color", gorra: "Gorra", mantilla: "Mantilla del caballo" };
     const COLORES_INICIALES = { principal: "#0033A0", secundario: "#FFD100", gorra: "#FFD100", mantilla: "#0033A0", diseno: "banda" };
     const PELAJES = { "alazán": "#9C4A1A", "castaño": "#5E3418", "negro": "#1A1A1A", "tordillo": "#9DA3A8", "bayo": "#C9A060", "blanco": "#EDEBE6" };
-    const PARTES_EQUIPO = { latigo: "Fuete", casco: "Casco", botas: "Botas", guantes: "Guantes", silla: "Silla", lentes: "Lentes" };
+    const PARTES_EQUIPO = { latigo: "Látigo", botas: "Botas", brida: "Brida", corazon: "Corazón" };
     // nombre que ve el jugador de cada skin (el código va en el cobrador: parte_liga)
     const NOMBRE_SKIN = (id) => { const [parte, liga] = id.split("_"); return (PARTES_EQUIPO[parte] || parte) + " de " + (liga || ""); };
 
@@ -1256,11 +1258,16 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     $("secciones").innerHTML = CATEGORIAS.filter((c) => ARTICULOS[c.clave]).map((c) => {
         const chico = ARTICULOS[c.clave].length === 3;
         let html = '<section class="oculto" data-seccion="' + c.clave + '"><div class="cab"><h3 class="foil">' + c.nombre + "</h3><i></i></div>";
-        if (c.clave === "jinete") html += '<div class="pestanas"><span class="on">Liga Cobre</span>' + LIGAS_CERRADAS.map((l) => "<span>" + l.nombre + " 🔒</span>").join("") + "</div>";
+        if (c.clave === "equipo") {
+            html += '<p class="pago" style="margin:0 14px 4px;">Látigo, botas, brida y corazón. Se gana gratis al subir de liga, o lo adquieres aquí. Se pone solo si es mejor que el que tienes.</p>';
+            html += '<div class="rejilla">' + ARTICULOS.equipo.map((e) =>
+                '<article class="tile ' + e.metal + '"><div class="arte" style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;padding:6px;">' +
+                Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, e.metal, 44)).join("") + '</div>' +
+                '<div class="info"><b>' + e.nombre + '</b><small>4 piezas · ventaja pequeña</small>' +
+                '<button class="precio" type="button" data-equipo="' + e.metal + '"><img src="' + IMAGENES.moneda_gloria + '" alt="">' + e.precio + ' Gloria</button></div></article>').join("") + "</div>";
+            return html + "</section>";
+        }
         html += '<div class="rejilla' + (chico ? " tres" : "") + '">' + ARTICULOS[c.clave].map((a) => tarjeta(a, chico)).join("") + "</div>";
-        if (c.clave === "jinete") html += LIGAS_CERRADAS.map((l) =>
-            '<div class="cerrada ' + l.liga + '">' + dibujo("candado", l.liga, 38) + "<div><b>" + l.nombre + "</b><small>" + l.texto + "</small></div>" +
-            '<div class="muestra">' + ["latigo", "casco", "botas", "guantes"].map((n) => dibujo(n, l.liga, 34)).join("") + "</div></div>").join("");
         return html + "</section>";
     }).join("");
 
@@ -1285,6 +1292,33 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (p) { avisoFlotante(p.dataset.pronto); return; }
         const ir = ev.target.closest("[data-ir]");
         if (ir) $("seccion_" + ir.dataset.ir).scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // ---------- comprar equipo de carrera (el precio lo pone el cobrador) ----------
+    document.addEventListener("click", async (ev) => {
+        const b = ev.target.closest("button[data-equipo]");
+        if (!b) return;
+        if (!jugador) {
+            $("pantalla_entrada").classList.remove("oculto");
+            $("pantalla_entrada").scrollIntoView({ behavior: "smooth", block: "center" });
+            avisoFlotante("Entra con tu cuenta del juego para comprar.");
+            return;
+        }
+        b.disabled = true;
+        try {
+            const r = await fetch(BASE_COBRADOR + "/comprar-equipo", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ idToken: await jugador.getIdToken(), metal: b.dataset.equipo })
+            });
+            const d = await r.json();
+            if (!d.ok) throw new Error(d.error || "No se pudo completar la compra.");
+            avisoFlotante("¡Listo! Tu equipo ya está en Mi Stud.");
+            $("saldo_gloria").textContent = Number(d.saldo_gloria || 0).toLocaleString("es", { maximumFractionDigits: 2 });
+            cargarStud();
+        } catch (e) {
+            avisoFlotante(e.message || "No se pudo completar la compra. Intenta de nuevo.");
+        }
+        b.disabled = false;
     });
 
     // ---------- entrada y salida ----------
