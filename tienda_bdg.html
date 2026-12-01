@@ -555,12 +555,12 @@
         <div class="punto-mk"><h4><span>1</span>Caballos del proyecto</h4>
             <p>El proyecto siempre tiene caballos a la venta, de todas las razas. Tú eliges la especialidad de cada uno, le pones el nombre y recibe su número de registro único.</p>
             <table class="tabla-esc">
-                <tr><th>Versatilidad</th><th>Precio</th><th>Pista (de 2)</th><th>Distancias (de 3)</th><th>Estilo (de 3)</th><th>Clima (de 3)</th><th>Horario (de 2)</th></tr>
+                <tr><th>Versatilidad</th><th>Precio</th><th>Pista (de 2)</th><th>Distancias (de 3)</th><th>Estilo (de 4)</th><th>Clima (de 3)</th><th>Horario (de 2)</th></tr>
                 <tr><td>Básica</td><td>10 Gloria</td><td>1 pista</td><td>1 grupo</td><td>1 estilo</td><td>Seco</td><td>1 horario</td></tr>
                 <tr><td>Intermedia</td><td>20 Gloria</td><td>1 pista</td><td>2 grupos vecinos</td><td>1 estilo</td><td>Seco</td><td>1 horario</td></tr>
                 <tr><td>Amplia</td><td>40 Gloria</td><td>Ambas pistas</td><td>2 grupos vecinos</td><td>2 estilos</td><td>2 climas, incluye seco</td><td>Ambos</td></tr>
                 <tr><td>Avanzada</td><td>60 Gloria</td><td>Ambas pistas</td><td>Los 3 grupos</td><td>2 estilos</td><td>2 climas, incluye seco</td><td>Ambos</td></tr>
-                <tr class="tt"><td>Excepcional<small class="tt-sub">Todoterreno</small></td><td>100 Gloria</td><td>Ambas pistas</td><td>Los 3 grupos</td><td>Los 3 estilos</td><td>Los 3 climas</td><td>Ambos</td></tr>
+                <tr class="tt"><td>Excepcional<small class="tt-sub">Todoterreno</small></td><td>100 Gloria</td><td>Ambas pistas</td><td>Los 3 grupos</td><td>Los 4 estilos</td><td>Los 3 climas</td><td>Ambos</td></tr>
                 <tr class="incognita"><td>Imperial</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
             </table>
             <p class="nota-tabla">La condición de pista va con el clima: seco con pista normal, lluvia con pista mojada y nieve con restos de nieve. Dos grupos de distancia van juntos solo si son vecinos: cortas con medianas, o medianas con largas.<br>Recarga Gloria con USDT por la red BSC, el monto que quieras (1 USDT = 1 Gloria), y con tu Gloria compras en el Marketplace.</p>
@@ -570,7 +570,7 @@
                     <tr><td>Distancias cortas</td><td>800 m (grama) · 1100 m (arena) · 1200 m (grama)</td></tr>
                     <tr><td>Distancias medianas</td><td>1600 m (grama) · 1700 m (arena) · 1800 m (grama)</td></tr>
                     <tr><td>Distancias largas</td><td>2000 m (grama) · 2500 m (arena, 3 vueltas) · 3000 m (grama)</td></tr>
-                    <tr><td>Estilo</td><td>Puntero, fondista o rematador</td></tr>
+                    <tr><td>Estilo</td><td>Puntero (toma la punta), acechador (va detrás de los punteros), fondista (va detrás de los acechadores, ritmo constante) o rematador (guarda energía para el final)</td></tr>
                     <tr><td>Clima</td><td>Seco, lluvia o nieve</td></tr>
                     <tr><td>Condición de pista</td><td>Va con el clima: normal, mojada o con restos de nieve</td></tr>
                     <tr><td>Horario</td><td>Diurno o nocturno</td></tr>
@@ -1013,7 +1013,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     const BASE_COBRADOR = DIRECCION_COBRADOR.replace("/crear-cobro", "");
     // ----- TIPOS DE CABALLO (deben ser iguales a los del cobrador) -----
     const OPCIONES = {
-        pista: ["grama", "arena"], distancia: ["cortas", "medianas", "largas"], estilo: ["puntero", "mediofondista", "rematador"],
+        pista: ["grama", "arena"], distancia: ["cortas", "medianas", "largas"], estilo: ["puntero", "acechador", "fondista", "rematador"],
         clima: ["seco", "lluvia", "nieve"], condicion: ["normal", "mojada", "restos de nieve"], horario: ["diurno", "nocturno"]
     };
     const NOMBRE_SEGMENTO = { pista: "Pista", distancia: "Distancias", estilo: "Estilo", clima: "Clima", condicion: "Condición de pista", horario: "Horario" };
@@ -1024,7 +1024,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         plata:    { nombre: "Intermedia",    precio: 20,  pista: { n: 1 }, distancia: { n: 2 }, estilo: { n: 1 }, clima: { fijo: ["seco"] },       condicion: { sigue_clima: true }, horario: { n: 1 } },
         oro:      { nombre: "Amplia",      precio: 40,  pista: { n: 2 }, distancia: { n: 2 }, estilo: { n: 2 }, clima: { n: 2, incluye: "seco" }, condicion: { sigue_clima: true }, horario: { n: 2 } },
         platino:  { nombre: "Avanzada",  precio: 60,  pista: { n: 2 }, distancia: { n: 3 }, estilo: { n: 2 }, clima: { n: 2, incluye: "seco" }, condicion: { sigue_clima: true }, horario: { n: 2 } },
-        diamante: { nombre: "Excepcional", precio: 100, pista: { n: 2 }, distancia: { n: 3 }, estilo: { n: 3 }, clima: { n: 3 },               condicion: { sigue_clima: true }, horario: { n: 2 } }
+        diamante: { nombre: "Excepcional", precio: 100, pista: { n: 2 }, distancia: { n: 3 }, estilo: { n: 4 }, clima: { n: 3 },               condicion: { sigue_clima: true }, horario: { n: 2 } }
     };
     // La condición de pista va con el clima (no se escoge aparte).
     const CONDICION_DEL_CLIMA = { seco: "normal", lluvia: "mojada", nieve: "restos de nieve" };
@@ -1034,7 +1034,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     // "valor" es lo que recibe el cobrador; "nombre" y "estilo" es lo que ve el jugador.
     // Para agregar una raza nueva, se agrega un renglón.
     const RAZAS_A_LA_VENTA = [
-        { valor: "Americano", nombre: "Americano", estilo: "Equilibrado", color: "r-azul", foto: "/BDG_Marketplace_Raza_Americano_Alazan_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
+        { valor: "Americano", nombre: "Americano", estilo: "Acechador", color: "r-azul", foto: "/BDG_Marketplace_Raza_Americano_Alazan_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
         { valor: "Árabe", nombre: "Árabe", estilo: "Fondista", color: "r-verde", foto: "/BDG_Marketplace_Raza_Arabe_Tordo_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
         { valor: "Cuarto de Milla", nombre: "Cuarto de Milla", estilo: "Puntero", color: "r-naranja", foto: "/BDG_Marketplace_Raza_Cuarto_de_Milla_Castano_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
         { valor: "Inglés", nombre: "Patilargo", estilo: "Rematador", color: "r-violeta", foto: "/BDG_Marketplace_Raza_Patilargo_Negro_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" }
