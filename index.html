@@ -131,6 +131,21 @@
         .franja { margin-top: 18px; text-align: center; background: #0b1220; border-left: 3px solid var(--dorado); border-radius: 4px; padding: 10px 14px; font-size: 13px; color: #cbd5e1; }
         .lema { text-align: center; color: var(--dorado); font-family: 'Cinzel', serif; letter-spacing: 1px; margin-top: 26px; }
         .nota-pequena { text-align: center; color: var(--suave); font-size: 12px; margin-top: 10px; }
+        /* ---------- reparto y 8 % del proyecto ---------- */
+        .tabla-reparto { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+        .tabla-reparto td { padding: 6px 8px; border-bottom: 1px solid #22304a; color: #cbd5e1; }
+        .tabla-reparto td:last-child { text-align: right; color: var(--dorado-claro); white-space: nowrap; }
+        .tabla-reparto tr.destacada td { color: var(--dorado-claro); font-weight: 600; }
+        .bloque-proyecto { margin-top: 30px; background: linear-gradient(180deg, #132040 0%, var(--tarjeta) 100%); border: 1px solid var(--borde); border-radius: 8px; padding: 24px 22px; }
+        .bloque-proyecto h3 { font-family: 'Noto Serif', Georgia, serif; font-weight: 500; color: var(--dorado-claro); font-size: 21px; text-align: center; margin-bottom: 8px; }
+        .bloque-proyecto .entrada-proyecto { text-align: center; color: #cbd5e1; font-size: 14px; max-width: 680px; margin: 0 auto 18px; }
+        .barra-proyecto { display: flex; height: 34px; border-radius: 6px; overflow: hidden; border: 1px solid #22304a; }
+        .barra-proyecto span { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #0b0f19; }
+        .leyenda-proyecto { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 16px; }
+        .leyenda-proyecto div { display: flex; align-items: flex-start; gap: 10px; background: #0b1220; border: 1px solid #22304a; border-radius: 6px; padding: 10px 12px; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+        .leyenda-proyecto i { flex: 0 0 14px; height: 14px; border-radius: 3px; margin-top: 2px; }
+        .leyenda-proyecto b { color: var(--dorado-claro); font-weight: 600; }
+        .cierre-proyecto { text-align: center; color: var(--dorado); font-size: 14px; margin-top: 16px; }
         .acceso { text-align: center; margin-top: 26px; }
         .etiqueta { display: inline-block; margin-top: 10px; padding: 3px 8px; border: 1px solid var(--dorado); border-radius: 3px; color: var(--dorado-claro); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
 
@@ -608,11 +623,11 @@
         <div class="seccion-interior">
             <span class="antetitulo-seccion">Tu recorrido</span>
             <h2>Tu camino en Brisas de Gloria</h2>
-            <p class="entrada">Comienza como Amateur, entrena tu caballo, consigue equipo y avanza hacia la categoría Profesional. Cada paso depende de tu dedicación y tu habilidad.</p>
+            <p class="entrada">Comienzas en la Liga Cobre: entrena tu caballo, consigue equipo y asciende de liga. Cada paso depende de tu dedicación y tu habilidad.</p>
             <div class="rejilla tres">
                 <div class="tarjeta">
                     <span class="numero">01</span>
-                    <h3>Juega gratis</h3>
+                    <h3>Juega gratis · Carreras de Honor</h3>
                     <p>Corre, sube de nivel y haz crecer tu caballo.</p>
                     <div class="nota"><p>Corre contra la IA o contra otros jugadores que juegan gratis, por el honor de ganar. Puedes llevar tu caballo por todos los niveles sin recargar.</p></div>
                 </div>
@@ -630,15 +645,15 @@
                 </div>
                 <div class="tarjeta">
                     <span class="numero">04</span>
-                    <h3>En niveles avanzados</h3>
-                    <p>Recarga y compite por recompensas diarias y mensuales.</p>
-                    <div class="nota"><p>Con una recarga de 10 USD compites 10 días. Solo se descuenta 1 USD los días que juegas, y cada día cuentan 15 carreras. Hay recompensa al cierre de cada día y una gran repartición al cerrar la temporada de 4 semanas.</p></div>
+                    <h3>Jornada de Gloria</h3>
+                    <p>En niveles avanzados: 1 USDT por día y compites por recompensas diarias y mensuales.</p>
+                    <div class="nota"><p>Con 1 USDT compites todo el día contra jugadores reales. Cada carrera suma puntos y cuentan 15 por día. Los tres mejores del día reciben su recompensa al cierre, y una parte se acumula para la gran final del mes. Recomendado: 7 USDT a la semana o 10 de una vez.</p></div>
                 </div>
                 <div class="tarjeta">
                     <span class="numero">05</span>
-                    <h3>En los niveles más altos</h3>
-                    <p>Recarga 1 USD por carrera, compite contra jugadores reales y opta a recompensas fijas.</p>
-                    <div class="nota"><p>Cada carrera es independiente y se corre contra jugadores reales. Las recompensas son fijas y se publican antes de la inscripción. Corre todas las que quieras.</p></div>
+                    <h3>Carrera Élite</h3>
+                    <p>En los niveles más altos: 1 USD por carrera contra jugadores reales, con recompensa al terminar.</p>
+                    <div class="nota"><p>Para jugadores avanzados. Cada carrera es independiente, se corre contra jugadores reales y las recompensas para los tres primeros se entregan al terminar. Corre todas las que quieras.</p></div>
                 </div>
                 <div class="tarjeta">
                     <span class="numero">06</span>
@@ -647,7 +662,7 @@
                     <div class="nota"><p>Compra, vende y descubre caballos y artículos dentro del ecosistema BDG.</p></div>
                 </div>
             </div>
-            <div class="franja"><b>Nivel</b> es tu experiencia · <b>Categoría</b>: Amateur o Profesional · <b>Liga</b>: Cobre → Plata → Oro → Platino → Diamante → Meteoro</div>
+            <div class="franja"><b>Ligas</b>: Cobre → Plata → Oro → Platino → Diamante → Meteoro</div>
         </div>
     </section>
 
@@ -658,33 +673,102 @@
             <p class="entrada">Administra la energía, controla el ritmo, elige tu trayectoria y usa cada recurso en el momento adecuado. Compite contra la IA o contra jugadores reales en múltiples distancias.</p>
             <div class="rejilla tres">
                 <div class="tarjeta">
-                    <h3>Carreras Amateur</h3>
-                    <p>Lleva tu caballo desde el primer nivel hasta lo más alto, completamente gratis.</p>
-                    <div class="nota"><p>Contra la IA o contra otros jugadores Amateur, por el honor de ganar. Sube de nivel, entrena y haz crecer tu caballo.</p></div>
+                    <h3>Carreras de Honor</h3>
+                    <p>Tu etapa de aprendizaje: lleva tu caballo desde el primer nivel hasta lo más alto, completamente gratis.</p>
+                    <div class="nota"><p>Contra la IA o contra otros jugadores, por el honor de ganar. Aprende a correr, sube de nivel, entrena y haz crecer tu caballo.</p></div>
                 </div>
                 <div class="tarjeta">
-                    <h3>Competencia por recarga</h3>
+                    <h3>Jornada de Gloria</h3>
                     <p>En niveles avanzados: recompensas diarias y mensuales.</p>
                     <div class="nota"><ul>
-                        <li>Recarga de 10 USD = 10 días de competencia. Se descuenta 1 USD solo los días que juegas.</li>
-                        <li>Cada día de juego cuentan 15 carreras.</li>
-                        <li>Recompensa diaria para los mejores del día y gran repartición al cerrar la temporada de 4 semanas.</li>
-                        <li>Recompensas fijas, publicadas antes de la inscripción.</li>
+                        <li>1 USDT por día de competencia. Recarga libre: diaria, semanal o mensual (recomendado: 7 USDT a la semana o 10 de una vez).</li>
+                        <li>Solo contra jugadores reales. Cada carrera suma puntos y cada día cuentan 15 carreras.</li>
+                        <li>La jornada arranca con un mínimo de 3 jugadores.</li>
                         <li>La recarga no compra victorias: tu habilidad decide.</li>
-                    </ul></div>
+                    </ul>
+                    <table class="tabla-reparto">
+                        <tr><td colspan="2"><b>Reparto de lo recargado en el día</b></td></tr>
+                        <tr><td>1.º del día</td><td>35 %</td></tr>
+                        <tr><td>2.º del día</td><td>10 %</td></tr>
+                        <tr><td>3.º del día</td><td>5 %</td></tr>
+                        <tr class="destacada"><td>Fondo de la gran final del mes</td><td>42 %</td></tr>
+                        <tr><td>Proyecto</td><td>8 %</td></tr>
+                    </table>
+                    <p style="margin-top:8px;">Ejemplo: con 30 jugadores entran 30 USDT. El 1.º recibe 10,50 USDT y 12,60 USDT se suman a la final del mes.</p></div>
                 </div>
                 <div class="tarjeta">
-                    <h3>Carreras de 1 USD</h3>
-                    <p>En los niveles más altos: jugadores reales y recompensas para los tres primeros.</p>
+                    <h3>Carrera Élite</h3>
+                    <p>1 USD por carrera, en los niveles más altos: jugadores reales y recompensas para los tres primeros.</p>
                     <div class="nota"><ul>
-                        <li>Jugadores reales en una sola carrera.</li>
-                        <li>Recompensas fijas, publicadas antes de la inscripción.</li>
+                        <li>Para jugadores avanzados. Jugadores reales en una sola carrera.</li>
+                        <li>La carrera arranca cuando se llena el cupo. Recompensas publicadas antes de la inscripción y entregadas al terminar.</li>
                         <li>Corre todas las carreras que quieras en el día.</li>
-                    </ul></div>
+                    </ul>
+                    <table class="tabla-reparto">
+                        <tr><td colspan="2"><b>Carrera completa: 12 USD</b></td></tr>
+                        <tr><td>1.º lugar</td><td>6 USD</td></tr>
+                        <tr><td>2.º lugar</td><td>3 USD</td></tr>
+                        <tr><td>3.º lugar</td><td>1 USD</td></tr>
+                        <tr class="destacada"><td>Fondo de la gran final del mes</td><td>1 USD</td></tr>
+                        <tr><td>Proyecto</td><td>1 USD</td></tr>
+                    </table></div>
                 </div>
             </div>
+            <div class="franja"><b>Temporada corta</b>: 4 semanas, con la gran final del mes · <b>Temporada larga</b>: 12 temporadas cortas</div>
+
+            <div class="bloque-proyecto" id="ocho-por-ciento">
+                <h3>¿A dónde va el 8 % del proyecto?</h3>
+                <p class="entrada-proyecto">Un juego en línea tiene costos reales todos los días. De cada 100 USDT recargados, 8 van al proyecto y se reparten así:</p>
+                <div class="barra-proyecto">
+                    <span style="width:35%; background:#c5a059;">35 %</span>
+                    <span style="width:25%; background:#e0c27a;">25 %</span>
+                    <span style="width:15%; background:#9fb3c8;">15 %</span>
+                    <span style="width:10%; background:#7c8aa0;">10 %</span>
+                    <span style="width:15%; background:#a33a52; color:#f3e5ab;">15 %</span>
+                </div>
+                <div class="leyenda-proyecto">
+                    <div><i style="background:#c5a059;"></i><span><b>Servidores e infraestructura</b><br>35 % · 2,80 USDT</span></div>
+                    <div><i style="background:#e0c27a;"></i><span><b>Mantenimiento y desarrollo del juego</b><br>25 % · 2,00 USDT</span></div>
+                    <div><i style="background:#9fb3c8;"></i><span><b>Pasarela de recarga y comisiones</b><br>15 % · 1,20 USDT</span></div>
+                    <div><i style="background:#7c8aa0;"></i><span><b>Legal y contable</b><br>10 % · 0,80 USDT</span></div>
+                    <div><i style="background:#a33a52;"></i><span><b>Creadores del proyecto</b><br>15 % · 1,20 USDT</span></div>
+                </div>
+                <p class="cierre-proyecto">El grueso sostiene el juego. A los creadores les queda solo el 15 % de ese 8 %: 1,20 USDT de cada 100.</p>
+            </div>
+
             <p class="lema">EN BRISAS DE GLORIA, TU HABILIDAD MARCA LA DIFERENCIA.</p>
             <p class="nota-pequena">Juego limpio: cualquiera puede jugar; para recibir recompensas hay que ser mayor de edad. Ni el equipo de Brisas de Gloria ni sus familiares compiten por recompensas.</p>
+        </div>
+    </section>
+
+    <section id="cria-nft" class="seccion">
+        <div class="seccion-interior">
+            <span class="antetitulo-seccion">Próximamente · 2027</span>
+            <h2>Cría NFT</h2>
+            <p class="entrada">Al llegar a los niveles más altos, tu caballo pasa a ser NFT. Cuando termina su etapa de competencia no se quema: se retira con su historial y sigue siendo tuyo. Puedes conservarlo o venderlo en el Marketplace.</p>
+            <div class="bloque-proyecto">
+                <h3>Cría, Triple Corona y Copa de Criadores</h3>
+                <div class="nota" style="max-width:720px; margin:0 auto 18px;"><ul>
+                    <li>Aparea dos NFT y obtén una cría por 100 USD. Los padres pueden criar todas las veces que quieras; la cría no se aparea.</li>
+                    <li>La cría nace NFT y compite una temporada larga. Ese año corre la <b>Triple Corona</b> (tres carreras) y, si queda entre los mejores, la <b>Copa de Criadores</b>. Después se retira.</li>
+                </ul></div>
+                <p class="entrada-proyecto">Las recompensas de la Triple Corona y la Copa de Criadores salen de los 100 USD de cada cría:</p>
+                <div class="barra-proyecto">
+                    <span style="width:10%; background:#c5a059;">10 %</span>
+                    <span style="width:10%; background:#d4b26a;">10 %</span>
+                    <span style="width:10%; background:#e0c27a;">10 %</span>
+                    <span style="width:30%; background:#f3e5ab;">30 %</span>
+                    <span style="width:40%; background:#7c8aa0;">40 %</span>
+                </div>
+                <div class="leyenda-proyecto">
+                    <div><i style="background:#c5a059;"></i><span><b>Triple Corona · 1.ª carrera</b><br>10 %</span></div>
+                    <div><i style="background:#d4b26a;"></i><span><b>Triple Corona · 2.ª carrera</b><br>10 %</span></div>
+                    <div><i style="background:#e0c27a;"></i><span><b>Triple Corona · 3.ª carrera</b><br>10 %</span></div>
+                    <div><i style="background:#f3e5ab;"></i><span><b>Copa de Criadores</b><br>30 %</span></div>
+                    <div><i style="background:#7c8aa0;"></i><span><b>Proyecto</b><br>40 %</span></div>
+                </div>
+            </div>
+            <p class="nota-pequena">En desarrollo. Llega con el token $BDG, con fecha prevista para el 1 de junio de 2027.</p>
         </div>
     </section>
 
@@ -832,6 +916,7 @@
                     <span class="tipo">Moneda del ecosistema</span>
                     <h3>$BDG</h3>
                     <p>Arranca como moneda interna y pasará a token cuando cuente con el aval legal correspondiente. Suministro fijo: nunca se crean más, solo se queman. Al convertir, 1 Gloria = 1.000 $BDG; su precio lo fija el mercado.</p>
+                    <p style="margin-top:8px;">Junto con el token llegan los NFT: los caballos y los skins especiales del equipo de carrera. Fecha prevista: 1 de junio de 2027.</p>
                     <span class="etiqueta">Próximamente</span>
                 </div>
             </div>
