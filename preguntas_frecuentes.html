@@ -35,6 +35,11 @@
         details[open] summary::after { content: "–"; }
         details .resp { padding: 0 18px 14px; }
         .grupo { font-family: 'Cinzel', serif; color: var(--dorado); font-size: 16px; letter-spacing: 1px; margin: 22px 0 10px; }
+        /* Reglamento de la Edición Fundadora */
+        .reglamento-fundadora { margin: 4px 0 8px 20px; }
+        .reglamento-fundadora li { margin-bottom: 8px; }
+        .reglamento-fundadora b { color: var(--dorado); }
+        #reglamento-edicion-fundadora { scroll-margin-top: 16px; }
     </style>
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -45,7 +50,7 @@
     <p class="fecha">Toca cada pregunta para ver la respuesta.</p>
 
     <h2 class="grupo">EL JUEGO</h2>
-    <details><summary>¿Qué es Brisas de Gloria?</summary><div class="resp"><p>Un videojuego 3D de carreras de caballos donde gana el que mejor corre. Tú manejas el ritmo, la estamina, el látigo y la línea de carrera, en tiempo real, contra otros caballos y contra otros jugadores.</p></div></details>
+    <details><summary>¿Qué es Brisas de Gloria?</summary><div class="resp"><p>Un videojuego 3D de carreras de caballos. Tú manejas el ritmo, la estamina, el látigo y la línea de carrera, en tiempo real, contra otros caballos y contra otros jugadores.</p></div></details>
     <details><summary>¿Es gratis?</summary><div class="resp"><p>Sí. Puedes jugar gratis todos los días, ganar puntos, subir de nivel y ganar Centi. Recargar es opcional: solo si quieres participar en competencias con recarga o adquirir caballos y artículos con Gloria.</p></div></details>
     <details><summary>¿Dónde lo juego?</summary><div class="resp"><p>En el navegador web, en Android y en PC con Windows. Entra a la <a href='/'>página principal</a> y elige dónde jugar.</p></div></details>
     <details><summary>¿Necesito una cuenta?</summary><div class="resp"><p>Puedes correr sin cuenta. Para el multijugador, las competencias, el Marketplace y Mi Stud necesitas crear una cuenta gratis con tu correo.</p></div></details>
@@ -66,6 +71,21 @@
     <details><summary>¿Qué hay en el Marketplace?</summary><div class="resp"><p>Caballos de distintas razas y especialidades, comida, cuidados, equipo para el caballo y el jinete, y skins. Tu caballo gratis de bienvenida se reclama una sola vez.</p></div></details>
     <details><summary>¿Qué es Mi Stud?</summary><div class="resp"><p>Tu establo: ahí ves tus caballos, tus colores, tu equipo y tus saldos de Gloria y Centi, y desde ahí recargas.</p></div></details>
 
+    <h2 class="grupo">EDICIÓN FUNDADORA</h2>
+    <details id="reglamento-edicion-fundadora"><summary>Reglamento de la Edición Fundadora</summary><div class="resp">
+        <ol class="reglamento-fundadora">
+            <li><b>Cupo limitado:</b> La Edición Fundadora cuenta con un máximo de 400 Caballos Fundadores.</li>
+            <li><b>Inscripción gratuita:</b> Anotarse es gratis. La inscripción registra tu interés, pero no garantiza la asignación de un Caballo Fundador.</li>
+            <li><b>Criterios de asignación:</b> Los Caballos Fundadores se asignan a quienes obtengan más méritos durante la Beta. El mérito principal es la actividad en el juego: quien más juegue tiene prioridad. Los resultados en el reto semanal de habilidad también suman. En caso de empate, tiene prioridad quien se haya inscrito primero.</li>
+            <li><b>Una sola inscripción:</b> Se permite una sola inscripción por persona y por correo electrónico. Las inscripciones duplicadas podrán ser anuladas.</li>
+            <li><b>Beneficios:</b> Los Fundadores podrán obtener un Caballo Fundador con sello permanente, un reconocimiento especial dentro del juego y una asignación de BDG según las condiciones de la edición.</li>
+            <li><b>NFT y BDG:</b> La eventual conversión del Caballo Fundador a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento del proyecto.</li>
+            <li><b>Ajustes:</b> El equipo de Brisas de Gloria podrá ajustar las condiciones de la Edición Fundadora, avisando con anticipación por sus canales oficiales. Los ajustes no afectarán las asignaciones ya confirmadas.</li>
+            <li><b>Aceptación:</b> Al inscribirte en la Edición Fundadora, aceptas las condiciones de este reglamento.</li>
+        </ol>
+        <p><a href='/#edicion-fundadora'>Anótate en la Edición Fundadora</a></p>
+    </div></details>
+
     <h2 class="grupo">AYUDA Y SEGURIDAD</h2>
     <details><summary>¿Dónde pido ayuda?</summary><div class="resp"><p>Telegram: <a href='https://t.me/BDG_SalaDeJuegos'>t.me/BDG_SalaDeJuegos</a> · Discord: <a href='https://discord.gg/Q2cyFJQBTP'>discord.gg/Q2cyFJQBTP</a> · Correo: <a href='mailto:iapowertech@gmail.com'>iapowertech@gmail.com</a></p></div></details>
     <details><summary>¿Es seguro?</summary><div class="resp"><p>Nunca te pediremos tu contraseña ni las claves de tu billetera. Si alguien te las pide en nombre de Brisas de Gloria, es un fraude: no se las des y avísanos.</p></div></details>
@@ -73,5 +93,12 @@
 
     <p class="pie">¿No encontraste tu respuesta? Escríbenos por Telegram o Discord.<br><a href="/terminos_legales.html">Términos legales</a> · © 2026 IA PowerTech · Proyecto BDG · Brisas de Gloria</p>
 </div>
+<script>
+    // Si alguien llega con el enlace directo al reglamento, se abre solo.
+    if (location.hash === '#reglamento-edicion-fundadora') {
+        var reglamento = document.getElementById('reglamento-edicion-fundadora');
+        if (reglamento) { reglamento.open = true; }
+    }
+</script>
 </body>
 </html>
