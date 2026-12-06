@@ -358,6 +358,10 @@
         .fundadora-gracias a { display:inline-block; margin-top:10px; padding:10px 22px; border-radius:8px; background:#229ed9; color:#fff; font-weight:700; text-decoration:none; }
         .fundadora-error { display:none; color:#fca5a5; font-size:14px; margin:4px 0 10px; }
         .fundadora-letra { color:#94a3b8; font-size:12px; font-style:italic; max-width:760px; margin:8px auto 0; line-height:1.55; }
+        /* ===== Preguntas frecuentes y Términos legales a la vista ===== */
+        .fila-ayuda { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+        .boton-ayuda { min-width:250px; font-size:13px; padding:14px 20px; color:#9B0D1F; font-weight:800; }
+        @media (max-width:700px) { .boton-ayuda { width:100%; max-width:360px; min-width:0; } }
         @media (max-width:600px){ .fundadora-velo{ padding:28px 16px 22px; } .fundadora h2::before, .fundadora h2::after{ display:none; } .fundadora-form button{ flex:1 1 100%; } }
     </style>
 </head>
@@ -379,6 +383,8 @@
                     <a href="/tienda_bdg.html">Marketplace</a>
                     <a href="/whitepaper.html">Whitepaper</a>
                     <a href="#mas-informacion">Información del proyecto</a>
+                    <a href="/preguntas_frecuentes.html">Preguntas frecuentes</a>
+                    <a href="/terminos_legales.html">Términos legales</a>
                 </div>
             </details>
             <button class="boton-dorado cabecera-jugar" type="button" onclick="mostrarJuego()">JUGAR GRATIS</button>
@@ -423,7 +429,7 @@
                     <p id="error_fundadora" class="fundadora-error"></p>
                     <div id="gracias_fundadora" class="fundadora-gracias">¡Listo! Ya estás anotado en la Edición Fundadora.<br><a href="https://t.me/BDG_SalaDeJuegos" target="_blank" rel="noopener">Entra a nuestro Telegram</a></div>
                     <p id="contador_fundadora" class="fundadora-contador"></p>
-                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por orden de inscripción y por méritos en la Beta (actividad y reto semanal de habilidad), según el reglamento publicado en Preguntas frecuentes. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
+                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por méritos en la Beta: el principal es la actividad en el juego y también suma el reto semanal de habilidad; en caso de empate, tiene prioridad quien se inscribió primero. Consulta el <a href="/preguntas_frecuentes.html#reglamento-edicion-fundadora" style="color:#c5a059;text-decoration:underline;">reglamento completo</a>. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
                 </div>
             </section>
 
@@ -1031,6 +1037,19 @@
                     <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
                     <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Preguntas frecuentes y Términos legales a la vista (6-dic-2026) ===== -->
+    <section id="preguntas-y-terminos" class="seccion" style="text-align:center;">
+        <div class="seccion-interior">
+            <span class="antetitulo-seccion">Ayuda</span>
+            <h2>¿Tienes dudas?</h2>
+            <p class="entrada">Encuentra respuestas rápidas sobre el juego, las recargas, el Marketplace y la Edición Fundadora.</p>
+            <div class="fila-ayuda">
+                <a class="boton-dorado boton-ayuda" href="/preguntas_frecuentes.html">PREGUNTAS FRECUENTES</a>
+                <a class="boton-dorado boton-ayuda" href="/terminos_legales.html">TÉRMINOS LEGALES</a>
             </div>
         </div>
     </section>
