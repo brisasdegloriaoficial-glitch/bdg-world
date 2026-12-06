@@ -338,6 +338,27 @@
         .acceso-red small { color:var(--suave); font-size:12px; max-width:360px; text-align:center; }
         .aviso-windows { color:var(--suave); font-size:11.5px; margin:-4px auto 0; text-align:center; }
         @media (max-width:700px) { .boton-descarga, .boton-tienda { width:100%; max-width:360px; min-width:0; } }
+
+        /* ===== Edición Fundadora ===== */
+        .fundadora { position:relative; max-width:900px; margin:34px auto 6px; border-radius:14px; overflow:hidden; border:1px solid #c5a059; box-shadow:0 18px 45px #000a; background:#3a0a14; }
+        .fundadora-escena { display:block; width:100%; height:auto; }
+        .fundadora-velo { background:linear-gradient(180deg,#4a0e1b 0%,#3a0a14 45%,#2a060e 100%); border-top:1px solid #c5a059; padding:var(--fund-relleno,38px) 30px 28px; text-align:center; }
+        .fundadora-ante { font-family:'Cinzel',serif; color:#c5a059; letter-spacing:6px; font-size:13px; }
+        .fundadora h2 { font-family:'Cinzel',serif; font-weight:800; font-size:clamp(24px,4.4vw,40px); letter-spacing:2px; margin:8px 0 6px; background:linear-gradient(180deg,#fff6cf 0%,#f2d77f 40%,#d4af37 70%,#a7801c 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .fundadora h2::before, .fundadora h2::after { content:"❦"; color:#c5a059; font-size:.55em; margin:0 14px; vertical-align:middle; -webkit-text-fill-color:#c5a059; }
+        .fundadora-lema { font-style:italic; color:#f3e5ab; font-size:clamp(15px,2vw,18px); margin:4px 0 16px; }
+        .fundadora-texto { color:#e2e8f0; font-size:clamp(14px,1.8vw,16px); max-width:720px; margin:0 auto 22px; }
+        .fundadora-texto b { color:#c5a059; font-weight:700; }
+        .fundadora-form { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:0 auto 14px; max-width:780px; }
+        .fundadora-form input, .fundadora-form select { flex:1 1 200px; padding:13px 14px; border-radius:8px; border:1px solid #c5a05999; background:#1d0509cc; color:#f3e5ab; font-size:15px; font-family:'Montserrat',sans-serif; }
+        .fundadora-form button { flex:0 1 200px; padding:13px 20px; border-radius:8px; border:2px solid #5a4010; background:linear-gradient(180deg,#fff6cf,#f2d77f 38%,#d4af37 62%,#a7801c); color:#1a1205; font-family:'Cinzel',serif; font-weight:800; font-size:17px; letter-spacing:1.5px; cursor:pointer; }
+        .fundadora-form button:disabled { opacity:.6; cursor:wait; }
+        .fundadora-contador { color:#f3e5ab; font-weight:700; font-size:15px; margin:6px 0 12px; display:none; }
+        .fundadora-gracias { display:none; color:#f3e5ab; font-size:16px; margin:6px auto 14px; }
+        .fundadora-gracias a { display:inline-block; margin-top:10px; padding:10px 22px; border-radius:8px; background:#229ed9; color:#fff; font-weight:700; text-decoration:none; }
+        .fundadora-error { display:none; color:#fca5a5; font-size:14px; margin:4px 0 10px; }
+        .fundadora-letra { color:#94a3b8; font-size:12px; font-style:italic; max-width:760px; margin:8px auto 0; line-height:1.55; }
+        @media (max-width:600px){ .fundadora-velo{ padding:28px 16px 22px; } .fundadora h2::before, .fundadora h2::after{ display:none; } .fundadora-form button{ flex:1 1 100%; } }
     </style>
 </head>
 <body>
@@ -386,6 +407,26 @@
                 <a class="hero-como-jugar" href="#sobre-el-juego">¿Cómo se juega?</a>
             </div>
             <p class="hero-gratis">Entra y prueba el juego gratis. No necesitas comprar nada para comenzar.</p>
+            <!-- ===== Edición Fundadora ===== -->
+            <section id="edicion-fundadora" class="fundadora">
+                <img class="fundadora-escena" src="/fondo_edicion_fundadora.jpg" alt="Jinete y tribunas de Brisas de Gloria" loading="lazy">
+                <div class="fundadora-velo">
+                    <div class="fundadora-ante">EDICIÓN FUNDADORA</div>
+                    <h2>400 CABALLOS FUNDADORES</h2>
+                    <p class="fundadora-lema">Sé uno de los primeros en formar parte de la historia de Brisas de Gloria.</p>
+                    <p class="fundadora-texto">Los Fundadores podrán obtener un <b>Caballo Fundador</b> con <b>sello permanente</b>, reconocimiento especial dentro del juego y una asignación de BDG según las condiciones de la edición.</p>
+                    <form id="form_edicion_fundadora" class="fundadora-form">
+                        <input id="correo_fundadora" type="email" required placeholder="Correo electrónico" autocomplete="email">
+                        <select id="pais_fundadora" required><option value="" disabled selected>País</option><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Cuba</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Estados Unidos</option><option>Filipinas</option><option>Guatemala</option><option>Honduras</option><option>India</option><option>Indonesia</option><option>México</option><option>Nicaragua</option><option>Nigeria</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Vietnam</option><option>Otro</option></select>
+                        <button id="boton_anotarme_fundadora" type="submit">ANOTARME</button>
+                    </form>
+                    <p id="error_fundadora" class="fundadora-error"></p>
+                    <div id="gracias_fundadora" class="fundadora-gracias">¡Listo! Ya estás anotado en la Edición Fundadora.<br><a href="https://t.me/BDG_SalaDeJuegos" target="_blank" rel="noopener">Entra a nuestro Telegram</a></div>
+                    <p id="contador_fundadora" class="fundadora-contador"></p>
+                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por orden de inscripción y por méritos en la Beta (actividad y reto semanal de habilidad), según el reglamento publicado en Preguntas frecuentes. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
+                </div>
+            </section>
+
             <div class="accesos-portada">
                 <div class="fila-descargas">
                     <a class="boton-secundario boton-descarga" href="/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
@@ -1080,5 +1121,44 @@
         });
     </script>
 <script src="/Tutorial_De_recarga.js"></script>
+
+<!-- ===== Edición Fundadora: anotados en Firebase ===== -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // Valor ajustable: el contador solo se muestra desde esta cantidad de anotados
+    const MINIMO_PARA_MOSTRAR_CONTADOR = 20;
+    const app = initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }, "edicion_fundadora");
+    const db = getFirestore(app);
+    const contador = document.getElementById("contador_fundadora");
+    async function mostrarContador(){
+        try {
+            const r = await getDoc(doc(db, "contador_edicion_fundadora", "total"));
+            const n = r.exists() ? (r.data().anotados || 0) : 0;
+            if (n >= MINIMO_PARA_MOSTRAR_CONTADOR){ contador.textContent = "👥 " + n.toLocaleString("es") + " personas ya se anotaron"; contador.style.display = "block"; }
+        } catch(e) {}
+    }
+    mostrarContador();
+    const form = document.getElementById("form_edicion_fundadora");
+    form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const boton = document.getElementById("boton_anotarme_fundadora");
+        const error = document.getElementById("error_fundadora");
+        const correo = document.getElementById("correo_fundadora").value.trim().toLowerCase();
+        const pais = document.getElementById("pais_fundadora").value;
+        error.style.display = "none"; boton.disabled = true;
+        try {
+            const lote = writeBatch(db);
+            lote.set(doc(db, "anotados_edicion_fundadora", correo), { correo, pais, fecha: serverTimestamp(), origen: (location.search || "directo").slice(0, 100) });
+            lote.set(doc(db, "contador_edicion_fundadora", "total"), { anotados: increment(1), ultimo: correo }, { merge: true });
+            await lote.commit();
+            form.style.display = "none";
+            document.getElementById("gracias_fundadora").style.display = "block";
+        } catch(e) {
+            error.textContent = "Este correo ya está anotado o hubo un problema. Intenta de nuevo en un momento.";
+            error.style.display = "block"; boton.disabled = false;
+        }
+    });
+</script>
 </body>
 </html>
