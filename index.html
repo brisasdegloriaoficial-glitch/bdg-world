@@ -1168,7 +1168,7 @@
         error.style.display = "none"; boton.disabled = true;
         try {
             const lote = writeBatch(db);
-            lote.set(doc(db, "anotados_edicion_fundadora", correo), { correo, pais, fecha: serverTimestamp(), origen: (location.search || "directo").slice(0, 100) });
+            lote.set(doc(db, "anotados_edicion_fundadora", correo), { correo, pais, fecha: serverTimestamp(), origen: (location.search || (window.bdgCodigoReferido ? "?ref=" + window.bdgCodigoReferido() : "") || "directo").slice(0, 100) });
             lote.set(doc(db, "contador_edicion_fundadora", "total"), { anotados: increment(1), ultimo: correo }, { merge: true });
             await lote.commit();
             form.style.display = "none";
@@ -1178,6 +1178,47 @@
             error.style.display = "block"; boton.disabled = false;
         }
     });
+</script>
+<!-- ===== Enlaces de referidos (7-dic): guarda el código del enlace ?ref= y cuenta la visita en "visitas_referidos" ===== -->
+<script>
+    // Valores ajustables
+    var DIAS_QUE_DURA_EL_REFERIDO = 30;                 // días que se respeta al primero que trajo a la persona
+    var CLAVE_REFERIDO_GUARDADO = "bdg_codigo_referido"; // donde se guarda el código en el navegador (el juego lo lee aquí)
+    // Devuelve el código guardado si sigue vigente; si no, cadena vacía
+    window.bdgCodigoReferido = function () {
+        try {
+            var g = JSON.parse(localStorage.getItem(CLAVE_REFERIDO_GUARDADO) || "null");
+            if (g && g.codigo && (Date.now() - g.fecha) < DIAS_QUE_DURA_EL_REFERIDO * 86400000) { return g.codigo; }
+        } catch (e) {}
+        return "";
+    };
+    (function () {
+        try {
+            var crudo = new URLSearchParams(location.search).get("ref");
+            if (!crudo) { return; }
+            var codigo = crudo.trim().toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 40);
+            if (!codigo) { return; }
+            // El primero que trajo a la persona se queda con el referido mientras esté vigente
+            if (!window.bdgCodigoReferido()) {
+                localStorage.setItem(CLAVE_REFERIDO_GUARDADO, JSON.stringify({ codigo: codigo, fecha: Date.now() }));
+            }
+            window.bdgCodigoVisita = codigo;
+        } catch (e) {}
+    })();
+</script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    const codigo = window.bdgCodigoVisita;
+    // Se cuenta una sola visita por navegador y por código, para que nadie infle el contador recargando la página
+    const marca = "bdg_visita_contada_" + (codigo || "");
+    if (codigo && !localStorage.getItem(marca)) {
+        try {
+            const app = initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }, "visitas_referidos");
+            await setDoc(doc(getFirestore(app), "visitas_referidos", codigo), { visitas: increment(1), ultima_visita: serverTimestamp() }, { merge: true });
+            localStorage.setItem(marca, "1");
+        } catch (e) {}
+    }
 </script>
 </body>
 </html>
