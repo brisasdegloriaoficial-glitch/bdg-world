@@ -395,6 +395,7 @@
             <div id="mi_enlace_referido"></div><br>
             <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
             <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
+            <button type="button" id="boton_otro_enlace_referido">CREAR OTRO ENLACE</button>
             <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
         </div>
         <div id="aviso_enlace_referido"></div>
@@ -423,6 +424,17 @@
             };
             if (!navigator.share) { $("boton_compartir_enlace_referido").style.display = "none"; }
         }
+        // Botón para crear otro enlace: olvida el que se recuerda y vuelve a mostrar el formulario limpio
+        $("boton_otro_enlace_referido").onclick = () => {
+            try { localStorage.removeItem(CLAVE_MI_ENLACE); } catch (e) {}
+            $("apodo_enlace_referido").value = "";
+            $("correo_enlace_referido").value = "";
+            $("aviso_enlace_referido").textContent = "";
+            $("resultado_enlace_referido").style.display = "none";
+            $("form_enlace_referido").style.display = "flex";
+            $("vista_previa_referido").style.display = "block";
+            $("vista_previa_referido").textContent = "";
+        };
         // Si esta persona ya creó su enlace antes, se le muestra de una vez
         try { const guardado = localStorage.getItem(CLAVE_MI_ENLACE); if (guardado) { mostrarEnlace(guardado); } } catch (e) {}
         $("apodo_enlace_referido").addEventListener("input", () => {
