@@ -366,6 +366,91 @@
     </style>
 </head>
 <body>
+    <!-- ===== Recuadro "Tu enlace de referido" (7-dic): cualquiera crea su enlace con su apodo y su correo; se guarda en "enlaces_referidos" ===== -->
+    <style>
+        /* Valores ajustables del recuadro */
+        :root { --referido-fondo: #2b1215; --referido-borde: #ffd955; --referido-texto: #f3e6c8; --referido-boton: #ffd955; --referido-boton-texto: #1a1205; }
+        #recuadro_enlace_referido { background: var(--referido-fondo); border-bottom: 3px solid var(--referido-borde); color: var(--referido-texto); padding: 14px 16px; text-align: center; font-family: 'Montserrat', sans-serif; }
+        #recuadro_enlace_referido h2 { font-family: 'Cinzel', serif; color: var(--referido-borde); font-size: 20px; letter-spacing: 1px; margin: 0 0 4px; }
+        #recuadro_enlace_referido p { margin: 0 0 10px; font-size: 14px; }
+        #form_enlace_referido { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 760px; margin: 0 auto; }
+        #form_enlace_referido input { flex: 1 1 200px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--referido-borde); background: #120708; color: var(--referido-texto); font-size: 15px; }
+        #recuadro_enlace_referido button { padding: 10px 18px; border-radius: 8px; border: 0; background: var(--referido-boton); color: var(--referido-boton-texto); font-weight: 700; font-size: 15px; cursor: pointer; }
+        #vista_previa_referido { font-size: 13px; margin-top: 6px; opacity: .85; word-break: break-all; }
+        #resultado_enlace_referido { display: none; }
+        #mi_enlace_referido { display: inline-block; margin: 6px 0 10px; padding: 8px 12px; border: 1px dashed var(--referido-borde); border-radius: 8px; font-weight: 700; font-size: 16px; word-break: break-all; }
+        #aviso_enlace_referido { min-height: 18px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--referido-borde); }
+    </style>
+    <section id="recuadro_enlace_referido">
+        <h2>GANA CON TU ENLACE DE REFERIDO</h2>
+        <p>Crea tu enlace, compártelo y gana comisión por cada jugador que llegue por ti.</p>
+        <form id="form_enlace_referido" autocomplete="on">
+            <input id="apodo_enlace_referido" type="text" maxlength="20" placeholder="Tu apodo (será tu enlace)" required>
+            <input id="correo_enlace_referido" type="email" maxlength="120" placeholder="Tu correo (para pagarte)" required>
+            <button id="boton_crear_enlace_referido" type="submit">CREAR MI ENLACE</button>
+        </form>
+        <div id="vista_previa_referido"></div>
+        <div id="resultado_enlace_referido">
+            <p>Este es tu enlace. Compártelo con tus amigos, en tus grupos y en tus redes:</p>
+            <div id="mi_enlace_referido"></div><br>
+            <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
+            <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
+            <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
+        </div>
+        <div id="aviso_enlace_referido"></div>
+    </section>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        // Valores ajustables
+        const DIRECCION_DE_LA_PAGINA = "https://www.brisasdegloria.com/?ref=";
+        const CLAVE_MI_ENLACE = "bdg_mi_enlace_referido"; // el navegador recuerda el enlace de la persona
+        const $ = (id) => document.getElementById(id);
+        const limpiarApodo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 20);
+        function mostrarEnlace(codigo) {
+            const enlace = DIRECCION_DE_LA_PAGINA + codigo;
+            $("mi_enlace_referido").textContent = enlace;
+            $("form_enlace_referido").style.display = "none";
+            $("vista_previa_referido").style.display = "none";
+            $("resultado_enlace_referido").style.display = "block";
+            $("boton_copiar_enlace_referido").onclick = () => {
+                try { navigator.clipboard.writeText(enlace).then(() => { $("aviso_enlace_referido").textContent = "¡Enlace copiado! Pégalo donde quieras."; }); }
+                catch (e) { $("aviso_enlace_referido").textContent = "Copia tu enlace: " + enlace; }
+            };
+            $("boton_compartir_enlace_referido").onclick = () => {
+                if (navigator.share) { navigator.share({ title: "Brisas de Gloria", text: "Juega gratis a Brisas de Gloria:", url: enlace }).catch(() => {}); }
+                else { $("boton_copiar_enlace_referido").click(); }
+            };
+            if (!navigator.share) { $("boton_compartir_enlace_referido").style.display = "none"; }
+        }
+        // Si esta persona ya creó su enlace antes, se le muestra de una vez
+        try { const guardado = localStorage.getItem(CLAVE_MI_ENLACE); if (guardado) { mostrarEnlace(guardado); } } catch (e) {}
+        $("apodo_enlace_referido").addEventListener("input", () => {
+            const c = limpiarApodo($("apodo_enlace_referido").value);
+            $("vista_previa_referido").textContent = c ? "Tu enlace será: " + DIRECCION_DE_LA_PAGINA + c : "";
+        });
+        const app = initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }, "enlaces_referidos");
+        const db = getFirestore(app);
+        $("form_enlace_referido").addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const codigo = limpiarApodo($("apodo_enlace_referido").value);
+            const correo = $("correo_enlace_referido").value.trim().toLowerCase();
+            const aviso = $("aviso_enlace_referido");
+            if (codigo.length < 3) { aviso.textContent = "Tu apodo debe tener al menos 3 letras o números."; return; }
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { aviso.textContent = "Escribe un correo válido."; return; }
+            const boton = $("boton_crear_enlace_referido");
+            boton.disabled = true; aviso.textContent = "Un momento...";
+            try {
+                await setDoc(doc(db, "enlaces_referidos", codigo), { codigo, correo, fecha: serverTimestamp() });
+                try { localStorage.setItem(CLAVE_MI_ENLACE, codigo); } catch (e) {}
+                aviso.textContent = "";
+                mostrarEnlace(codigo);
+            } catch (e) {
+                aviso.textContent = "Ese apodo ya lo tiene otra persona. Prueba con otro.";
+            }
+            boton.disabled = false;
+        });
+    </script>
     <!-- Musica principal de la pagina. El navegador no deja que suene sola:
          suena cuando la persona toca el boton. -->
 
