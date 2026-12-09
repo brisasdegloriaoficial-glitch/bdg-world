@@ -370,36 +370,27 @@
     <style>
         /* Valores ajustables del recuadro */
         :root { --referido-fondo: #2b1215; --referido-borde: #ffd955; --referido-texto: #f3e6c8; --referido-boton: #ffd955; --referido-boton-texto: #1a1205; }
-        #recuadro_enlace_referido { background: var(--referido-fondo); border-bottom: 3px solid var(--referido-borde); color: var(--referido-texto); padding: 14px 16px; text-align: center; font-family: 'Montserrat', sans-serif; }
-        #recuadro_enlace_referido h2 { font-family: 'Cinzel', serif; color: var(--referido-borde); font-size: 20px; letter-spacing: 1px; margin: 0 0 4px; }
-        #recuadro_enlace_referido p { margin: 0 0 10px; font-size: 14px; }
+        :root { --invita-fondo: #0E1424; --invita-borde: #2A3142; --invita-titulo: #E6E8EC; --invita-subtitulo: #A9AFBA; --invita-icono: #C5A059; }
+        #recuadro_enlace_referido { max-width: 520px; margin: 12px auto 4px; border: 1px solid var(--invita-borde); border-radius: 12px; background: var(--invita-fondo); color: var(--invita-subtitulo); padding: 10px 14px; text-align: left; font-family: 'Montserrat', sans-serif; }
+        #recuadro_enlace_referido summary { cursor: pointer; list-style: none; }
+        #recuadro_enlace_referido summary::-webkit-details-marker { display: none; }
+        .invita_fila_titulo { display: flex; align-items: center; gap: 8px; color: var(--invita-titulo); font-weight: 700; font-size: 15px; letter-spacing: .5px; }
+        .invita_fila_titulo .invita_icono { color: var(--invita-icono); font-size: 15px; }
+        .invita_fila_titulo .invita_flecha { margin-left: auto; color: var(--invita-icono); font-size: 13px; transition: transform .2s; }
+        #recuadro_enlace_referido[open] .invita_flecha { transform: rotate(180deg); }
+        .invita_subtitulo { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--invita-subtitulo); }
+        .invita_cabecera { margin-bottom: 10px; }
+        #resultado_enlace_referido, #vista_previa_referido, #aviso_enlace_referido { text-align: center; }
+        #recuadro_enlace_referido p { margin: 0 0 8px; font-size: 13px; }
+        .enlace_invita_y_gana { display: inline-block; margin-top: 10px; color: var(--referido-borde); font-size: 13px; font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--referido-borde); }
         #form_enlace_referido { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 760px; margin: 0 auto; }
-        #form_enlace_referido input { flex: 1 1 200px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--referido-borde); background: #120708; color: var(--referido-texto); font-size: 15px; }
-        #recuadro_enlace_referido button { padding: 10px 18px; border-radius: 8px; border: 0; background: var(--referido-boton); color: var(--referido-boton-texto); font-weight: 700; font-size: 15px; cursor: pointer; }
+        #form_enlace_referido input { flex: 1 1 170px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--referido-borde); background: #120708; color: var(--referido-texto); font-size: 14px; }
+        #recuadro_enlace_referido button { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--referido-boton); color: var(--referido-boton-texto); font-weight: 700; font-size: 13px; cursor: pointer; }
         #vista_previa_referido { font-size: 13px; margin-top: 6px; opacity: .85; word-break: break-all; }
         #resultado_enlace_referido { display: none; }
         #mi_enlace_referido { display: inline-block; margin: 6px 0 10px; padding: 8px 12px; border: 1px dashed var(--referido-borde); border-radius: 8px; font-weight: 700; font-size: 16px; word-break: break-all; }
         #aviso_enlace_referido { min-height: 18px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--referido-borde); }
     </style>
-    <section id="recuadro_enlace_referido">
-        <h2>GANA CON TU ENLACE DE REFERIDO</h2>
-        <p>Crea tu enlace, compártelo y gana comisión por cada jugador que llegue por ti.</p>
-        <form id="form_enlace_referido" autocomplete="on">
-            <input id="apodo_enlace_referido" type="text" maxlength="20" placeholder="Tu apodo (será tu enlace)" required>
-            <input id="correo_enlace_referido" type="email" maxlength="120" placeholder="Tu correo (para pagarte)" required>
-            <button id="boton_crear_enlace_referido" type="submit">CREAR MI ENLACE</button>
-        </form>
-        <div id="vista_previa_referido"></div>
-        <div id="resultado_enlace_referido">
-            <p>Este es tu enlace. Compártelo con tus amigos, en tus grupos y en tus redes:</p>
-            <div id="mi_enlace_referido"></div><br>
-            <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
-            <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
-            <button type="button" id="boton_otro_enlace_referido">CREAR OTRO ENLACE</button>
-            <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
-        </div>
-        <div id="aviso_enlace_referido"></div>
-    </section>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -535,11 +526,28 @@
                     <a class="boton-secundario boton-descarga" href="/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
                     <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
                 </div>
-                <p class="aviso-windows">En el aviso de Windows: «Más información» → «Ejecutar de todas formas».</p>
                 <div class="fila-tienda">
                     <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
                     <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
                 </div>
+            <div id="recuadro_enlace_referido">
+            <div class="invita_cabecera"><span class="invita_fila_titulo"><span class="invita_icono">🔗</span>TU ENLACE DE REFERIDO</span><span class="invita_subtitulo">Crea tu enlace personal y compártelo con tus amigos.</span></div>
+            <form id="form_enlace_referido" autocomplete="on">
+            <input id="apodo_enlace_referido" type="text" maxlength="20" placeholder="Tu apodo (será tu enlace)" required>
+            <input id="correo_enlace_referido" type="email" maxlength="120" placeholder="Tu correo" required>
+            <button id="boton_crear_enlace_referido" type="submit">CREAR MI ENLACE</button>
+            </form>
+            <div id="vista_previa_referido"></div>
+            <div id="resultado_enlace_referido">
+            <p>Este es tu enlace. Compártelo con tus amigos, en tus grupos y en tus redes:</p>
+            <div id="mi_enlace_referido"></div><br>
+            <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
+            <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
+            <button type="button" id="boton_otro_enlace_referido">CREAR OTRO ENLACE</button>
+            <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
+            </div>
+            <div id="aviso_enlace_referido"></div>
+            </div>
                 <button id="boton-compartir" class="boton-compartir" onclick="compartirJuego()"><span id="texto-compartir">COMPARTIR JUEGO</span></button>
             </div>
 
@@ -773,7 +781,7 @@
                     <span class="numero">01</span>
                     <h3>Juega gratis · Carreras de Honor</h3>
                     <p>Corre, sube de nivel y haz crecer tu caballo.</p>
-                    <div class="nota"><p>Corre contra la IA o contra otros jugadores que juegan gratis, por el honor de ganar. Puedes llevar tu caballo por todos los niveles sin recargar.</p></div>
+                    <div class="nota"><p>Juega gratis contra la IA, por el honor de ganar. Puedes llevar tu caballo por todos los niveles sin recargar.</p></div>
                 </div>
                 <div class="tarjeta">
                     <span class="numero">02</span>
@@ -790,13 +798,13 @@
                 <div class="tarjeta">
                     <span class="numero">04</span>
                     <h3>Jornada de Gloria</h3>
-                    <p>En niveles avanzados: 1 USDT por día y compites por recompensas diarias y mensuales.</p>
-                    <div class="nota"><p>Con 1 USDT compites todo el día contra jugadores reales. Cada carrera suma puntos y cuentan 15 por día. Los tres mejores del día reciben su recompensa al cierre, y una parte se acumula para la gran final del mes. Recomendado: 7 USDT a la semana o 10 de una vez.</p></div>
+                    <p>En niveles avanzados: 1 Gloria por día y compites por recompensas diarias y mensuales.</p>
+                    <div class="nota"><p>Con 1 Gloria compites todo el día contra jugadores reales. Cada carrera suma puntos y cuentan 15 por día. Los tres mejores del día reciben su recompensa al cierre, y una parte se acumula para la gran final del mes. Recomendado: 7 Gloria a la semana o 10 de una vez.</p></div>
                 </div>
                 <div class="tarjeta">
                     <span class="numero">05</span>
                     <h3>Carrera Élite</h3>
-                    <p>En los niveles más altos: 1 USD por carrera contra jugadores reales, con recompensa al terminar.</p>
+                    <p>En los niveles más altos: 1 Gloria por carrera contra jugadores reales, con recompensa al terminar.</p>
                     <div class="nota"><p>Para jugadores avanzados. Cada carrera es independiente, se corre contra jugadores reales y las recompensas para los tres primeros se entregan al terminar. Corre todas las que quieras.</p></div>
                 </div>
                 <div class="tarjeta">
@@ -825,7 +833,7 @@
                     <h3>Jornada de Gloria</h3>
                     <p>En niveles avanzados: recompensas diarias y mensuales.</p>
                     <div class="nota"><ul>
-                        <li>1 USDT por día de competencia. Recarga libre: diaria, semanal o mensual (recomendado: 7 USDT a la semana o 10 de una vez).</li>
+                        <li>1 Gloria por día de competencia. Recarga libre: diaria, semanal o mensual (recomendado: 7 Gloria a la semana o 10 de una vez).</li>
                         <li>Solo contra jugadores reales. Cada carrera suma puntos y cada día cuentan 15 carreras.</li>
                         <li>La jornada arranca con un mínimo de 3 jugadores.</li>
                         <li>La recarga no compra victorias: tu habilidad decide.</li>
@@ -838,23 +846,23 @@
                         <tr class="destacada"><td>Fondo de la gran final del mes</td><td>42 %</td></tr>
                         <tr><td>Proyecto</td><td>8 %</td></tr>
                     </table>
-                    <p style="margin-top:8px;">Ejemplo: con 30 jugadores entran 30 USDT. El 1.º recibe 10,50 USDT y 12,60 USDT se suman a la final del mes.</p></div>
+                    <p style="margin-top:8px;">Ejemplo: con 30 jugadores entran 30 Gloria. El 1.º recibe 10,50 Gloria y 12,60 Gloria se suman a la final del mes.</p></div>
                 </div>
                 <div class="tarjeta">
                     <h3>Carrera Élite</h3>
-                    <p>1 USD por carrera, en los niveles más altos: jugadores reales y recompensas para los tres primeros.</p>
+                    <p>1 Gloria por carrera, en los niveles más altos: jugadores reales y recompensas para los tres primeros.</p>
                     <div class="nota"><ul>
                         <li>Para jugadores avanzados. Jugadores reales en una sola carrera.</li>
                         <li>La carrera arranca cuando se llena el cupo. Recompensas publicadas antes de la inscripción y entregadas al terminar.</li>
                         <li>Corre todas las carreras que quieras en el día.</li>
                     </ul>
                     <table class="tabla-reparto">
-                        <tr><td colspan="2"><b>Carrera completa: 12 USD</b></td></tr>
-                        <tr><td>1.º lugar</td><td>6 USD</td></tr>
-                        <tr><td>2.º lugar</td><td>3 USD</td></tr>
-                        <tr><td>3.º lugar</td><td>1 USD</td></tr>
-                        <tr class="destacada"><td>Fondo de la gran final del mes</td><td>1 USD</td></tr>
-                        <tr><td>Proyecto</td><td>1 USD</td></tr>
+                        <tr><td colspan="2"><b>Carrera completa: 12 Gloria</b></td></tr>
+                        <tr><td>1.º lugar</td><td>6 Gloria</td></tr>
+                        <tr><td>2.º lugar</td><td>3 Gloria</td></tr>
+                        <tr><td>3.º lugar</td><td>1 Gloria</td></tr>
+                        <tr class="destacada"><td>Fondo de la gran final del mes</td><td>1 Gloria</td></tr>
+                        <tr><td>Proyecto</td><td>1 Gloria</td></tr>
                     </table></div>
                 </div>
             </div>
@@ -862,7 +870,7 @@
 
             <div class="bloque-proyecto" id="ocho-por-ciento">
                 <h3>¿A dónde va el 8 % del proyecto?</h3>
-                <p class="entrada-proyecto">Un juego en línea tiene costos reales todos los días. De cada 100 USDT recargados, 8 van al proyecto y se reparten así:</p>
+                <p class="entrada-proyecto">Un juego en línea tiene costos reales todos los días. De cada 100 Gloria recargadas, 8 van al proyecto y se reparten así:</p>
                 <div class="barra-proyecto">
                     <span style="width:35%; background:#c5a059;">35 %</span>
                     <span style="width:25%; background:#e0c27a;">25 %</span>
@@ -871,13 +879,13 @@
                     <span style="width:15%; background:#a33a52; color:#f3e5ab;">15 %</span>
                 </div>
                 <div class="leyenda-proyecto">
-                    <div><i style="background:#c5a059;"></i><span><b>Servidores e infraestructura</b><br>35 % · 2,80 USDT</span></div>
-                    <div><i style="background:#e0c27a;"></i><span><b>Mantenimiento y desarrollo del juego</b><br>25 % · 2,00 USDT</span></div>
-                    <div><i style="background:#9fb3c8;"></i><span><b>Pasarela de recarga y comisiones</b><br>15 % · 1,20 USDT</span></div>
-                    <div><i style="background:#7c8aa0;"></i><span><b>Legal y contable</b><br>10 % · 0,80 USDT</span></div>
-                    <div><i style="background:#a33a52;"></i><span><b>Creadores del proyecto</b><br>15 % · 1,20 USDT</span></div>
+                    <div><i style="background:#c5a059;"></i><span><b>Servidores e infraestructura</b><br>35 % · 2,80 Gloria</span></div>
+                    <div><i style="background:#e0c27a;"></i><span><b>Mantenimiento y desarrollo del juego</b><br>25 % · 2,00 Gloria</span></div>
+                    <div><i style="background:#9fb3c8;"></i><span><b>Pasarela de recarga y comisiones</b><br>15 % · 1,20 Gloria</span></div>
+                    <div><i style="background:#7c8aa0;"></i><span><b>Legal y contable</b><br>10 % · 0,80 Gloria</span></div>
+                    <div><i style="background:#a33a52;"></i><span><b>Creadores del proyecto</b><br>15 % · 1,20 Gloria</span></div>
                 </div>
-                <p class="cierre-proyecto">El grueso sostiene el juego. A los creadores les queda solo el 15 % de ese 8 %: 1,20 USDT de cada 100.</p>
+                <p class="cierre-proyecto">El grueso sostiene el juego. A los creadores les queda solo el 15 % de ese 8 %: 1,20 Gloria de cada 100.</p>
             </div>
 
             <p class="lema">EN BRISAS DE GLORIA, TU HABILIDAD MARCA LA DIFERENCIA.</p>
@@ -893,10 +901,10 @@
             <div class="bloque-proyecto">
                 <h3>Cría, Triple Corona y Copa de Criadores</h3>
                 <div class="nota" style="max-width:720px; margin:0 auto 18px;"><ul>
-                    <li>Aparea dos NFT y obtén una cría por 100 USD. Los padres pueden criar todas las veces que quieras; la cría no se aparea.</li>
+                    <li>Aparea dos NFT y obtén una cría por 100 Gloria. Los padres pueden criar todas las veces que quieras; la cría no se aparea.</li>
                     <li>La cría nace NFT y compite una temporada larga. Ese año corre la <b>Triple Corona</b> (tres carreras) y, si queda entre los mejores, la <b>Copa de Criadores</b>. Después se retira.</li>
                 </ul></div>
-                <p class="entrada-proyecto">Las recompensas de la Triple Corona y la Copa de Criadores salen de los 100 USD de cada cría:</p>
+                <p class="entrada-proyecto">Las recompensas de la Triple Corona y la Copa de Criadores salen de las 100 Gloria de cada cría:</p>
                 <div class="barra-proyecto">
                     <span style="width:10%; background:#c5a059;">10 %</span>
                     <span style="width:10%; background:#d4b26a;">10 %</span>
@@ -1053,7 +1061,7 @@
                     <img src="/Moneda_Gloria.jpg" alt="Moneda Gloria">
                     <span class="tipo">Moneda interna</span>
                     <h3>Gloria</h3>
-                    <p>La moneda estable del juego: 1 Gloria vale 1 USD. Sirve para recargas, Marketplace y recompensas.</p>
+                    <p>La moneda estable del juego: 1 Gloria vale $1. Sirve para recargas, Marketplace y recompensas.</p>
                 </div>
                 <div class="tarjeta centrada moneda">
                     <img src="/Moneda_BDG.jpg" alt="Moneda $BDG">
@@ -1064,7 +1072,7 @@
                     <span class="etiqueta">Próximamente</span>
                 </div>
             </div>
-            <div class="franja">1 Gloria = 1 USD = 1.000 Centi · Conversión: 1 Gloria = 1.000 $BDG · Para jugar no necesitas ninguna moneda: el juego es gratis</div>
+            <div class="franja">1 Gloria = $1 = 1.000 Centi · Conversión: 1 Gloria = 1.000 $BDG · Para jugar no necesitas ninguna moneda: el juego es gratis</div>
         </div>
     </section>
 
@@ -1129,11 +1137,11 @@
                     <a class="boton-secundario boton-descarga" href="/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
                     <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
                 </div>
-                <p class="aviso-windows">En el aviso de Windows: «Más información» → «Ejecutar de todas formas».</p>
                 <div class="fila-tienda">
                     <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
                     <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
                 </div>
+                <a class="enlace_invita_y_gana" href="#recuadro_enlace_referido">🔗 Crea tu enlace de referido</a>
             </div>
         </div>
     </section>

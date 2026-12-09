@@ -16,7 +16,7 @@
 <!--
   tienda_bdg.html — Proyecto BDG · Brisas de Gloria · IA Power Tech
   Marketplace. Diseño basado en la propuesta de ChatGPT (14-nov-2026).
-  Hoy se cobra el Caballo Retador (USDT por NOWPayments, servidor cobrador-pagos-bdg).
+  Hoy se cobra el Caballo Retador (por NOWPayments, servidor cobrador-pagos-bdg).
   Los demás artículos se muestran con su precio y "Muy pronto".
   Ligas del equipo: Cobre, Plata, Oro; Platino y Diamante próximamente.
   Las imágenes de categorías y monedas van metidas dentro de este archivo (IMAGENES, al final).
@@ -503,7 +503,7 @@
             <p class="mas-razas">✦ Más razas muy pronto ✦</p>
             <div class="promo-lanzamiento"><b>2 CABALLOS POR EL PRECIO DE 1</b><span>Compra un caballo y llévate otro sin costo. Oferta de lanzamiento por tiempo limitado.</span></div>
             <button class="comprar" id="boton_pagar" type="button"><span id="precio_producto">10</span> GLORIA <small>COMPRAR</small></button>
-            <p class="pago">Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud con USDT (1 USDT = 1 Gloria).</p>
+            <p class="pago">Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1).</p>
             <div id="aviso_tienda" class="aviso"></div>
         </div>
     </section>
@@ -564,7 +564,7 @@
                 <tr class="tt"><td>Excepcional<small class="tt-sub">Todoterreno</small></td><td>100 Gloria</td><td>Ambas pistas</td><td>Los 3 grupos</td><td>Los 4 estilos</td><td>Los 3 climas</td><td>Ambos</td></tr>
                 <tr class="incognita"><td>Imperial</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
             </table>
-            <p class="nota-tabla">La condición de pista va con el clima: seco con pista normal, lluvia con pista mojada y nieve con restos de nieve. Dos grupos de distancia van juntos solo si son vecinos: cortas con medianas, o medianas con largas.<br>Recarga Gloria con USDT por la red BSC, el monto que quieras (1 USDT = 1 Gloria), y con tu Gloria compras en el Marketplace.</p>
+            <p class="nota-tabla">La condición de pista va con el clima: seco con pista normal, lluvia con pista mojada y nieve con restos de nieve. Dos grupos de distancia van juntos solo si son vecinos: cortas con medianas, o medianas con largas.<br>Recarga Gloria por el monto que quieras (1 Gloria = $1), y con tu Gloria compras en el Marketplace.</p>
             <details class="explica"><summary>Ver explicación</summary><div class="nota">
                 <table class="tabla-seg">
                     <tr><td>Pista</td><td>Grama o arena</td></tr>
@@ -657,7 +657,7 @@
 
         <div class="punto-mk"><h4><span>10</span>Las monedas</h4>
             <p><b>Gloria</b> es la moneda que se recarga. <b>Centi</b> es la moneda gratis: la ganas jugando. <b>$BDG</b> es la moneda del ecosistema de IA Power Tech.</p>
-            <div class="nota">1 Gloria = 1 USD = 1.000 Centi. Conversión: 1 Gloria = 1.000 $BDG, sin promesa de precio.</div>
+            <div class="nota">1 Gloria = $1 = 1.000 Centi. Conversión: 1 Gloria = 1.000 $BDG, sin promesa de precio.</div>
         </div>
 
         </section>
@@ -684,17 +684,17 @@
             <div class="fila-cofre">
                 <div class="cofre" id="cofre"></div>
                 <div class="opciones-monedas">
-                    <button class="opcion-moneda" type="button" id="opcion_recargar_usdt"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span>Recargar con USDT</span><b>›</b></button>
+                    <button class="opcion-moneda" type="button" id="opcion_recargar_usdt"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span>Recargar Gloria</span><b>›</b></button>
                     <a class="opcion-moneda" href="/" id="opcion_ganar_centi"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span>Gana Centi gratis jugando</span><b>›</b></a>
                 </div>
             </div>
             <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span class="nombre">Gloria</span><b id="saldo_gloria">0</b><button class="mas" type="button" id="mas_gloria" aria-label="Recargar Gloria">+</button></div>
             <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span class="nombre">Centi</span><b id="saldo_centi">0</b><a class="mas" href="/" aria-label="Ganar Centi">+</a></div>
-            <div class="cambio2"><i></i><span>1 Gloria = 1 USD = 1.000 Centi</span><i></i></div>
+            <div class="cambio2"><i></i><span>1 Gloria = $1 = 1.000 Centi</span><i></i></div>
             <button class="boton-grande" type="button" id="boton_obtener_monedas">OBTENER MONEDAS</button>
             <div class="recarga oculto" id="panel_recarga">
-                <input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto a recargar en USDT">
-                <span class="unidad">USDT = Gloria</span>
+                <input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto de Gloria a recargar">
+                <span class="unidad">Gloria</span>
                 <button class="boton" type="button" id="boton_recargar">RECARGAR</button>
                 <div id="aviso_recarga" class="aviso"></div>
             </div>
@@ -1202,7 +1202,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         document.querySelector(".promo-lanzamiento").classList.toggle("oculto", !!tp.gratis);
         document.querySelector(".pago").textContent = tp.gratis
             ? "Un caballo gratis por cuenta, para que pruebes el juego. Escoge bien: se reclama una sola vez."
-            : "Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud con USDT (1 USDT = 1 Gloria).";
+            : "Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1).";
         document.querySelectorAll(".tipo").forEach((x) => x.classList.toggle("activo", x.dataset.tipo === tipoEscogido));
         $("pestanas").innerHTML = caballos.map((c, i) =>
             '<button class="pestana' + (i === caballoActivo ? " activa" : "") + '" type="button" data-caballo="' + i + '">Caballo ' + (i + 1) +
@@ -1284,7 +1284,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     // ---------- cofre de monedas ----------
     $("cofre").innerHTML = '<img alt="" src="/BDG_Marketplace_Recarga_cofre_caballo.png">';
-    // "Recargar con USDT" y el "+" de Gloria abren la recarga
+    // "Recargar Gloria" y el "+" de Gloria abren la recarga
     ["opcion_recargar_usdt", "mas_gloria"].forEach((id) => $(id).addEventListener("click", () => { $("panel_recarga").classList.remove("oculto"); $("monto_recarga").focus(); }));
 
     // ---------- botones que todavía no venden ----------
