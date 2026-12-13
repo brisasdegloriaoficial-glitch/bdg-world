@@ -1239,8 +1239,10 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         { clave: "equipo", nombre: "Equipo de carrera", imagen: "cat_jinete" },
         { clave: "comida", nombre: "Comida", imagen: "cat_comida" },
         { clave: "entrenamiento", nombre: "Entrenamiento", imagen: "cat_entrenamiento" },
-        { clave: "cuidados", nombre: "Cuidados", imagen: "cat_cuidados" }
+        { clave: "cuidados", nombre: "Cuidados", imagen: "cat_cuidados" },
+        { clave: "stud", nombre: "Mi Stud", imagen: "cat_stud" }
     ];
+    IMAGENES.cat_stud = "/BDG_Marketplace_Categoria_Mi_Stud_Caballeriza.jpg";
     const ARTICULOS = {
         // EQUIPO DE CARRERA: se vende el equipo completo. Precios solo para mostrar: el que cobra es el cobrador.
         equipo: [
@@ -1723,6 +1725,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const clave = b.dataset.categoria;
         document.querySelectorAll(".categoria").forEach((x) => x.classList.toggle("activa", x === b));
         if (clave === "caballos") { $("seccion_caballos").scrollIntoView({ behavior: "smooth" }); return; }
+        if (clave === "stud") { abrirStud(); return; }
         document.querySelectorAll("[data-seccion]").forEach((s) => s.classList.toggle("oculto", s.dataset.seccion !== clave));
         document.querySelector('[data-seccion="' + clave + '"]').scrollIntoView({ behavior: "smooth" });
     });
