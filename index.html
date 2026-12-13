@@ -13,11 +13,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brisas de Gloria</title>
     <script defer src="/_vercel/insights/script.js"></script>
-    <meta name="description" content="Simulación 3D donde tu habilidad gana. Juega gratis, sube de nivel y gana recompensas. Beta abierta en web, Android y PC.">
+    <meta name="description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de nivel y compite por grandes premios. Beta abierta en web, Android y PC.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Brisas de Gloria">
     <meta property="og:title" content="Brisas de Gloria">
-    <meta property="og:description" content="Simulación 3D donde tu habilidad gana. Juega gratis, sube de nivel y gana recompensas. Beta abierta en web, Android y PC.">
+    <meta property="og:description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de nivel y compite por grandes premios. Beta abierta en web, Android y PC.">
     <meta property="og:image" content="https://bdg-world.vercel.app/Hero_Poster.jpg">
     <meta property="og:url" content="https://bdg-world.vercel.app/">
     <meta name="twitter:card" content="summary_large_image">
@@ -491,7 +491,7 @@
                     <source src="/Hero_BrisasDeGloria.mp4" type="video/mp4">
                 </video>
                 <div class="hero-banner-overlay">
-                    <p>Simulación 3D. Tu habilidad decide la carrera.</p>
+                    <p>Videojuego 3D. Tu habilidad decide la carrera.</p>
                 </div>
             </div>
 
@@ -707,7 +707,7 @@
         function compartirJuego() {
             var datos = {
                 title: 'Brisas de Gloria',
-                text: 'Simulación 3D: juega gratis y gana recompensas por habilidad.',
+                text: 'Videojuego 3D: juega gratis y compite por grandes premios con tu habilidad.',
                 url: ENLACE_JUEGO
             };
             if (navigator.share) {
@@ -1170,9 +1170,12 @@
             var inicio = document.getElementById('aviso-inicio').getBoundingClientRect();
             var seVeArriba = inicio.top >= 0 && inicio.bottom <= window.innerHeight;
             var pie = document.querySelector('.pie');
-            var llego = pie && pie.getBoundingClientRect().top < window.innerHeight * 0.8;
+            // llegó al final: el pie ya se ve, o la página está abajo del todo
+            var llego = (pie && pie.getBoundingClientRect().top < window.innerHeight - 20) || (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40);
             var aviso = document.getElementById('aviso-pantalla');
-            aviso.classList.toggle('visible', !seVeArriba);
+            // solo se muestra al empezar a bajar y al llegar al final: en el medio no tapa nada
+            var cerca = window.scrollY < window.innerHeight * 1.5;
+            aviso.classList.toggle('visible', (!seVeArriba && cerca) || llego);
             aviso.classList.toggle('final', llego);
             document.getElementById('texto-desliza').textContent = llego ? 'Gracias por conocer Brisas de Gloria' : 'Descubre cómo se juega';
         }
