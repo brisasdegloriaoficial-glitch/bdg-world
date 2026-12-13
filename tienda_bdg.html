@@ -26,6 +26,9 @@
   POTENCIA TU CABALLO. "ELEGIR ESTE" solo llena el armador; la compra sigue igual por el cobrador.
   13-dic-2026 (2): Más filtros (pista, clima, horario), la raza ya no trae estilo fijo, distancias siempre vecinas en el
   armador, potencias "que más aprovecha", imágenes de potencias (BDG_MiStud_Equipo_*.png) cuando estén las seis, vista de PC.
+  13-dic-2026 (3): caballos de cuerpo completo (BDG_Caballo_*_Lateral.jpg) en vitrina, armador y Mi Stud; íconos nuevos
+  (BDG_Potencia_*.jpg); el látigo pasa a llamarse fusta (en pantalla); la raza inglesa se muestra como "Inglés";
+  la vitrina acepta ?raza= para llegar filtrada desde la página principal.
 -->
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500;600;700;800&family=Noto+Serif:wght@500&display=swap');
@@ -87,7 +90,7 @@
     .destacada .sub { margin-top: 5px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 14px; color: #fff; text-shadow: 0 1px 4px #000; }
     .razas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 14px; }
     .raza { position: relative; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(197,160,89,.45); background: #0d1322; text-align: center; }
-    .raza .foto { height: 116px; background-size: cover; background-repeat: no-repeat; }
+    .raza .foto { height: 116px; background-size: cover; background-repeat: no-repeat; background-color: #0d1322; }
     .raza .rotulo { padding: 6px 2px; min-height: 54px; display: flex; flex-direction: column; justify-content: center; font-weight: 800; font-size: 10.5px; line-height: 1.15; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); border-top: 1px solid rgba(255,255,255,.25); }
     .raza .rotulo small { font-weight: 600; font-size: 9.5px; opacity: .9; margin-top: 2px; }
     .r-azul .rotulo { background: linear-gradient(180deg, #2f62c9, #173a86); }
@@ -447,7 +450,7 @@
     #seccion_stud .colores-discretos[open] summary, #seccion_stud .ficha-detalle[open] summary { background:rgba(212,175,55,.13); }
     #seccion_stud .stud-caballos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     #seccion_stud .ficha-caballo { padding:8px; border-radius:13px; overflow:hidden; }
-    #seccion_stud .ficha-caballo img.retrato-raza { width:100%; aspect-ratio:4/3; object-fit:cover; margin:0 0 7px; border-radius:9px; border:1px solid #d4af37; }
+    #seccion_stud .ficha-caballo img.retrato-raza { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:50% 60%; margin:0 0 7px; border-radius:9px; border:1px solid #d4af37; }
     #seccion_stud .caballo-resumen { min-height:38px; text-align:center; }
     #seccion_stud .caballo-resumen .cod { font-size:13px; }
     #seccion_stud .ficha-detalle { margin-top:7px; text-align:left; font-size:10.5px; line-height:1.6; }
@@ -465,7 +468,7 @@
     }
 
     /* ===== VITRINA DE CABALLOS (13-dic-2026) — VALORES AJUSTABLES: colores y tamaños aquí ===== */
-    :root { --vt-basica: #3ddc84; --vt-intermedia: #b9c2cc; --vt-amplia: #d4af37; --vt-avanzada: #e6e9ef; --vt-excepcional: #7fdcff; --vt-alto-foto: 128px; --vt-icono: 26px; }
+    :root { --vt-basica: #3ddc84; --vt-intermedia: #b9c2cc; --vt-amplia: #d4af37; --vt-avanzada: #e6e9ef; --vt-excepcional: #7fdcff; --vt-forma-foto: 1 / 1; --vt-icono: 26px; }
     .vt-intro { margin: 0 12px; padding: 14px 12px; border-radius: 14px; background: linear-gradient(180deg, #16203a, #0d1426); text-align: center; }
     .vt-intro h2 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 22px; letter-spacing: 1px; }
     .vt-intro p { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: #e5e7eb; }
@@ -483,8 +486,9 @@
     .vt-card:hover { box-shadow: 0 0 0 1px rgba(255,233,168,.4), 0 0 16px rgba(255,214,106,.45); }
     .vt-t-cobre { --vt-color: var(--vt-basica); } .vt-t-plata { --vt-color: var(--vt-intermedia); } .vt-t-oro { --vt-color: var(--vt-amplia); }
     .vt-t-platino { --vt-color: var(--vt-avanzada); } .vt-t-diamante { --vt-color: var(--vt-excepcional); }
-    .vt-foto { position: relative; height: var(--vt-alto-foto); background: radial-gradient(120% 90% at 50% 30%, #2a3557 0%, #0d1322 75%); }
-    .vt-foto img { position: absolute; inset: 6px 0 0; width: 100%; height: calc(100% - 6px); object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.7)); }
+    .vt-foto { position: relative; aspect-ratio: var(--vt-forma-foto); background: #0d1322; overflow: hidden; }
+    .vt-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .vt-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, #0d1322, rgba(13,22,34,0)); pointer-events: none; }
     .vt-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; color: #0b0f19; background: var(--vt-color); }
     .vt-precio { position: absolute; right: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 8px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 15px; color: #fff; background: rgba(11,15,25,.85); border: 1px solid #8f6d2b; }
     .vt-precio small { font-family: 'Montserrat', sans-serif; font-size: 8.5px; color: var(--dorado-claro); }
@@ -524,9 +528,10 @@
     .vt-mas-filtros .fila { margin-top: 6px; }
     .vt-fila-botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .vt-limpiar { font-size: 11px; font-weight: 700; color: var(--suave); text-decoration: underline; }
-    .vt-pot span img { width: 100%; max-width: 34px; height: auto; border-radius: 5px; }
+    .vt-pot span img { width: 100%; max-width: 32px; height: auto; border-radius: 6px; }
+    .vt-pot span.no img { opacity: .9; }
     .vt-pot-nota { margin-top: 3px; font-size: 8.5px; color: var(--suave); text-align: center; }
-    .vt-pot-item img { flex: none; width: 54px; height: auto; border-radius: 7px; }
+    .vt-pot-item img { flex: none; width: 58px; height: auto; border-radius: 8px; }
     .vt-tres { display: grid; gap: 6px; margin-top: 10px; }
     .vt-tres div { padding: 7px 9px; border-radius: 9px; background: rgba(11,15,25,.7); border-left: 3px solid var(--dorado); font-size: 11.5px; line-height: 1.45; color: #e5e7eb; text-align: left; }
     .vt-tres b { color: var(--dorado-claro); }
@@ -538,7 +543,7 @@
         .vt-tres { grid-template-columns: repeat(3, 1fr); }
         .vt-mas { max-width: 420px; }
     }
-    @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } :root { --vt-alto-foto: 150px; } }
+    @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }  }
 </style>
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -762,7 +767,7 @@
                 <tr><td>Cambio de nombre</td><td>100 Centi</td></tr>
                 <tr><td>Stud propio (nombre y colores)</td><td>500 Centi</td></tr>
             </table>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">El equipo tiene cuatro piezas: el látigo da fuerza y empuje al latigazo; las botas, mejor arranque en la salida y en el remate; la brida, estabilidad en curvas, charcos y nieve; y el corazón hace que la estamina se gaste más lento. Cada metal da una ventaja pequeña: ayuda, pero no decide la carrera. El equipo completo de cada liga se gana gratis al pasar su tramo de niveles. Durante la Beta, el equipo ganado jugando se reinicia al comenzar la Temporada 1; el adquirido con Gloria se respeta.</div></details>
+            <details class="explica"><summary>Ver explicación</summary><div class="nota">El equipo tiene cuatro piezas: la fusta da fuerza y empuje al fustazo; la brida, firmeza y control del jinete sobre el caballo; las botas, estabilidad en la cancha cuando cambian el clima y la pista; y el corazón hace que la estamina se gaste más lento. Cada metal da una ventaja pequeña: ayuda, pero no decide la carrera. El equipo completo de cada liga se gana gratis al pasar su tramo de niveles. Durante la Beta, el equipo ganado jugando se reinicia al comenzar la Temporada 1; el adquirido con Gloria se respeta.</div></details>
         </div>
 
         <div class="punto-mk"><h4><span>10</span>Las monedas</h4>
@@ -1145,10 +1150,10 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     // "valor" es lo que recibe el cobrador; "nombre" y "estilo" es lo que ve el jugador.
     // Para agregar una raza nueva, se agrega un renglón.
     const RAZAS_A_LA_VENTA = [
-        { valor: "Americano", nombre: "Americano", estilo: "Acechador", color: "r-azul", foto: "/BDG_Marketplace_Raza_Americano_Alazan_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
-        { valor: "Árabe", nombre: "Árabe", estilo: "Fondista", color: "r-verde", foto: "/BDG_Marketplace_Raza_Arabe_Tordo_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
-        { valor: "Cuarto de Milla", nombre: "Cuarto de Milla", estilo: "Puntero", color: "r-naranja", foto: "/BDG_Marketplace_Raza_Cuarto_de_Milla_Castano_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" },
-        { valor: "Inglés", nombre: "Patilargo", estilo: "Rematador", color: "r-violeta", foto: "/BDG_Marketplace_Raza_Patilargo_Negro_Retrato_Cabeza_Pecho.png", encuadre: "50% 20%" }
+        { valor: "Americano", nombre: "Americano", estilo: "Acechador", color: "r-azul", foto: "/BDG_Caballo_Americano_Lateral.jpg", encuadre: "35% 55%" },
+        { valor: "Árabe", nombre: "Árabe", estilo: "Fondista", color: "r-verde", foto: "/BDG_Caballo_Arabe_Lateral.jpg", encuadre: "35% 55%" },
+        { valor: "Cuarto de Milla", nombre: "Cuarto de Milla", estilo: "Puntero", color: "r-naranja", foto: "/BDG_Caballo_Cuarto_de_Milla_Lateral.jpg", encuadre: "35% 55%" },
+        { valor: "Inglés", nombre: "Inglés", estilo: "Rematador", color: "r-violeta", foto: "/BDG_Caballo_Ingles_Lateral.jpg", encuadre: "35% 55%" }
     ];
 
     // ---------- CATEGORÍAS Y ARTÍCULOS (precios aprobados; se venden muy pronto) ----------
@@ -1200,7 +1205,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     const COLORES_STUD = { principal: "Chaquetilla", secundario: "Segundo color", gorra: "Gorra", mantilla: "Mantilla del caballo" };
     const COLORES_INICIALES = { principal: "#0033A0", secundario: "#FFD100", gorra: "#FFD100", mantilla: "#0033A0", diseno: "banda" };
     const PELAJES = { "alazán": "#9C4A1A", "castaño": "#5E3418", "negro": "#1A1A1A", "tordillo": "#9DA3A8", "bayo": "#C9A060", "blanco": "#EDEBE6" };
-    const PARTES_EQUIPO = { latigo: "Látigo", botas: "Botas", brida: "Brida", corazon: "Corazón" };
+    const PARTES_EQUIPO = { latigo: "Fusta", botas: "Botas", brida: "Brida", corazon: "Corazón" };
     // nombre que ve el jugador de cada skin (el código va en el cobrador: parte_liga)
     const NOMBRE_SKIN = (id) => { const [parte, liga] = id.split("_"); return (PARTES_EQUIPO[parte] || parte) + " de " + (liga || ""); };
 
@@ -1365,7 +1370,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     const VT_ORDEN_RAZA = ["Americano", "Árabe", "Cuarto de Milla", "Inglés"];       // prioridad: Americano y Árabe
     // Potencias: nombre, pieza del equipo y para qué sirve.
     const VT_POTENCIAS = [
-        { clave: "remate",      nombre: "Remate",      pieza: "Látigo",     dibujo: "latigo",     texto: "Fuerza y empuje en el latigazo." },
+        { clave: "remate",      nombre: "Remate",      pieza: "Fusta",      dibujo: "latigo",     texto: "Fuerza y empuje en el fustazo." },
         { clave: "velocidad",   nombre: "Velocidad",   pieza: "Herraduras", dibujo: "herraduras", texto: "Más paso. Ayuda al que baja de distancia." },
         { clave: "firmeza",     nombre: "Firmeza",     pieza: "Brida",      dibujo: "brida",      texto: "El jinete firme y en control del caballo." },
         { clave: "estabilidad", nombre: "Estabilidad", pieza: "Botas",      dibujo: "botas",      texto: "Agarre en la cancha cuando cambian el clima y la pista." },
@@ -1374,8 +1379,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     ];
     // Imágenes de las potencias (mismo estilo de Mi Stud). Si falta alguna en la página, se usan los dibujos.
     const VT_IMAGEN_POTENCIA = {
-        remate: "/BDG_MiStud_Equipo_Latigo.png", velocidad: "/BDG_MiStud_Equipo_Herraduras.png", firmeza: "/BDG_MiStud_Equipo_Brida.png",
-        estabilidad: "/BDG_MiStud_Equipo_Botas.png", aliento: "/BDG_MiStud_Equipo_Corazon.png", visibilidad: "/BDG_MiStud_Equipo_Lentes.png"
+        remate: "/BDG_Potencia_Fusta.jpg", velocidad: "/BDG_Potencia_Herraduras.jpg", firmeza: "/BDG_Potencia_Brida.jpg",
+        estabilidad: "/BDG_Potencia_Botas.jpg", aliento: "/BDG_Potencia_Corazon.jpg", visibilidad: "/BDG_Potencia_Lentes.jpg"
     };
     let vtConImagenes = false;
     function vtIcono(p, metal, tam) {
@@ -1545,6 +1550,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             '<div class="vt-pot-item">' + vtIcono(p, "oro", 40) + "<div><b>" + p.nombre + "</b><i>" + p.pieza + "</i><small>" + p.texto + "</small></div></div>").join("");
     }
     vtPintarPotencias();
+    const vtRazaPedida = new URLSearchParams(location.search).get("raza");
+    if (vtRazaPedida && VT_ORDEN_RAZA.includes(vtRazaPedida)) vtFiltro.raza = vtRazaPedida;
     vtPintarFiltros();
     vtPintar();
     // si las seis imágenes de las potencias están en la página, se usan en vez de los dibujos
@@ -1618,7 +1625,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const chico = ARTICULOS[c.clave].length === 3;
         let html = '<section class="oculto" data-seccion="' + c.clave + '"><div class="cab"><h3 class="foil">' + c.nombre + "</h3><i></i></div>";
         if (c.clave === "equipo") {
-            html += '<p class="pago" style="margin:0 14px 4px;">Látigo, botas, brida y corazón. Se gana gratis al subir de liga, o lo adquieres aquí. Se pone solo si es mejor que el que tienes.</p>';
+            html += '<p class="pago" style="margin:0 14px 4px;">Fusta, botas, brida y corazón. Se gana gratis al subir de liga, o lo adquieres aquí. Se pone solo si es mejor que el que tienes.</p>';
             html += '<div class="rejilla">' + ARTICULOS.equipo.map((e) =>
                 '<article class="tile ' + e.metal + '"><div class="arte" style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;padding:6px;">' +
                 Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, e.metal, 44)).join("") + '</div>' +
@@ -1744,8 +1751,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             '<rect x="22" y="108" width="76" height="9" rx="4" fill="' + c.mantilla + '" stroke="#000" stroke-opacity=".5"/></svg>';
     }
     // dibujos de Mi Stud (diseño ChatGPT 26-nov)
-    const ICONOS_EQUIPO = { casco: "/BDG_MiStud_Equipo_Casco.png", lentes: "/BDG_MiStud_Equipo_Lentes.png", botas: "/BDG_MiStud_Equipo_Botas.png", guantes: "/BDG_MiStud_Equipo_Guantes.png", silla: "/BDG_MiStud_Equipo_Silla.png" };
-    const RETRATOS_RAZA = { americano: "/BDG_Marketplace_Raza_Americano_Alazan_Retrato_Cabeza_Pecho.png", arabe: "/BDG_Marketplace_Raza_Arabe_Tordo_Retrato_Cabeza_Pecho.png", cuarto: "/BDG_Marketplace_Raza_Cuarto_de_Milla_Castano_Retrato_Cabeza_Pecho.png", patilargo: "/BDG_Marketplace_Raza_Patilargo_Negro_Retrato_Cabeza_Pecho.png" };
+    const ICONOS_EQUIPO = { latigo: "/BDG_Potencia_Fusta.jpg", brida: "/BDG_Potencia_Brida.jpg", corazon: "/BDG_Potencia_Corazon.jpg", casco: "/BDG_MiStud_Equipo_Casco.png", lentes: "/BDG_Potencia_Lentes.jpg", botas: "/BDG_Potencia_Botas.jpg", guantes: "/BDG_MiStud_Equipo_Guantes.png", silla: "/BDG_MiStud_Equipo_Silla.png" };
+    const RETRATOS_RAZA = { americano: "/BDG_Caballo_Americano_Lateral.jpg", arabe: "/BDG_Caballo_Arabe_Lateral.jpg", cuarto: "/BDG_Caballo_Cuarto_de_Milla_Lateral.jpg", ingles: "/BDG_Caballo_Ingles_Lateral.jpg", patilargo: "/BDG_Caballo_Ingles_Lateral.jpg" };
     function retratoRaza(raza) {
         const r = String(raza || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         const k = Object.keys(RETRATOS_RAZA).find((x) => r.indexOf(x) >= 0);

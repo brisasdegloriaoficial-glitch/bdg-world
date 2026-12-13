@@ -161,6 +161,8 @@
         .ejemplar-card img { display: block; width: 100%; aspect-ratio: 614 / 768; object-fit: cover; object-position: center top; }
         .ejemplar-label { padding: 12px 10px; text-align: center; font-family: 'Noto Serif', Georgia, serif; color: var(--dorado-claro); font-size: 16px; }
         .ejemplar-label small { display: block; font-family: 'Montserrat', sans-serif; color: var(--suave); font-size: 11.5px; }
+        .ejemplar-raza { display: block; text-decoration: none; }
+        .ejemplar-raza img { aspect-ratio: 362 / 708; object-position: center bottom; }
         .ejemplar-ver { position: absolute; top: 8px; right: 10px; color: var(--dorado-claro); font-size: 18px; text-shadow: 0 1px 4px #000; }
 
         /* ---------- Gloria ---------- */
@@ -940,32 +942,28 @@
     <section id="ejemplares" class="seccion">
         <div class="seccion-interior">
             <span class="antetitulo-seccion">Ejemplares</span>
-            <h2>Caballos del proyecto</h2>
-            <p class="entrada">Cada caballo tiene características propias y una especialización que influye en su rendimiento según el ambiente de carrera. Fuera de su ambiente, rinde menos.</p>
+            <h2>Escoge tu caballo</h2>
+            <p class="entrada">En el Marketplace tienes más de 400 caballos para escoger. Cada uno muestra dónde corre, cómo corre y las potencias que más aprovecha. Escoge el tuyo o ármalo a tu gusto.</p>
             <div class="rejilla cuatro ejemplares">
-                <div class="ejemplar-card" onclick="abrirVitrina('/Ejemplar_Fundador_1_Full.jpg', 'Caballo del proyecto')">
-                    <img src="/Ejemplar_Fundador_1.jpg" alt="Caballo del proyecto">
-                    <span class="ejemplar-ver">⤢</span>
-                    <div class="ejemplar-label">Ejemplar 1<small>Ver en grande</small></div>
-                </div>
-                <div class="ejemplar-card" onclick="abrirVitrina('/Ejemplar_Fundador_2_Full.jpg', 'Caballo del proyecto')">
-                    <img src="/Ejemplar_Fundador_2.jpg" alt="Caballo del proyecto">
-                    <span class="ejemplar-ver">⤢</span>
-                    <div class="ejemplar-label">Ejemplar 2<small>Ver en grande</small></div>
-                </div>
-                <div class="ejemplar-card" onclick="abrirVitrina('/Ejemplar_Fundador_3_Full.jpg', 'Caballo del proyecto')">
-                    <img src="/Ejemplar_Fundador_3.jpg" alt="Caballo del proyecto">
-                    <span class="ejemplar-ver">⤢</span>
-                    <div class="ejemplar-label">Ejemplar 3<small>Ver en grande</small></div>
-                </div>
-                <div class="ejemplar-card" onclick="abrirVitrina('/Ejemplar_Fundador_4_Full.jpg', 'Caballo del proyecto')">
-                    <img src="/Ejemplar_Fundador_4.jpg" alt="Caballo del proyecto">
-                    <span class="ejemplar-ver">⤢</span>
-                    <div class="ejemplar-label">Ejemplar 4<small>Ver en grande</small></div>
-                </div>
+                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Americano#vitrina">
+                    <img src="/BDG_Caballo_Americano_Noche.jpg" alt="Caballo Americano" loading="lazy">
+                    <div class="ejemplar-label">Americano<small>Ver sus caballos</small></div>
+                </a>
+                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Árabe#vitrina">
+                    <img src="/BDG_Caballo_Arabe_Noche.jpg" alt="Caballo Árabe" loading="lazy">
+                    <div class="ejemplar-label">Árabe<small>Ver sus caballos</small></div>
+                </a>
+                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Cuarto de Milla#vitrina">
+                    <img src="/BDG_Caballo_Cuarto_de_Milla_Noche.jpg" alt="Caballo Cuarto de Milla" loading="lazy">
+                    <div class="ejemplar-label">Cuarto de Milla<small>Ver sus caballos</small></div>
+                </a>
+                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Inglés#vitrina">
+                    <img src="/BDG_Caballo_Ingles_Noche.jpg" alt="Caballo Inglés" loading="lazy">
+                    <div class="ejemplar-label">Inglés<small>Ver sus caballos</small></div>
+                </a>
             </div>
-            <p class="nota-pequena">Desde la Versatilidad Básica de 10 Gloria hasta la Excepcional de 100 Gloria. En el Marketplace ves qué incluye cada una. El precio no compra victorias.</p>
-            <div class="acceso"><a class="boton-dorado" href="/tienda_bdg.html">EXPLORAR MARKETPLACE</a></div>
+            <p class="nota-pequena">Desde la Versatilidad Básica de 10 Gloria hasta la Excepcional de 100 Gloria. El precio no compra victorias.</p>
+            <div class="acceso"><a class="boton-dorado" href="/tienda_bdg.html#vitrina">VER TODOS LOS CABALLOS</a></div>
         </div>
     </section>
 
@@ -973,7 +971,7 @@
         <div class="seccion-interior">
             <span class="antetitulo-seccion">Personalización</span>
             <h2>Equipo de carrera</h2>
-            <p class="entrada">Látigo para la fuerza del latigazo, botas para la salida y el remate, brida para la estabilidad en curvas y charcos, y corazón para que la estamina rinda más. Se gana jugando al subir de liga o se adquiere en el Marketplace. Ayuda, pero tu habilidad decide la carrera.</p>
+            <p class="entrada">Fusta para la fuerza del fustazo, brida para la firmeza del jinete, botas para la estabilidad en la cancha y corazón para que la estamina rinda más. Se gana jugando al subir de liga o se adquiere en el Marketplace. Ayuda, pero tu habilidad decide la carrera.</p>
             <div class="acceso" style="margin-top:0;"><a class="boton-dorado" href="/tienda_bdg.html">VER ARTÍCULOS EN MARKETPLACE</a></div>
         </div>
     </section>
