@@ -1240,9 +1240,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         { clave: "comida", nombre: "Comida", imagen: "cat_comida" },
         { clave: "entrenamiento", nombre: "Entrenamiento", imagen: "cat_entrenamiento" },
         { clave: "cuidados", nombre: "Cuidados", imagen: "cat_cuidados" },
-        { clave: "stud", nombre: "Mi Stud", imagen: "cat_stud" }
+        { clave: "establo", nombre: "Establo", imagen: "cat_establo" }
     ];
-    IMAGENES.cat_stud = "/BDG_Marketplace_Categoria_Mi_Stud_Caballeriza.jpg";
+    IMAGENES.cat_establo = "/BDG_Marketplace_Categoria_Establo_Caballeriza_Noche.jpg";
     const ARTICULOS = {
         // EQUIPO DE CARRERA: se vende el equipo completo. Precios solo para mostrar: el que cobra es el cobrador.
         equipo: [
@@ -1268,6 +1268,11 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         cuidados: [
             { dibujo: "cepillo", nombre: "Cepillado y baño", texto: "5 % de energía", precio: "10 Centi", fondo: "cuadra" },
             { dibujo: "veterinario", nombre: "Veterinario", texto: "15 % de energía", precio: "20 Centi", fondo: "cuadra" }
+        ],
+        // ESTABLO (13-dic-2026): servicios del stud, con los precios aprobados del 17-nov
+        establo: [
+            { dibujo: "baul", liga: "oro", nombre: "Stud propio", texto: "Tu stud con nombre y colores propios", precio: "500 Centi", fondo: "cuadra" },
+            { dibujo: "nombre", nombre: "Cambio de nombre", texto: "Cambia el nombre de tu caballo", precio: "100 Centi", fondo: "cuadra" }
         ]
     };
     // Ligas del equipo: las abiertas se ven con candado; las próximas dicen "Próximamente".
@@ -1725,7 +1730,6 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const clave = b.dataset.categoria;
         document.querySelectorAll(".categoria").forEach((x) => x.classList.toggle("activa", x === b));
         if (clave === "caballos") { $("seccion_caballos").scrollIntoView({ behavior: "smooth" }); return; }
-        if (clave === "stud") { abrirStud(); return; }
         document.querySelectorAll("[data-seccion]").forEach((s) => s.classList.toggle("oculto", s.dataset.seccion !== clave));
         document.querySelector('[data-seccion="' + clave + '"]').scrollIntoView({ behavior: "smooth" });
     });
