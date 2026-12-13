@@ -22,6 +22,10 @@
   Las imágenes de categorías y monedas van metidas dentro de este archivo (IMAGENES, al final).
   1-dic-2026: EQUIPO DE CARRERA a la venta (látigo, botas, brida, corazón) por equipo completo: Cobre 3, Plata 6, Oro 10,
   Platino 20, Diamante 30 Gloria. El precio lo pone el cobrador (/comprar-equipo); aquí solo se muestra. 1 Gloria = 1.000 Centi.
+  13-dic-2026: VITRINA DE CABALLOS arriba (cada versatilidad × combinación × raza, con filtros y potencias) y bloque
+  POTENCIA TU CABALLO. "ELEGIR ESTE" solo llena el armador; la compra sigue igual por el cobrador.
+  13-dic-2026 (2): Más filtros (pista, clima, horario), la raza ya no trae estilo fijo, distancias siempre vecinas en el
+  armador, potencias "que más aprovecha", imágenes de potencias (BDG_MiStud_Equipo_*.png) cuando estén las seis, vista de PC.
 -->
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500;600;700;800&family=Noto+Serif:wght@500&display=swap');
@@ -459,13 +463,90 @@
       #seccion_stud .stud-caballos { grid-template-columns:repeat(3,minmax(0,1fr)); }
       #seccion_stud .chip.disenio-chaquetilla { min-height:116px; }
     }
+
+    /* ===== VITRINA DE CABALLOS (13-dic-2026) — VALORES AJUSTABLES: colores y tamaños aquí ===== */
+    :root { --vt-basica: #3ddc84; --vt-intermedia: #b9c2cc; --vt-amplia: #d4af37; --vt-avanzada: #e6e9ef; --vt-excepcional: #7fdcff; --vt-alto-foto: 128px; --vt-icono: 26px; }
+    .vt-intro { margin: 0 12px; padding: 14px 12px; border-radius: 14px; background: linear-gradient(180deg, #16203a, #0d1426); text-align: center; }
+    .vt-intro h2 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 22px; letter-spacing: 1px; }
+    .vt-intro p { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: #e5e7eb; }
+    .vt-intro .vt-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .vt-intro .vt-dos button { padding: 10px 6px; border-radius: 10px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 12.5px; letter-spacing: .5px; }
+    .vt-oro { border: 1.5px solid #5a4010; background: linear-gradient(180deg, #fff6cf 0%, #f2d77f 40%, #d4af37 65%, #a7801c 100%); color: #1a1205; }
+    .vt-linea { border: 1.5px solid #c5a059; background: #0d1322; color: var(--dorado-claro); }
+    .vt-filtros { margin: 10px 12px 0; display: grid; gap: 6px; }
+    .vt-filtros .fila { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .vt-filtros .fila::-webkit-scrollbar { display: none; }
+    .vt-filtros b { flex: none; align-self: center; font-size: 10.5px; color: var(--dorado-claro); min-width: 62px; }
+    .vt-filtros .chip { flex: none; padding: 4px 9px; font-size: 11px; }
+    .vt-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 10px 12px 0; }
+    .vt-card { position: relative; display: flex; flex-direction: column; border-radius: 13px; overflow: hidden; background: #0d1322; border: 1.5px solid var(--vt-color, #c5a059); box-shadow: 0 0 10px rgba(0,0,0,.5); transition: box-shadow .2s; }
+    .vt-card:hover { box-shadow: 0 0 0 1px rgba(255,233,168,.4), 0 0 16px rgba(255,214,106,.45); }
+    .vt-t-cobre { --vt-color: var(--vt-basica); } .vt-t-plata { --vt-color: var(--vt-intermedia); } .vt-t-oro { --vt-color: var(--vt-amplia); }
+    .vt-t-platino { --vt-color: var(--vt-avanzada); } .vt-t-diamante { --vt-color: var(--vt-excepcional); }
+    .vt-foto { position: relative; height: var(--vt-alto-foto); background: radial-gradient(120% 90% at 50% 30%, #2a3557 0%, #0d1322 75%); }
+    .vt-foto img { position: absolute; inset: 6px 0 0; width: 100%; height: calc(100% - 6px); object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.7)); }
+    .vt-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; color: #0b0f19; background: var(--vt-color); }
+    .vt-precio { position: absolute; right: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 8px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 15px; color: #fff; background: rgba(11,15,25,.85); border: 1px solid #8f6d2b; }
+    .vt-precio small { font-family: 'Montserrat', sans-serif; font-size: 8.5px; color: var(--dorado-claro); }
+    .vt-cuerpo { flex: 1; display: flex; flex-direction: column; padding: 7px 8px 8px; }
+    .vt-cuerpo h4 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 14px; color: #fff; line-height: 1.1; }
+    .vt-estilo { font-size: 10.5px; font-weight: 800; color: var(--vt-color); margin-top: 2px; }
+    .vt-gancho { margin-top: 5px; font-size: 10.5px; line-height: 1.4; color: #e5e7eb; }
+    .vt-donde { list-style: none; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(197,160,89,.3); display: grid; gap: 2px; }
+    .vt-donde li { display: flex; gap: 4px; font-size: 9.5px; line-height: 1.35; color: #cbd5e1; }
+    .vt-donde li b { flex: none; width: 50px; color: var(--dorado-claro); font-weight: 700; }
+    .vt-pot-tit { margin-top: 6px; font-size: 9px; font-weight: 700; color: var(--suave); text-align: center; }
+    .vt-pot { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-top: 3px; }
+    .vt-pot span { display: grid; place-items: center; }
+    .vt-pot span svg { width: var(--vt-icono); height: var(--vt-icono); }
+    .vt-pot span.no { opacity: .22; filter: grayscale(1); }
+    .vt-botones { margin-top: auto; padding-top: 8px; display: grid; gap: 5px; }
+    .vt-botones button { padding: 8px 4px; border-radius: 9px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 11.5px; letter-spacing: .4px; }
+    .vt-botones .vt-gratis { border: 1.5px solid #3ddc84; color: #b9ffd6; background: rgba(61,220,132,.1); font-size: 10.5px; }
+    .vt-mas { display: block; width: calc(100% - 24px); margin: 12px auto 0; padding: 11px; border-radius: 10px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
+    .vt-vacio { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--suave); padding: 16px 0; }
+    .vt-potencias { margin: 14px 12px 0; padding: 14px 12px; border-radius: 14px; background: linear-gradient(180deg, #121a2e, #0b1020); scroll-margin-top: 12px; }
+    .vt-potencias h3 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 19px; text-align: center; }
+    .vt-potencias > p { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #e5e7eb; text-align: center; }
+    .vt-pot-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+    .vt-pot-item { display: flex; gap: 7px; align-items: center; padding: 7px; border-radius: 10px; border: 1px solid rgba(197,160,89,.45); background: #0d1322; }
+    .vt-pot-item svg { flex: none; width: 40px; height: 40px; }
+    .vt-pot-item b { display: block; font-size: 12px; color: #fff; }
+    .vt-pot-item i { display: block; font-style: normal; font-size: 9.5px; color: var(--dorado-claro); font-weight: 700; }
+    .vt-pot-item small { display: block; font-size: 9.5px; line-height: 1.35; color: #cbd5e1; margin-top: 1px; }
+    .vt-armar-aviso { margin-top: 8px; font-size: 12px; font-weight: 700; color: #b9ffd6; min-height: 0; }
+    @media (min-width: 600px) { .vt-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* ----- 13-dic (2): más filtros, potencias en imagen, qué trae / qué sumas, PC ----- */
+    .vt-mas-filtros summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--dorado-claro); padding: 4px 10px; border: 1px solid var(--dorado); border-radius: 999px; }
+    .vt-mas-filtros summary::-webkit-details-marker { display: none; }
+    .vt-mas-filtros summary::before { content: "▸"; transition: transform .2s; }
+    .vt-mas-filtros[open] summary::before { transform: rotate(90deg); }
+    .vt-mas-filtros .fila { margin-top: 6px; }
+    .vt-fila-botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .vt-limpiar { font-size: 11px; font-weight: 700; color: var(--suave); text-decoration: underline; }
+    .vt-pot span img { width: 100%; max-width: 34px; height: auto; border-radius: 5px; }
+    .vt-pot-nota { margin-top: 3px; font-size: 8.5px; color: var(--suave); text-align: center; }
+    .vt-pot-item img { flex: none; width: 54px; height: auto; border-radius: 7px; }
+    .vt-tres { display: grid; gap: 6px; margin-top: 10px; }
+    .vt-tres div { padding: 7px 9px; border-radius: 9px; background: rgba(11,15,25,.7); border-left: 3px solid var(--dorado); font-size: 11.5px; line-height: 1.45; color: #e5e7eb; text-align: left; }
+    .vt-tres b { color: var(--dorado-claro); }
+    @media (min-width: 760px) {
+        .vt-intro, .vt-potencias { margin-left: 24px; margin-right: 24px; }
+        .vt-filtros, .vt-grilla { margin-left: 24px; margin-right: 24px; }
+        .vt-intro p, .vt-potencias > p { max-width: 640px; margin-left: auto; margin-right: auto; }
+        .vt-pot-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .vt-tres { grid-template-columns: repeat(3, 1fr); }
+        .vt-mas { max-width: 420px; }
+    }
+    @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } :root { --vt-alto-foto: 150px; } }
 </style>
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <nav class="barra-mk">
     <a href="/">Inicio</a>
-    <a href="#seccion_caballos" class="activo">Caballo Retador</a>
+    <a href="#vitrina" class="activo">Caballos</a>
+    <a href="#seccion_caballos">Arma el tuyo</a>
     <a href="#explorar">Artículos</a>
     <a href="#como_funciona">Cómo funciona</a>
     <a href="/whitepaper.html">Whitepaper</a>
@@ -487,12 +568,41 @@
     <span class="rombo"></span>
     <div id="barra_jugador" class="sesion oculto"><span>Sesión iniciada</span><button id="boton_salir" type="button">Salir</button></div>
 
+    <!-- ===== VITRINA DE CABALLOS (13-dic-2026): caballos ya armados para ver lo que puede hacer cada uno ===== -->
+    <section id="vitrina" style="scroll-margin-top:12px">
+        <div class="vt-intro marco">
+            <h2 class="foil">Escoge tu caballo</h2>
+            <p>Mira lo que puede hacer cada caballo: dónde corre, cómo corre y sus potencias. Escoge uno de la vitrina o ármalo a tu gusto. Después lo potencias como quieras.</p>
+            <div class="vt-dos">
+                <button type="button" class="vt-oro" id="vt_ir_vitrina">VER LA VITRINA</button>
+                <button type="button" class="vt-linea" id="vt_ir_armar">ARMAR EL MÍO</button>
+            </div>
+        </div>
+        <div class="vt-filtros" id="vt_filtros"></div>
+        <div class="vt-grilla" id="vt_grilla"></div>
+        <button type="button" class="vt-mas vt-linea" id="vt_mas">VER MÁS CABALLOS</button>
+    </section>
+
+    <!-- ===== POTENCIAS: la dualidad (caballo + potencias que tú le sumas) ===== -->
+    <section class="vt-potencias marco" id="vt_potencias">
+        <h3 class="foil">Potencia tu caballo</h3>
+        <p>Arranca con el caballo del precio que quieras y súmale las potencias que quieras. Cada caballo se puede potenciar, sin importar su precio.</p>
+        <div class="vt-tres">
+            <div><b>Lo que trae tu caballo:</b> su versatilidad, es decir, dónde y cómo corre (pista, distancias, estilo, clima y horario).</div>
+            <div><b>Lo que tú le sumas:</b> las potencias. Cada una sale de una pieza del equipo de carrera.</div>
+            <div><b>Cómo se consiguen:</b> se ganan jugando al subir de liga, o se adquieren en el Equipo de carrera.</div>
+        </div>
+        <div class="vt-pot-lista" id="vt_pot_lista"></div>
+        <button type="button" class="vt-mas vt-oro" id="vt_ver_equipo">VER EL EQUIPO DE CARRERA</button>
+    </section>
+
     <!-- ===== CABALLO RETADOR (lo único que se cobra hoy) ===== -->
     <section class="destacada marco" id="seccion_caballos">
         <div class="escena"></div><div class="luces"></div><div class="chispas"></div>
         <span class="cinta">OFERTA DE LANZAMIENTO<small>2 POR EL PRECIO DE 1</small></span>
         <div class="contenido">
-            <h2 class="foil" id="nombre_producto">Escoge tu caballo</h2>
+            <h2 class="foil" id="nombre_producto">Arma tu caballo</h2>
+            <div id="vt_aviso_armar" class="vt-armar-aviso"></div>
             <p class="sub">1. Escoge la versatilidad del caballo</p>
             <div class="tipos" id="tipos"></div>
             <div class="pestanas" id="pestanas"></div>
@@ -1152,7 +1262,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     $("razas").innerHTML = RAZAS_A_LA_VENTA.map((r, i) =>
         '<button class="raza ' + r.color + '" type="button" data-raza="' + r.valor + '" aria-label="Raza ' + r.nombre + '">' +
         '<div class="foto" style="background-image:url(' + r.foto + ");background-position:" + r.encuadre + '"></div>' +
-        '<div class="rotulo">' + r.nombre + "<small>" + r.estilo + "</small></div></button>").join("");
+        '<div class="rotulo">' + r.nombre + "<small>Cualquier estilo</small></div></button>").join("");
     $("razas").addEventListener("click", (ev) => {
         const b = ev.target.closest("button[data-raza]");
         if (!b) return;
@@ -1190,6 +1300,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             // si se pasa de la cuenta, sale la más vieja (nunca la que siempre va)
             while (lista.length > r.n) { const i = lista.findIndex((x) => x !== r.incluye); lista.splice(i, 1); }
         }
+        // dos grupos de distancia van juntos solo si son vecinos: si quedan cortas y largas, la otra se cambia por medianas
+        if (s === "distancia" && r.n === 2 && lista.length === 2 && !lista.includes("medianas")) lista = [o, "medianas"];
         caballos[caballoActivo].segmentos[s] = OPCIONES[s].filter((x) => lista.includes(x));
         if (s === "clima") caballos[caballoActivo].segmentos.condicion = condicionDe(caballos[caballoActivo].segmentos.clima);
         pintarCompra();
@@ -1239,6 +1351,252 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     }
     reiniciarCaballos();
     pintarCompra();
+
+
+    // =====================================================================
+    // ---------- VITRINA DE CABALLOS (13-dic-2026) ----------
+    // Muestra cada combinación posible de cada versatilidad y cada raza, ya armada,
+    // para que la gente vea lo que hace cada caballo. "ELEGIR ESTE" llena el armador
+    // de abajo (la compra sigue igual, por el cobrador).
+    // =====================================================================
+    // ----- VALORES AJUSTABLES -----
+    const VT_POR_PAGINA = 12;                                         // tarjetas que se muestran cada vez
+    const VT_ORDEN_VERSATILIDAD = ["diamante", "platino", "oro", "plata", "cobre"];  // la de arriba sale primero
+    const VT_ORDEN_RAZA = ["Americano", "Árabe", "Cuarto de Milla", "Inglés"];       // prioridad: Americano y Árabe
+    // Potencias: nombre, pieza del equipo y para qué sirve.
+    const VT_POTENCIAS = [
+        { clave: "remate",      nombre: "Remate",      pieza: "Látigo",     dibujo: "latigo",     texto: "Fuerza y empuje en el latigazo." },
+        { clave: "velocidad",   nombre: "Velocidad",   pieza: "Herraduras", dibujo: "herraduras", texto: "Más paso. Ayuda al que baja de distancia." },
+        { clave: "firmeza",     nombre: "Firmeza",     pieza: "Brida",      dibujo: "brida",      texto: "El jinete firme y en control del caballo." },
+        { clave: "estabilidad", nombre: "Estabilidad", pieza: "Botas",      dibujo: "botas",      texto: "Agarre en la cancha cuando cambian el clima y la pista." },
+        { clave: "aliento",     nombre: "Aliento",     pieza: "Corazón",    dibujo: "corazon",    texto: "La estamina dura más. Ayuda al que sube de distancia." },
+        { clave: "visibilidad", nombre: "Visibilidad", pieza: "Lentes",     dibujo: "lentes",     texto: "Ve mejor de noche, con lluvia y con nieve." }
+    ];
+    // Imágenes de las potencias (mismo estilo de Mi Stud). Si falta alguna en la página, se usan los dibujos.
+    const VT_IMAGEN_POTENCIA = {
+        remate: "/BDG_MiStud_Equipo_Latigo.png", velocidad: "/BDG_MiStud_Equipo_Herraduras.png", firmeza: "/BDG_MiStud_Equipo_Brida.png",
+        estabilidad: "/BDG_MiStud_Equipo_Botas.png", aliento: "/BDG_MiStud_Equipo_Corazon.png", visibilidad: "/BDG_MiStud_Equipo_Lentes.png"
+    };
+    let vtConImagenes = false;
+    function vtIcono(p, metal, tam) {
+        return vtConImagenes ? '<img src="' + VT_IMAGEN_POTENCIA[p.clave] + '" alt="">' : dibujo(p.dibujo, metal, tam);
+    }
+    // Potencia que más aprovecha cada grupo de distancias.
+    const VT_POTENCIA_DISTANCIA = { cortas: "velocidad", medianas: "remate", largas: "aliento" };
+    // Estilo que mejor le va a cada grupo de distancias (para ordenar las mejores combinaciones primero).
+    const VT_AFINIDAD = { puntero: ["cortas"], acechador: ["medianas"], fondista: ["largas"], rematador: ["medianas", "largas"] };
+    const VT_PALABRA = { grama: "Grama", arena: "Arena", cortas: "Cortas", medianas: "Medianas", largas: "Largas",
+        puntero: "Puntero", acechador: "Acechador", fondista: "Fondista", rematador: "Rematador",
+        seco: "Seco", lluvia: "Lluvia", nieve: "Nieve", diurno: "Día", nocturno: "Noche" };
+
+    // Dibujo de las herraduras (en el mismo estilo de los demás dibujos del equipo).
+    if (!DIBUJOS.herraduras) DIBUJOS.herraduras = `
+      <path d="M27 17 C19 50 29 80 48 80 C67 80 77 50 69 17" fill="none" stroke="{MD}" stroke-width="19" stroke-linecap="round"/>
+      <path d="M27 17 C19 50 29 80 48 80 C67 80 77 50 69 17" fill="none" stroke="{M}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M30 22 C25 50 33 73 48 73" fill="none" stroke="{ML}" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="{MD}"><circle cx="25.5" cy="33" r="2.3"/><circle cx="26.5" cy="49" r="2.3"/><circle cx="32" cy="64" r="2.3"/>
+      <circle cx="70.5" cy="33" r="2.3"/><circle cx="69.5" cy="49" r="2.3"/><circle cx="64" cy="64" r="2.3"/></g>`;
+
+    function vtGrupos(op, n) {                 // todas las maneras de escoger n opciones (en orden)
+        if (n >= op.length) return [op.slice()];
+        const out = [];
+        (function rec(i, acc) {
+            if (acc.length === n) { out.push(acc.slice()); return; }
+            for (let k = i; k < op.length; k++) { acc.push(op[k]); rec(k + 1, acc); acc.pop(); }
+        })(0, []);
+        return out;
+    }
+    function vtOpcionesDe(tipo, s) {
+        const r = TIPOS_CABALLO[tipo][s], op = OPCIONES[s];
+        if (r.fijo) return [r.fijo.slice()];
+        let g = vtGrupos(op, r.n);
+        if (r.incluye) g = g.filter((x) => x.includes(r.incluye));
+        if (s === "distancia" && r.n === 2) g = g.filter((x) => x.includes("medianas"));   // solo grupos vecinos
+        return g;
+    }
+    function vtCombinaciones(tipo) {
+        let lista = [{}];
+        for (const s of ["pista", "distancia", "estilo", "clima", "horario"]) {
+            const nuevas = [];
+            for (const base of lista) for (const o of vtOpcionesDe(tipo, s)) nuevas.push(Object.assign({}, base, { [s]: o }));
+            lista = nuevas;
+        }
+        lista.forEach((c) => { c.condicion = condicionDe(c.clima); });
+        return lista;
+    }
+    function vtPotencias(tipo, seg) {
+        if (seg.estilo.length >= OPCIONES.estilo.length) return VT_POTENCIAS.map((p) => p.clave);   // todoterreno: todas
+        const lista = [];
+        seg.distancia.forEach((d) => { const p = VT_POTENCIA_DISTANCIA[d]; if (!lista.includes(p)) lista.push(p); });
+        if (seg.clima.length > 1) lista.push("estabilidad");
+        if (TIPOS_CABALLO[tipo].precio >= 40 && lista.length < 3) lista.push("firmeza");
+        return lista;
+    }
+    function vtPuntaje(raza, seg) {
+        let p = 0;
+        seg.estilo.forEach((e) => {
+            seg.distancia.forEach((d) => { if ((VT_AFINIDAD[e] || []).includes(d)) p += 1; });
+        });
+        return p;
+    }
+    function vtLista(palabras) { return palabras.map((x) => VT_PALABRA[x] || x).join(" · "); }
+    function vtY(lista) { return lista.length < 2 ? lista[0] : lista.slice(0, -1).join(", ") + " o " + lista[lista.length - 1]; }
+    function vtFrase(seg) {
+        if (seg.estilo.length >= OPCIONES.estilo.length)
+            return "Todoterreno: corre en cualquier posición, distancia, pista, clima y horario.";
+        const estilo = vtY(seg.estilo.map((e) => VT_PALABRA[e].toLowerCase()));
+        const dist = seg.distancia.length >= OPCIONES.distancia.length ? "todas las distancias"
+            : "distancias " + seg.distancia.map((d) => d).join(" y ");
+        const pista = seg.pista.length > 1 ? "grama y arena" : seg.pista[0];
+        const clima = seg.clima.length > 1 ? (seg.clima.length >= OPCIONES.clima.length ? "cualquier clima" : vtY(seg.clima)) : "";
+        const hora = seg.horario.length > 1 ? "de día y de noche" : seg.horario[0] === "diurno" ? "de día" : "de noche";
+        const frase = estilo + " en " + dist + ", en " + pista + (clima ? ", con " + clima : "") + ", " + hora + ".";
+        return frase.charAt(0).toUpperCase() + frase.slice(1);
+    }
+
+    // Arma la vitrina: cada versatilidad × cada combinación × cada raza.
+    const VT_CABALLOS = [], vtPorTipo = [];
+    VT_ORDEN_VERSATILIDAD.forEach((tipo) => {
+        if (!TIPOS_CABALLO[tipo]) return;
+        const combos = vtCombinaciones(tipo);
+        // una lista por raza (mejores combinaciones primero) y luego se turnan las razas,
+        // arrancando cada precio por una raza distinta, para que la vitrina se vea variada
+        const porRaza = VT_ORDEN_RAZA.map((valorRaza) => RAZAS_A_LA_VENTA.find((r) => r.valor === valorRaza)).filter(Boolean)
+            .map((raza) => combos.map((seg, iCombo) => ({ tipo, raza, seg, puntaje: vtPuntaje(raza, seg), iCombo }))
+                .sort((a, b) => b.puntaje - a.puntaje || a.iCombo - b.iCombo));
+        const arranque = vtPorTipo.length % porRaza.length, deEsta = [];
+        for (let i = 0; porRaza.some((l) => i < l.length); i++)
+            for (let k = 0; k < porRaza.length; k++) { const l = porRaza[(arranque + k) % porRaza.length]; if (i < l.length) deEsta.push(l[i]); }
+        vtPorTipo.push(deEsta);
+    });
+    // Se intercalan las versatilidades (uno de cada precio por turno), para que desde el principio se vea todo el abanico.
+    for (let i = 0; vtPorTipo.some((l) => i < l.length); i++)
+        vtPorTipo.forEach((l) => { if (i < l.length) { l[i].id = VT_CABALLOS.length; VT_CABALLOS.push(l[i]); } });
+
+    // ---------- filtros ----------
+    const vtFiltro = { tipo: "", raza: "", distancia: "", estilo: "", pista: "", clima: "", horario: "" };
+    let vtMasAbierto = false;
+    let vtMostrando = VT_POR_PAGINA;
+    const VT_FILAS = [
+        { clave: "tipo", nombre: "Precio", ops: VT_ORDEN_VERSATILIDAD.slice().reverse().filter((t) => TIPOS_CABALLO[t]).map((t) => [t, TIPOS_CABALLO[t].precio + " · " + TIPOS_CABALLO[t].nombre]) },
+        { clave: "raza", nombre: "Raza", ops: VT_ORDEN_RAZA.map((v) => [v, (RAZAS_A_LA_VENTA.find((r) => r.valor === v) || { nombre: v }).nombre]) },
+        { clave: "distancia", nombre: "Distancia", ops: OPCIONES.distancia.map((d) => [d, VT_PALABRA[d]]) },
+        { clave: "estilo", nombre: "Estilo", ops: OPCIONES.estilo.map((e) => [e, VT_PALABRA[e]]) },
+        { clave: "pista", nombre: "Pista", mas: true, ops: OPCIONES.pista.map((x) => [x, VT_PALABRA[x]]) },
+        { clave: "clima", nombre: "Clima", mas: true, ops: OPCIONES.clima.map((x) => [x, VT_PALABRA[x]]) },
+        { clave: "horario", nombre: "Horario", mas: true, ops: OPCIONES.horario.map((x) => [x, VT_PALABRA[x]]) }
+    ];
+    function vtFila(f) {
+        return '<div class="fila"><b>' + f.nombre + "</b>" +
+            '<button type="button" class="chip' + (vtFiltro[f.clave] ? "" : " si") + '" data-vtf="' + f.clave + '" data-vtv="">Todos</button>' +
+            f.ops.map(([v, t]) => '<button type="button" class="chip' + (vtFiltro[f.clave] === v ? " si" : "") + '" data-vtf="' + f.clave + '" data-vtv="' + v + '">' + t + "</button>").join("") +
+            "</div>";
+    }
+    function vtPintarFiltros() {
+        const hayFiltro = Object.values(vtFiltro).some(Boolean);
+        $("vt_filtros").innerHTML = VT_FILAS.filter((f) => !f.mas).map(vtFila).join("") +
+            '<div class="vt-fila-botones"><details class="vt-mas-filtros"' + (vtMasAbierto ? " open" : "") + '><summary>Más filtros</summary>' +
+            VT_FILAS.filter((f) => f.mas).map(vtFila).join("") + "</details>" +
+            (hayFiltro ? '<button type="button" class="vt-limpiar" id="vt_limpiar">Quitar filtros</button>' : "") + "</div>";
+    }
+    function vtPasa(c) {
+        if (vtFiltro.tipo && c.tipo !== vtFiltro.tipo) return false;
+        if (vtFiltro.raza && c.raza.valor !== vtFiltro.raza) return false;
+        if (vtFiltro.distancia && !c.seg.distancia.includes(vtFiltro.distancia)) return false;
+        if (vtFiltro.estilo && !c.seg.estilo.includes(vtFiltro.estilo)) return false;
+        if (vtFiltro.pista && !c.seg.pista.includes(vtFiltro.pista)) return false;
+        if (vtFiltro.clima && !c.seg.clima.includes(vtFiltro.clima)) return false;
+        if (vtFiltro.horario && !c.seg.horario.includes(vtFiltro.horario)) return false;
+        return true;
+    }
+    function vtTarjeta(c) {
+        const tp = TIPOS_CABALLO[c.tipo], seg = c.seg;
+        const tieneTodo = seg.estilo.length >= OPCIONES.estilo.length;
+        const pots = vtPotencias(c.tipo, seg);
+        const metal = tieneTodo ? "diamante" : "oro";
+        return '<article class="vt-card vt-t-' + c.tipo + '">' +
+            '<div class="vt-foto"><img loading="lazy" src="' + c.raza.foto + '" alt="Caballo ' + c.raza.nombre + '">' +
+            '<span class="vt-badge">' + (tieneTodo ? "TODOTERRENO" : tp.nombre.toUpperCase()) + "</span>" +
+            '<span class="vt-precio">' + tp.precio + " <small>GLORIA</small></span></div>" +
+            '<div class="vt-cuerpo"><h4>' + c.raza.nombre + "</h4>" +
+            '<p class="vt-estilo">' + (tieneTodo ? "Cualquier posición" : vtLista(seg.estilo)) + "</p>" +
+            '<p class="vt-gancho">' + vtFrase(seg) + "</p>" +
+            '<ul class="vt-donde">' +
+            "<li><b>Pista</b>" + vtLista(seg.pista) + "</li>" +
+            "<li><b>Distancias</b>" + vtLista(seg.distancia) + "</li>" +
+            "<li><b>Clima</b>" + vtLista(seg.clima) + "</li>" +
+            "<li><b>Horario</b>" + vtLista(seg.horario) + "</li></ul>" +
+            '<p class="vt-pot-tit">' + (tieneTodo ? "Aprovecha todas las potencias" : "Potencias que más aprovecha") + "</p>" +
+            '<div class="vt-pot">' + VT_POTENCIAS.map((p) => '<span class="' + (pots.includes(p.clave) ? "si" : "no") + '" title="' + p.nombre + " (" + p.pieza + ')">' + vtIcono(p, metal, 26) + "</span>").join("") + "</div>" +
+            '<p class="vt-pot-nota">Las potencias se le suman con el equipo de carrera</p>' +
+            '<div class="vt-botones"><button type="button" class="vt-oro" data-vt="' + c.id + '">ELEGIR ESTE</button>' +
+            '<button type="button" class="vt-linea" data-vtpot="1">POTENCIAR</button>' +
+            (c.tipo === "cobre" && TIPOS_CABALLO.gratis ? '<button type="button" class="vt-gratis" data-vtgratis="' + c.id + '">O LLÉVALO GRATIS</button>' : "") +
+            "</div></div></article>";
+    }
+    function vtPintar() {
+        const lista = VT_CABALLOS.filter(vtPasa);
+        $("vt_grilla").innerHTML = lista.length ? lista.slice(0, vtMostrando).map(vtTarjeta).join("")
+            : '<p class="vt-vacio">No hay caballos con esa combinación. Prueba otro filtro o ármalo a tu gusto.</p>';
+        $("vt_mas").classList.toggle("oculto", lista.length <= vtMostrando);
+    }
+    function vtPintarPotencias() {
+        $("vt_pot_lista").innerHTML = VT_POTENCIAS.map((p) =>
+            '<div class="vt-pot-item">' + vtIcono(p, "oro", 40) + "<div><b>" + p.nombre + "</b><i>" + p.pieza + "</i><small>" + p.texto + "</small></div></div>").join("");
+    }
+    vtPintarPotencias();
+    vtPintarFiltros();
+    vtPintar();
+    // si las seis imágenes de las potencias están en la página, se usan en vez de los dibujos
+    Promise.all(Object.values(VT_IMAGEN_POTENCIA).map((src) => new Promise((ok) => {
+        const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src;
+    }))).then((r) => { if (r.every(Boolean)) { vtConImagenes = true; vtPintarPotencias(); vtPintar(); } });
+
+    $("vt_filtros").addEventListener("toggle", (ev) => {
+        if (ev.target.classList && ev.target.classList.contains("vt-mas-filtros")) vtMasAbierto = ev.target.open;
+    }, true);
+    $("vt_filtros").addEventListener("click", (ev) => {
+        if (ev.target.closest("#vt_limpiar")) {
+            Object.keys(vtFiltro).forEach((k) => { vtFiltro[k] = ""; });
+            vtMostrando = VT_POR_PAGINA; vtPintarFiltros(); vtPintar(); return;
+        }
+        const b = ev.target.closest("button[data-vtf]");
+        if (!b) return;
+        vtFiltro[b.dataset.vtf] = b.dataset.vtv;
+        vtMostrando = VT_POR_PAGINA;
+        vtPintarFiltros();
+        vtPintar();
+    });
+    $("vt_mas").addEventListener("click", () => { vtMostrando += VT_POR_PAGINA; vtPintar(); });
+    $("vt_ir_vitrina").addEventListener("click", () => $("vt_filtros").scrollIntoView({ behavior: "smooth", block: "start" }));
+    $("vt_ir_armar").addEventListener("click", () => $("seccion_caballos").scrollIntoView({ behavior: "smooth", block: "start" }));
+    $("vt_ver_equipo").addEventListener("click", () => {
+        const b = document.querySelector('button[data-categoria="equipo"]');
+        if (b) b.click();
+    });
+
+    // ELEGIR ESTE / LLÉVALO GRATIS: llena el armador con ese caballo y baja hasta allá
+    function vtElegir(c, tipo) {
+        if (tipoEscogido !== tipo) { tipoEscogido = tipo; reiniciarCaballos(); }
+        const destino = caballos[caballoActivo];
+        destino.raza = c.raza.valor;
+        Object.keys(OPCIONES).forEach((s) => { destino.segmentos[s] = (c.seg[s] || valorInicial(s)).slice(); });
+        const libre = caballos.findIndex((x) => !x.raza);
+        let texto = "✓ Listo: " + c.raza.nombre + " " + (TIPOS_CABALLO[tipo].gratis ? "gratis" : TIPOS_CABALLO[tipo].nombre) + ".";
+        if (libre >= 0) { caballoActivo = libre; texto += " Ahora escoge tu caballo " + (libre + 1) + " de regalo (2x1): ármalo aquí o escógelo en la vitrina."; }
+        pintarCompra();
+        $("vt_aviso_armar").textContent = texto;
+        $("seccion_caballos").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    $("vt_grilla").addEventListener("click", (ev) => {
+        const e = ev.target.closest("button[data-vt]");
+        if (e) { vtElegir(VT_CABALLOS[Number(e.dataset.vt)], VT_CABALLOS[Number(e.dataset.vt)].tipo); return; }
+        const g = ev.target.closest("button[data-vtgratis]");
+        if (g) { vtElegir(VT_CABALLOS[Number(g.dataset.vtgratis)], "gratis"); return; }
+        if (ev.target.closest("button[data-vtpot]")) $("vt_potencias").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // si el jugador cambia el armador a mano, se borra el aviso de la vitrina
+    $("tipos").addEventListener("click", () => { $("vt_aviso_armar").textContent = ""; });
 
     // ---------- categorías ----------
     const flecha = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#e6c25a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
