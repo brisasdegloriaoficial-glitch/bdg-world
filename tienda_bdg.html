@@ -543,6 +543,13 @@
         .vt-tres { grid-template-columns: repeat(3, 1fr); }
         .vt-mas { max-width: 420px; }
     }
+    /* "Cómo funciona" recogido: la tienda arriba, el reglamento a un clic */
+    .como-det { margin: 0 12px; }
+    .como-det > summary { cursor: pointer; list-style: none; display: block; text-align: center; padding: 11px; border-radius: 10px; border: 1.5px solid #c5a059; background: #0d1322; color: var(--dorado-claro); font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
+    .como-det > summary::-webkit-details-marker { display: none; }
+    .como-det[open] > summary { margin-bottom: 12px; }
+    .como-det .presenta { margin: 0; }
+    @media (min-width: 760px) { .como-det { margin: 0 24px; } }
     @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }  }
 </style>
     <script defer src="/_vercel/insights/script.js"></script>
@@ -664,6 +671,8 @@
 
     <!-- ===== PRESENTACIÓN: CÓMO FUNCIONA EL MARKETPLACE ===== -->
     <div class="cab" id="como_funciona"><h3 class="foil">Cómo funciona</h3><i></i></div>
+    <details class="como-det" id="como_det">
+    <summary>Ver cómo funciona el Marketplace</summary>
     <section class="presenta">
         <p class="lema foil">TU LEYENDA COMIENZA AQUÍ<small>Aquí no gana quien más compra. Gana quien mejor compite.</small></p>
 
@@ -772,13 +781,14 @@
 
         <div class="punto-mk"><h4><span>10</span>Las monedas</h4>
             <p><b>Gloria</b> es la moneda que se recarga. <b>Centi</b> es la moneda gratis: la ganas jugando. <b>$BDG</b> es la moneda del ecosistema de IA Power Tech.</p>
-            <div class="nota">1 Gloria = $1 = 1.000 Centi. Conversión: 1 Gloria = 1.000 $BDG, sin promesa de precio.</div>
+            <div class="nota">1 Gloria = $1 = 1.000 Centi. Conversión: 1 Gloria = 3.000 $BDG, sin promesa de precio.</div>
         </div>
 
         </section>
 
         <p class="cierre">Brisas de Gloria · Tu habilidad marca la diferencia.</p>
     </section>
+    </details>
 
     <p class="pie">El equipo de carrera ya está a la venta. Los demás artículos se abren muy pronto.<br>IA Power Tech · Proyecto BDG · Brisas de Gloria<br><a href="/preguntas_frecuentes.html" style="color:#c5a059;text-decoration:underline;">Preguntas frecuentes</a> · <a href="/terminos_legales.html" style="color:#c5a059;text-decoration:underline;">Términos legales</a></p>
     <!-- ===== MI STUD (24-nov-2026): nombre, chaquetilla, mantilla, caballos y skins del jugador ===== -->
@@ -1602,6 +1612,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (g) { vtElegir(VT_CABALLOS[Number(g.dataset.vtgratis)], "gratis"); return; }
         if (ev.target.closest("button[data-vtpot]")) $("vt_potencias").scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    // "Cómo funciona" está recogido: el enlace del menú lo abre
+    document.querySelectorAll('a[href="#como_funciona"]').forEach((a) => a.addEventListener("click", () => { $("como_det").open = true; }));
+    if (location.hash === "#como_funciona") $("como_det").open = true;
     // si el jugador cambia el armador a mano, se borra el aviso de la vitrina
     $("tipos").addEventListener("click", () => { $("vt_aviso_armar").textContent = ""; });
 
