@@ -29,6 +29,8 @@
   13-dic-2026 (3): caballos de cuerpo completo (BDG_Caballo_*_Lateral.jpg) en vitrina, armador y Mi Stud; íconos nuevos
   (BDG_Potencia_*.jpg); el látigo pasa a llamarse fusta (en pantalla); la raza inglesa se muestra como "Inglés";
   la vitrina acepta ?raza= para llegar filtrada desde la página principal.
+  13-dic-2026 (4): Mi Stud como establo: portón con chaquetilla y nombre, saldos compactos, caballerizas, pared del equipo,
+  personalización recogida. Mismos id y la misma lógica del cobrador; el cofre de recarga queda oculto.
 -->
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500;600;700;800&family=Noto+Serif:wght@500&display=swap');
@@ -543,6 +545,56 @@
         .vt-tres { grid-template-columns: repeat(3, 1fr); }
         .vt-mas { max-width: 420px; }
     }
+    /* ===== Mi Stud como tu establo (13-dic-2026) — VALORES AJUSTABLES aquí ===== */
+    :root { --ms-madera: #3b2817; --ms-madera-osc: #2a1b0f; --ms-borde: #8f6d2b; --ms-alto-porton: 230px; }
+    #seccion_stud .ms-porton { position: relative; height: var(--ms-alto-porton); margin: 0 -14px 0; overflow: hidden; border-top: 1.5px solid #c5a059; border-bottom: 2px solid #c5a059; }
+    #seccion_stud .ms-fondo { position: absolute; inset: 0; background: url(/BDG_Marketplace_Fondo_Vitrina_Caballeriza_Noche_Faroles.png) center 45% / cover; filter: brightness(.55); }
+    #seccion_stud .ms-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,25,.15), rgba(11,15,25,.1) 45%, #0b0f19 100%); }
+    #seccion_stud .ms-cont { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 16px; }
+    #seccion_stud .ms-chaq svg { width: 66px; height: 66px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.8)); }
+    #seccion_stud .ms-letrero { margin-top: 6px; max-width: 92%; padding: 8px 20px; border-radius: 8px; background: linear-gradient(180deg, #3a2a18, #1d140b); border: 2px solid #c5a059; box-shadow: 0 6px 18px rgba(0,0,0,.6), inset 0 0 12px rgba(212,175,55,.25); text-align: center; }
+    #seccion_stud .ms-letrero small { display: block; font: 700 9px 'Montserrat', sans-serif; letter-spacing: 3px; color: #c5a059; }
+    #seccion_stud .ms-letrero b { display: block; font: 800 22px 'Cinzel', serif; letter-spacing: 1px; overflow-wrap: anywhere; }
+    #seccion_stud .ms-saldos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    #seccion_stud .ms-saldos .saldo2 { margin-top: 0; height: 42px; padding: 0 5px; gap: 6px; }
+    #seccion_stud .ms-saldos .saldo2 img { width: 30px; height: 30px; }
+    #seccion_stud .ms-saldos .saldo2 .nombre { font-size: 12px; padding-left: 6px; }
+    #seccion_stud .ms-saldos .saldo2 b { font-size: 15px; }
+    #seccion_stud .ms-saldos .saldo2 .mas { width: 28px; height: 28px; font-size: 18px; }
+    #seccion_stud #panel_recarga { justify-content: center; margin-top: 10px; }
+    #seccion_stud #panel_recarga .boton { padding: 9px 18px; border-radius: 10px; border: 1.5px solid #5a4010; background: linear-gradient(180deg, #fff6cf 0%, #f2d77f 40%, #d4af37 65%, #a7801c 100%); color: #1a1205; font: 800 13px 'Cinzel', serif; }
+    #seccion_stud .ms-cambio { margin-top: 6px; font: 700 11px 'Cinzel', serif; color: #f0d68f; }
+    #seccion_stud .ms-tit { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; }
+    #seccion_stud .ms-tit h3 { font: 800 17px 'Cinzel', serif; white-space: nowrap; }
+    #seccion_stud .ms-tit i { flex: 1; height: 1.5px; background: linear-gradient(90deg, #c5a059, transparent); }
+    #seccion_stud .ms-cuadras .ms-cuadra { padding: 0; border-radius: 12px 12px 8px 8px; background: linear-gradient(180deg, #4a321c, var(--ms-madera-osc)); border: 2px solid var(--ms-borde); box-shadow: 0 6px 14px rgba(0,0,0,.55); text-align: left; }
+    #seccion_stud .ms-arco { height: 13px; background: repeating-linear-gradient(90deg, #5c3f22 0 10px, #4a321c 10px 20px); border-bottom: 2px solid var(--ms-borde); }
+    #seccion_stud .ms-cuadra img.retrato-raza { margin: 0; border: 0; border-bottom: 2px solid var(--ms-borde); border-radius: 0; aspect-ratio: 1 / 1; }
+    #seccion_stud .ms-placa { position: relative; width: 86%; margin: -14px auto 0; padding: 5px 4px; border-radius: 5px; text-align: center; background: linear-gradient(180deg, #fff1bd, #c5a059 60%, #8f6d2b); color: #1a1205; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+    #seccion_stud .ms-placa b { display: block; font: 800 12.5px 'Cinzel', serif; overflow-wrap: anywhere; }
+    #seccion_stud .ms-placa small { display: block; font: 700 9px 'Montserrat', sans-serif; color: #2a1b0f; }
+    #seccion_stud .ms-linea { padding: 6px 8px 0; font: 600 10px 'Montserrat', sans-serif; color: #f3e5ab; text-align: center; }
+    #seccion_stud .ms-cuadra .ficha-detalle { margin: 6px 8px 9px; }
+    #seccion_stud .ms-libre { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 74px; padding: 10px; border-radius: 12px; border: 2px dashed var(--ms-borde); background: linear-gradient(180deg, #22180e, #140e08); color: #c5a059; font: 700 11.5px 'Montserrat', sans-serif; text-align: left; text-decoration: none; }
+    #seccion_stud .ms-libre b { font-size: 30px; line-height: 1; }
+    #seccion_stud .ms-pared { padding: 12px 10px; border-radius: 12px; background: repeating-linear-gradient(90deg, var(--ms-madera) 0 34px, #33220f 34px 36px); border: 2px solid var(--ms-borde); }
+    #seccion_stud .ms-pared .ranura { min-height: 0; padding: 0 2px 4px; border: 0 !important; background: none !important; box-shadow: none !important; }
+    #seccion_stud .ms-clavo { width: 9px; height: 9px; border-radius: 50%; margin: 0 auto 3px; background: radial-gradient(circle at 35% 30%, #fff1bd, #8f6d2b); }
+    #seccion_stud .ms-pared .ranura img.icono-equipo { width: 100%; max-width: 92px; height: auto; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.6); }
+    #seccion_stud .ms-pared .ranura:not(.lleno) img.icono-equipo { filter: grayscale(1) brightness(.6); }
+    #seccion_stud .ms-pared .ranura .nombre-ranura { color: #fff; font-size: 10.5px; }
+    #seccion_stud .ms-pared .ranura small { color: #f3e5ab; }
+    #seccion_stud .ms-perso { margin-top: 14px; border-radius: 10px; border: 1.5px solid #c5a059; background: #0d1322; text-align: center; }
+    #seccion_stud .ms-perso > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px; text-align: left; }
+    #seccion_stud .ms-perso > summary::-webkit-details-marker { display: none; }
+    #seccion_stud .ms-perso > summary b { flex: 1; font: 700 12px 'Montserrat', sans-serif; color: #f3e5ab; }
+    #seccion_stud .ms-perso > summary em { font-style: normal; color: #f3e5ab; font-size: 18px; transition: transform .2s; }
+    #seccion_stud .ms-perso[open] > summary em { transform: rotate(90deg); }
+    #seccion_stud .ms-pal { display: flex; gap: 4px; }
+    #seccion_stud .ms-pal i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,.3); }
+    #seccion_stud .ms-perso[open] { padding: 0 10px 12px; }
+    #seccion_stud .ms-perso[open] > summary { padding: 11px 0; }
+    @media (min-width: 760px) { #seccion_stud .ms-cuadras { grid-template-columns: repeat(4, minmax(0, 1fr)); } #seccion_stud .stud-equipo.ms-pared { grid-template-columns: repeat(6, minmax(0, 1fr)); } :root { --ms-alto-porton: 280px; } }
     /* "Cómo funciona" recogido: la tienda arriba, el reglamento a un clic */
     .como-det { margin: 0 12px; }
     .como-det > summary { cursor: pointer; list-style: none; display: block; text-align: center; padding: 11px; border-radius: 10px; border: 1.5px solid #c5a059; background: #0d1322; color: var(--dorado-claro); font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
@@ -799,7 +851,26 @@
             <button class="comprar" id="boton_entrar_stud" type="button">ENTRAR <small>MI STUD</small></button>
         </div>
         <div id="stud_dentro" class="oculto">
-            <section class="fortuna2 marco" id="seccion_fortuna">
+            <!-- ===== Mi Stud como tu establo (13-dic-2026) ===== -->
+            <div class="ms-porton">
+                <div class="ms-fondo"></div><div class="ms-velo"></div>
+                <div class="ms-cont">
+                    <div class="ms-chaq" id="ms_chaq"></div>
+                    <div class="ms-letrero"><small>BIENVENIDO A TU ESTABLO</small><b class="foil" id="ms_nombre_stud">TU STUD</b></div>
+                </div>
+            </div>
+            <div class="ms-saldos">
+                <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span class="nombre">Gloria</span><b id="saldo_gloria">0</b><button class="mas" type="button" id="mas_gloria" aria-label="Recargar Gloria">+</button></div>
+                <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span class="nombre">Centi</span><b id="saldo_centi">0</b><a class="mas" href="/" aria-label="Ganar Centi">+</a></div>
+            </div>
+            <div class="recarga oculto" id="panel_recarga">
+                <input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto de Gloria a recargar">
+                <span class="unidad">Gloria</span>
+                <button class="boton" type="button" id="boton_recargar">RECARGAR</button>
+                <div id="aviso_recarga" class="aviso"></div>
+            </div>
+            <p class="ms-cambio">1 Gloria = $1 = 1.000 Centi</p>
+            <section class="fortuna2 marco oculto" id="seccion_fortuna">
         <div class="escena"></div><div class="luz"></div>
         <div class="contenido">
             <img class="emblema-fortuna" src="/BDG_MiStud_Emblema_Caballo_Laureles.png" alt="">
@@ -813,32 +884,28 @@
                     <a class="opcion-moneda" href="/" id="opcion_ganar_centi"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span>Gana Centi gratis jugando</span><b>›</b></a>
                 </div>
             </div>
-            <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span class="nombre">Gloria</span><b id="saldo_gloria">0</b><button class="mas" type="button" id="mas_gloria" aria-label="Recargar Gloria">+</button></div>
-            <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span class="nombre">Centi</span><b id="saldo_centi">0</b><a class="mas" href="/" aria-label="Ganar Centi">+</a></div>
+            
+            
             <div class="cambio2"><i></i><span>1 Gloria = $1 = 1.000 Centi</span><i></i></div>
             <button class="boton-grande" type="button" id="boton_obtener_monedas">OBTENER MONEDAS</button>
-            <div class="recarga oculto" id="panel_recarga">
-                <input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto de Gloria a recargar">
-                <span class="unidad">Gloria</span>
-                <button class="boton" type="button" id="boton_recargar">RECARGAR</button>
-                <div id="aviso_recarga" class="aviso"></div>
-            </div>
         </div>
     </section>
-            <img class="separador-herradura" src="/BDG_MiStud_Separador_Herradura_Laureles.png" alt="">
-            <p class="vacio">Tu stud ya viene listo para correr. Si quieres, cambia aquí el nombre, los colores, el color de tus caballos y tu equipo.</p>
-            <p class="sub encabezado-stud"><i></i><img class="laurel" src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><span><img class="icono-caballo" src="/BDG_MiStud_Icono_Caballo.png" alt="">Nombre de tu stud</span><img class="laurel" src="/BDG_MiStud_Laurel_Derecho.png" alt=""><i></i></p>
-            <input class="nombre-stud" id="stud_nombre" maxlength="24" placeholder="Ej.: Stud Los Robles">
-            <p class="sub encabezado-stud"><i></i><img class="laurel" src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><span>Tus colores</span><img class="laurel" src="/BDG_MiStud_Laurel_Derecho.png" alt=""><i></i></p>
-            <div class="vista-stud" id="vista_stud"></div>
-            <p class="vacio">Tus colores son únicos: ningún otro stud puede tener la misma combinación. Si no escoges, te damos unos al azar que no tiene más nadie.</p>
-            <p class="sub encabezado-stud"><i></i><img class="laurel" src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><span>Diseño de la chaquetilla</span><img class="laurel" src="/BDG_MiStud_Laurel_Derecho.png" alt=""><i></i></p>
-            <div class="chips" id="stud_disenos"></div>
-            <div id="stud_colores" class="oculto"></div>
-            <p class="sub encabezado-stud"><i></i><img class="laurel" src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><span><img class="icono-caballo" src="/BDG_MiStud_Icono_Caballo.png" alt="">Tus caballos</span><img class="laurel" src="/BDG_MiStud_Laurel_Derecho.png" alt=""><i></i></p>
-            <div class="stud-caballos" id="stud_caballos"></div>
-            <p class="sub encabezado-stud"><i></i><img class="laurel" src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><span>Tu equipo (skins)</span><img class="laurel" src="/BDG_MiStud_Laurel_Derecho.png" alt=""><i></i></p>
-            <div class="stud-equipo" id="stud_equipo"></div>
+            <div class="ms-tit"><h3 class="foil">Tus caballerizas</h3><i></i></div>
+            <div class="stud-caballos ms-cuadras" id="stud_caballos"></div>
+            <div class="ms-tit"><h3 class="foil">Tu equipo de carrera</h3><i></i></div>
+            <div class="stud-equipo ms-pared" id="stud_equipo"></div>
+            <details class="ms-perso" id="ms_perso">
+                <summary><span class="ms-pal" id="ms_pal"></span><b>Colores, chaquetilla y nombre del stud</b><em>›</em></summary>
+                <p class="vacio">Tu stud ya viene listo para correr. Si quieres, cambia aquí el nombre, los colores y la chaquetilla.</p>
+                <p class="sub encabezado-stud"><i></i><span>Nombre de tu stud</span><i></i></p>
+                <input class="nombre-stud" id="stud_nombre" maxlength="24" placeholder="Ej.: Stud Los Robles">
+                <p class="sub encabezado-stud"><i></i><span>Tus colores</span><i></i></p>
+                <div class="vista-stud" id="vista_stud"></div>
+                <p class="vacio">Tus colores son únicos: ningún otro stud puede tener la misma combinación. Si no escoges, te damos unos al azar que no tiene más nadie.</p>
+                <p class="sub encabezado-stud"><i></i><span>Diseño de la chaquetilla</span><i></i></p>
+                <div class="chips" id="stud_disenos"></div>
+                <div id="stud_colores" class="oculto"></div>
+            </details>
             <button class="comprar" id="boton_guardar_stud" type="button">GUARDAR <small>MI STUD</small></button>
             <div id="aviso_stud" class="aviso"></div>
         </div>
@@ -1775,6 +1842,10 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     function pintarStud() {
         const c = stud.colores;
         $("vista_stud").innerHTML = chaquetilla(c);
+        // portón del establo: chaquetilla, nombre del stud y muestra de colores
+        $("ms_chaq").innerHTML = chaquetilla(c).replace('width="150" height="150"', 'width="66" height="66"').replace(/corte_stud/g, "corte_porton").replace(/cuadros_stud/g, "cuadros_porton");
+        $("ms_nombre_stud").textContent = ($("stud_nombre").value || "").trim() || "TU STUD";
+        $("ms_pal").innerHTML = [c.principal, c.secundario, c.mantilla].map((h) => '<i style="background:' + h + '"></i>').join("");
         if ($("acceso_stud_chaquetilla")) $("acceso_stud_chaquetilla").innerHTML = chaquetilla(c).replace('width="150" height="150"', 'width="64" height="64"').replace(/corte_stud/g, "corte_acceso").replace(/cuadros_stud/g, "cuadros_acceso");
 
         const pintarPaleta = (k) => {
@@ -1794,7 +1865,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         $("stud_colores").innerHTML = "";
 
         $("stud_caballos").innerHTML = (stud.caballos || []).length ? stud.caballos.map((h) =>
-            '<article class="ficha-caballo">' + retratoRaza(h.raza) + '<div class="caballo-resumen"><b class="cod">' + h.nombre + "</b>" + (h.nombre !== h.codigo ? "<small>" + h.codigo + "</small>" : "") + '</div>' +
+            '<article class="ficha-caballo ms-cuadra"><div class="ms-arco"></div>' + retratoRaza(h.raza) +
+            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + h.raza + " · " + h.versatilidad + "</small></div>" +
+            '<p class="ms-linea">' + h.estilo + " · " + h.distancia + (h.nombre !== h.codigo ? "<br>" + h.codigo : "") + "</p>" +
             '<details class="ficha-detalle"><summary>Ver ficha</summary>' +
             (h.nombre_fijo ? "" : '<input class="nombre-caballo" data-nombre="' + h.numero + '" maxlength="18" placeholder="Ponle nombre (una sola vez)" value="' + (stud.nombres[h.numero] || "").replace(/"/g, "") + '">') +
             '<div class="mantilla" style="background:' + c.mantilla + '"></div>' +
@@ -1805,19 +1878,23 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                   '<small class="nombre-pelaje">' + (stud.pelajes[h.numero] || h.pelaje) + (stud.pelajes[h.numero] ? "" : " (por defecto)") + '</small><br><small class="una-vez">Puedes cambiarlo una sola vez. Al guardar, queda para siempre.</small><br>') +
             "<span>Raza:</span> " + h.raza + "<br><span>Versatilidad:</span> " + h.versatilidad + "<br><span>Pista:</span> " + h.pista +
             "<br><span>Distancias:</span> " + h.distancia + "<br><span>Estilo:</span> " + h.estilo + "<br><span>Clima:</span> " + h.clima +
-            "<br><span>Horario:</span> " + h.horario + "</details></article>").join("")
-            : '<p class="vacio">Todavía no tienes caballos. Reclama tu caballo gratis o compra uno aquí abajo.</p>';
+            "<br><span>Horario:</span> " + h.horario + "</details></article>").join("") +
+              '<a class="ms-libre" href="#vitrina"><b>+</b><span>Caballeriza libre<br>Escoge tu próximo caballo en el Marketplace</span></a>'
+            : '<a class="ms-libre" href="#vitrina"><b>+</b><span>Tus caballerizas están libres<br>Reclama tu caballo gratis o escoge uno en el Marketplace</span></a>';
 
         $("stud_equipo").innerHTML = Object.entries(PARTES_EQUIPO).map(([parte, nombre]) => {
             const mios = stud.skins.filter((x) => x.startsWith(parte + "_"));
             const puesto = stud.equipo[parte] || "";
-            return '<div class="ranura' + (puesto ? " lleno" : "") + '">' +
+            return '<div class="ranura' + (puesto ? " lleno" : "") + '"><div class="ms-clavo"></div>' +
                 (ICONOS_EQUIPO[parte] ? '<img class="icono-equipo" src="' + ICONOS_EQUIPO[parte] + '" alt="">' : dibujo(parte, puesto ? puesto.split("_")[1] : "cobre", 54)) +
                 '<span class="nombre-ranura">' + nombre + '</span>' +
                 (mios.length ? '<select data-equipo="' + parte + '"><option value="">Sin skin</option>' +
                     mios.map((x) => '<option value="' + x + '"' + (x === puesto ? " selected" : "") + ">" + NOMBRE_SKIN(x) + "</option>").join("") + "</select>"
                     : "<small>Gánalo jugando o en el Marketplace</small>") + "</div>";
-        }).join("");
+        }).join("") +
+            // herraduras y lentes: se ven en la pared, todavía no se equipan
+            [["Herraduras", "/BDG_Potencia_Herraduras.jpg"], ["Lentes", "/BDG_Potencia_Lentes.jpg"]].map(([n, img]) =>
+                '<div class="ranura"><div class="ms-clavo"></div><img class="icono-equipo" src="' + img + '" alt=""><span class="nombre-ranura">' + n + "</span><small>Muy pronto</small></div>").join("");
     }
     async function cargarStud() {
         if (!jugador) return;
@@ -1848,6 +1925,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         stud.pelajes[b.dataset.caballo] = b.dataset.pelaje;
         pintarStud();
     });
+    $("stud_nombre").addEventListener("input", () => { $("ms_nombre_stud").textContent = $("stud_nombre").value.trim() || "TU STUD"; });
     $("stud_caballos").addEventListener("input", (ev) => {
         const i = ev.target.closest("input[data-nombre]");
         if (i) stud.nombres[i.dataset.nombre] = i.value;
