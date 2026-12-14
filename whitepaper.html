@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J8PNZQ5K3D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-J8PNZQ5K3D');
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brisas de Gloria — Whitepaper</title>
-<style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J8PNZQ5K3D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J8PNZQ5K3D');
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120508">
+  <meta name="description" content="Whitepaper y hoja de ruta de Brisas de Gloria. Conoce su videojuego 3D, economía interna, progresión y ecosistema.">
+  <title>Whitepaper y Hoja de ruta | Brisas de Gloria</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== estilos del whitepaper original (contenido) ===== */
+
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;500;700&display=swap');
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -368,41 +378,489 @@ footer.wp-footer p.brand {
 .estado.disponible{color:#4fbf7f;border-color:#4fbf7f;}
 .estado.beta{color:#c5a059;border-color:#c5a059;}
 .estado.desarrollo{color:#9aa0a6;border-color:#9aa0a6;}
-</style>
-    <script defer src="/_vercel/insights/script.js"></script>
+
+    /* ===== diseño nuevo ===== */
+
+    :root {
+      --vino: #2a0910;
+      --fondo: #120508;
+      --dorado: #d4a94a;
+      --amarillo: #ffd84a;
+      --texto: #f5eee3;
+      --suave: #c8b9ae;
+      --borde: rgba(212, 169, 74, .42);
+      --panel: rgba(48, 13, 21, .82);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--texto);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(104, 28, 42, .3), transparent 48%),
+        linear-gradient(180deg, var(--vino), var(--fondo) 72%);
+      font-family: "Montserrat", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contenedor {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .barra {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18, 5, 8, .96);
+      border-bottom: 1px solid var(--borde);
+      backdrop-filter: blur(12px);
+    }
+
+    .barra-interior {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .marca {
+      color: var(--amarillo);
+      font-family: "Cinzel", serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 19px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: #eadfce;
+      transition: color .2s ease;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--amarillo);
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 19px;
+      border: 1px solid var(--dorado);
+      border-radius: 5px;
+      color: #1a0908;
+      background: linear-gradient(135deg, #ffe68a, var(--dorado));
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-align: center;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .boton-secundario {
+      color: var(--amarillo);
+      background: transparent;
+    }
+
+    .portada {
+      padding: 65px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 169, 74, .2);
+    }
+
+    .etiqueta {
+      color: var(--dorado);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cinzel", serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      margin: 13px 0;
+      color: var(--amarillo);
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: 1.5px;
+    }
+
+    .portada p {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--suave);
+      font-size: 13px;
+    }
+
+    .seccion {
+      padding: 48px 0 55px;
+    }
+
+    .encabezado-seccion {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .encabezado-seccion h2 {
+      margin: 8px 0;
+      color: var(--amarillo);
+      font-size: clamp(23px, 4vw, 32px);
+    }
+
+    .encabezado-seccion p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .tarjeta {
+      padding: 21px;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      background:
+        linear-gradient(145deg, rgba(83, 24, 34, .58), rgba(25, 7, 12, .92));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .16);
+    }
+
+    .tarjeta-superior {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 9px;
+    }
+
+    .numero {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex: 0 0 35px;
+      place-items: center;
+      border: 1px solid var(--dorado);
+      border-radius: 50%;
+      color: var(--amarillo);
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tarjeta h3 {
+      margin: 0;
+      color: var(--amarillo);
+      font-size: 17px;
+    }
+
+    .tarjeta > p {
+      margin: 0 0 13px;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    details {
+      border-top: 1px solid rgba(212, 169, 74, .25);
+      padding-top: 11px;
+    }
+
+    summary {
+      width: fit-content;
+      color: var(--dorado);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "＋";
+      display: inline-block;
+      margin-left: 8px;
+      color: var(--amarillo);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .detalle {
+      padding-top: 11px;
+      color: #dfd2c7;
+      font-size: 12px;
+    }
+
+    .detalle p {
+      margin: 0 0 10px;
+    }
+
+    .detalle h4 {
+      margin: 16px 0 7px;
+      color: var(--dorado);
+      font-family: "Cinzel", serif;
+      font-size: 13px;
+    }
+
+    .detalle ul {
+      margin: 8px 0 12px;
+      padding-left: 18px;
+    }
+
+    .detalle li {
+      margin: 5px 0;
+    }
+
+    .detalle strong {
+      color: #f3d88e;
+    }
+
+    .tabla-contenedor {
+      width: 100%;
+      overflow-x: auto;
+      margin: 13px 0;
+      border: 1px solid rgba(212, 169, 74, .25);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 390px;
+      font-size: 11px;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(212, 169, 74, .18);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--amarillo);
+      background: rgba(212, 169, 74, .1);
+      font-weight: 800;
+    }
+
+    td {
+      color: #dfd2c7;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .equivalencia {
+      margin: 13px 0;
+      padding: 15px;
+      border: 1px solid var(--dorado);
+      border-radius: 6px;
+      color: var(--amarillo);
+      background: rgba(212, 169, 74, .08);
+      font-family: "Cinzel", serif;
+      font-size: clamp(14px, 2.5vw, 19px);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .nota {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-left: 3px solid var(--dorado);
+      border-radius: 4px;
+      color: var(--suave);
+      background: rgba(0, 0, 0, .2);
+      font-size: 11px;
+    }
+
+    .llamada {
+      margin: 5px auto 52px;
+      padding: 28px 20px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: linear-gradient(120deg, rgba(91, 25, 38, .7), rgba(27, 7, 12, .9));
+      text-align: center;
+    }
+
+    .llamada h2 {
+      margin: 0 0 9px;
+      color: var(--amarillo);
+      font-size: 24px;
+    }
+
+    .llamada p {
+      margin: 0 auto 17px;
+      color: var(--suave);
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 30px 0 24px;
+      border-top: 1px solid var(--borde);
+      background: rgba(10, 3, 5, .7);
+      text-align: center;
+    }
+
+    .pie-botones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 19px;
+    }
+
+    footer small {
+      color: #a99a90;
+      font-size: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .barra-interior {
+        padding: 13px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav {
+        justify-content: flex-start;
+        gap: 10px 14px;
+      }
+
+      nav .boton {
+        min-height: 36px;
+        padding: 8px 12px;
+      }
+
+      .portada {
+        padding: 48px 0 38px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .rejilla {
+        grid-template-columns: 1fr;
+      }
+
+      .seccion {
+        padding: 37px 0;
+      }
+
+      .tarjeta {
+        padding: 18px;
+      }
+
+      nav {
+        font-size: 11px;
+      }
+    }
+  
+    /* Contenido original del whitepaper dentro de las tarjetas */
+    .rejilla-wp { display:grid; grid-template-columns:1fr; gap:15px; }
+    .wp-original { font-size:13px; }
+    .wp-original .sub-title { font-family:"Cinzel",serif; color:var(--amarillo); font-size:16px; margin:18px 0 8px; }
+    .wp-original table { min-width:0; }
+    .wp-original img { max-width:100%; height:auto; }
+    header.barra { max-width:none !important; width:100% !important; margin:0 !important; padding:0 !important; border-radius:0 !important; text-align:left !important; }
+    header.barra .barra-interior { width:min(1120px, calc(100% - 36px)); margin:0 auto; }
+  </style>
 </head>
+
 <body>
 
-<div class="topbar">
-    <a class="volver" href="/index.html#whitepaper">← Volver al sitio</a>
-    <a class="descargar" href="/Whitepaper_BrisasDeGloria.pdf" download>Descargar PDF</a>
-</div>
+  <header class="barra">
+    <div class="contenedor barra-interior">
+      <a class="marca" href="/" aria-label="Brisas de Gloria, inicio">BRISAS DE GLORIA</a>
 
-<div class="wp-cover">
-    <img class="logo" src="/Logo_PaginaPrincipal.png" alt="Brisas de Gloria">
-    <div class="kicker">Whitepaper Oficial</div>
-    <div class="slogan">Proyecto BDG — Brisas de Gloria</div>
-    <div class="sub">Documento vivo · En actualización continua · Diciembre 2026</div>
-</div>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/tienda_bdg.html">Marketplace</a>
+        <a href="/tienda_bdg.html#seccion_stud">Mi Stud</a>
+        <a href="/conoce_el_juego.html">Conoce el juego</a>
+        <a href="/escuela_de_jinete.html">Escuela de Jinete</a>
+        <a class="boton" href="/?jugar=1">JUGAR GRATIS</a>
+      </nav>
+    </div>
+  </header>
 
-<nav class="wp-toc">
-    <a href="#s01">01 Visión</a>
-    <a href="#s02">02 Gloria</a>
-    <a href="#s03">03 Mecánicas</a>
-    <a href="#s04">04 Arquitectura</a>
-    <a href="#s05">05 Progresión y recompensas</a>
-    <a href="#s06">06 Marketplace</a>
-    <a href="#s07">07 Monedas</a>
-    <a href="#s08">08 Hoja de ruta</a>
-    <a href="#s09">09 Equipo</a>
-    <a href="#s10">10 Aviso legal</a>
-    <a href="#s11">11 Conclusión</a>
-</nav>
+  <main>
+    <section class="portada">
+      <div class="contenedor">
+        <span class="etiqueta">Documento oficial · Proyecto BDG</span>
+        <h1>Whitepaper y Hoja de ruta</h1>
+        <p>
+          Conoce la visión de Brisas de Gloria, sus sistemas de juego,
+          economía interna, progresión y las etapas previstas para su evolución.
+          Documento vivo, sujeto a actualización.
+        </p>
+      </div>
+    </section>
 
-<!-- 01 -->
-<section id="s01" class="wp-section">
-    <h1 class="section-title">01 · Visión General del Proyecto</h1>
-    <div class="badge-box">
+    <section class="seccion">
+      <div class="contenedor">
+
+        <div class="encabezado-seccion">
+          <span class="etiqueta">Documento del proyecto</span>
+          <h2>Capítulos</h2>
+          <p>
+            Cada apartado contiene una síntesis. Selecciona «Ver más»
+            para consultar su información detallada.
+          </p>
+        </div>
+
+        <div class="rejilla-wp">
+          <article class="tarjeta" id="s01">
+            <div class="tarjeta-superior">
+              <span class="numero">01</span>
+              <h3>Visión General del Proyecto</h3>
+            </div>
+            <p>Qué es Brisas de Gloria y la oportunidad que atiende.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<div class="badge-box">
         <div class="label">Nombre</div>
         Brisas de Gloria — un proyecto de IA PowerTech, dentro del Proyecto BDG.
     </div>
@@ -414,12 +872,20 @@ footer.wp-footer p.brand {
     <p>En Brisas de Gloria el jugador es <strong>criador, propietario, entrenador y jinete</strong>: cría o compra su caballo, lo cuida, lo entrena y lo monta en la pista. Cada carrera la decide su habilidad y su destreza: cómo arranca, cuándo acelera, por dónde pasa y cómo usa la fusta.</p>
     <h2 class="sub-title">Problema y Oportunidad</h2>
     <p>El mercado latinoamericano y de habla hispana carece de juegos de carreras de caballos de calidad, con realismo visual y biomecánico. Brisas de Gloria apunta a tres públicos: los seguidores del deporte hípico, que no tienen una experiencia digital que los represente; los jugadores de videojuegos, que buscan competencia, habilidad y progresión; y el público general, que quiere distraerse con carreras rápidas, fáciles de entender y que se juegan desde el teléfono.</p>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 02 -->
-<section id="s02" class="wp-section">
-    <h1 class="section-title">02 · Gloria y la Ambientación</h1>
-    <div class="wp-photo-row">
+          <article class="tarjeta" id="s02">
+            <div class="tarjeta-superior">
+              <span class="numero">02</span>
+              <h3>Gloria y la Ambientación</h3>
+            </div>
+            <p>La embajadora del proyecto y el mundo del juego.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<div class="wp-photo-row">
         <img src="/Gloria_BrisasDeGloria.jpg" alt="Gloria">
         <div class="wp-photo-text">
             <h2 class="sub-title">Gloria — Embajadora del Proyecto</h2>
@@ -432,12 +898,20 @@ footer.wp-footer p.brand {
     </ul>
     <h2 class="sub-title">Ambientación</h2>
     <p>Hipódromos 3D realistas, con tribunas, rieles, gatera de partida numerada, línea de meta con photo finish y estructuras propias de un hipódromo real. Las carreras pueden ser diurnas o nocturnas, con clima seco, lluvia o nieve, y con la pista normal, mojada con charcos o con restos de nieve.</p>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 03 -->
-<section id="s03" class="wp-section">
-    <h1 class="section-title">03 · Mecánicas de Juego</h1>
-    <h2 class="sub-title">Control de la Carrera <span class="estado disponible">Disponible</span></h2>
+          <article class="tarjeta" id="s03">
+            <div class="tarjeta-superior">
+              <span class="numero">03</span>
+              <h3>Mecánicas de Juego</h3>
+            </div>
+            <p>Control de la carrera, estamina, dificultad y carreras.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<h2 class="sub-title">Control de la Carrera <span class="estado disponible">Disponible</span></h2>
     <p>Mandos sencillos, adaptados a computadora y a controles táctiles en Android:</p>
     <ul class="doc-list">
         <li><strong>Arreo:</strong> impulsa al caballo y consume estamina. Se usa durante toda la carrera; arreando seguido, el caballo mantiene su avance.</li>
@@ -462,12 +936,20 @@ footer.wp-footer p.brand {
         <li><strong>Desafío Multijugador:</strong> carreras entre jugadores reales por internet, con código de invitación.</li>
         <li><strong>Segmentos de competencia:</strong> pista, distancia, estilo, clima, condición de la pista y horario. El clima y la condición de la pista son sorpresa: nadie sabe antes cómo estará la carrera, y la mayoría se corre en seco, con pista normal y de día.</li>
     </ul>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 04 -->
-<section id="s04" class="wp-section">
-    <h1 class="section-title">04 · Arquitectura Técnica y Desarrollo</h1>
-    <ul class="doc-list">
+          <article class="tarjeta" id="s04">
+            <div class="tarjeta-superior">
+              <span class="numero">04</span>
+              <h3>Arquitectura Técnica y Desarrollo</h3>
+            </div>
+            <p>Cómo está construido y en qué plataformas corre.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<ul class="doc-list">
         <li><strong>Motor:</strong> Godot Engine, optimizado para teléfonos Android de gama media.</li>
         <li><strong>Modelado y animación:</strong> caballos y jinetes propios, con animaciones de galope, arreo, frenado y fusta.</li>
         <li><strong>Física de carrera:</strong> sistema propio de seguimiento de trayectoria con curvas suaves y realistas.</li>
@@ -475,12 +957,20 @@ footer.wp-footer p.brand {
         <li><strong>Cuentas y fichas:</strong> las cuentas de los jugadores y las fichas de los caballos se guardan en un servidor seguro (Firebase). Solo el sistema las modifica.</li>
         <li><strong>Estado:</strong> fase Beta. Lanzamiento público el 1 de diciembre de 2026.</li>
     </ul>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 05 -->
-<section id="s05" class="wp-section">
-    <h1 class="section-title">05 · Progresión y Recompensas</h1>
-    <div class="badge-box">
+          <article class="tarjeta" id="s05">
+            <div class="tarjeta-superior">
+              <span class="numero">05</span>
+              <h3>Progresión y Recompensas</h3>
+            </div>
+            <p>Carreras de Honor, Jornada de Gloria, Carrera Élite, temporadas y becas.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<div class="badge-box">
         <div class="label">Principio</div>
         Jugar es gratis y lo será siempre. Competir por recompensas es opcional. En Brisas de Gloria, tu habilidad marca la diferencia: la recarga no compra victorias.
     </div>
@@ -573,12 +1063,20 @@ footer.wp-footer p.brand {
         <li><strong>Publicidad:</strong> anuncios breves dentro del juego, que mantienen gratis las Carreras de Honor.</li>
         <li><strong>Marketplace:</strong> venta de caballos del proyecto, artículos y servicios, y comisión en la compra y venta entre jugadores.</li>
     </ul>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 06 -->
-<section id="s06" class="wp-section">
-    <h1 class="section-title">06 · Marketplace</h1>
-    <p>Aquí no gana quien más compra: gana quien mejor compite. El caballo mejora la estrategia, pero nunca sustituye la habilidad.</p>
+          <article class="tarjeta" id="s06">
+            <div class="tarjeta-superior">
+              <span class="numero">06</span>
+              <h3>Marketplace</h3>
+            </div>
+            <p>Caballos del proyecto, versatilidad, NFT, cría y artículos.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<p>Aquí no gana quien más compra: gana quien mejor compite. El caballo mejora la estrategia, pero nunca sustituye la habilidad.</p>
     <h2 class="sub-title">Caballos del proyecto <span class="estado disponible">Disponible</span></h2>
     <p>Los caballos del proyecto salen por ediciones cerradas. La primera es la Edición Fundadora: 400 caballos. Al agotarse, se anuncia «Espera la próxima edición», y cada nueva edición sale según el comportamiento del juego y de la comunidad. El límite previsto es de 4.000 caballos del proyecto; como en todo juego vivo, las cifras pueden ajustarse para mantener el equilibrio. El jugador elige la especialidad, le pone el nombre y el caballo recibe un número de registro único e inmutable.</p>
     <p>Los caballos de la Edición Fundadora llevan un sello permanente y pasan a NFT el día del lanzamiento del token, como reconocimiento a quienes apoyaron el proyecto desde el principio.</p>
@@ -657,12 +1155,20 @@ footer.wp-footer p.brand {
         <tr><td>Apareamiento</td><td>300 Centi</td></tr>
     </table>
     <div class="callout">El equipo de carrera tiene cuatro piezas: fusta, brida, botas y corazón, en metales de Cobre a Diamante. Cada metal da una ventaja pequeña: ayuda, pero no decide la carrera. La fusta da fuerza y empuje al fustazo; la brida, firmeza y control del jinete sobre el caballo; las botas, estabilidad en la cancha cuando cambian el clima y la pista; y el corazón hace que la estamina se gaste más lento. El equipo completo de cada liga se gana gratis al pasar su tramo de niveles, y también se puede adquirir en el Marketplace. Durante la Beta, el equipo ganado jugando se reinicia al comenzar la Temporada 1.</div>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 07 -->
-<section id="s07" class="wp-section">
-    <h1 class="section-title">07 · Monedas</h1>
-    <p>Para jugar no se necesita ninguna moneda: el juego es gratis.</p>
+          <article class="tarjeta" id="s07">
+            <div class="tarjeta-superior">
+              <span class="numero">07</span>
+              <h3>Monedas</h3>
+            </div>
+            <p>Gloria, Centi y $BDG: equivalencias, reparto y cuidado del valor.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<p>Para jugar no se necesita ninguna moneda: el juego es gratis.</p>
 
     <div class="tier-card cobre">
         <img class="tier-coin-img" src="/Moneda_Cobre.jpg" alt="Moneda Centi">
@@ -734,13 +1240,20 @@ footer.wp-footer p.brand {
 
     <h2 class="sub-title">Sumideros de moneda</h2>
     <p>Para que la economía no se infle, las monedas salen de circulación al usarse: comida, cuidados, entrenamiento, skins, cambio de nombre, stud propio y apareamiento. Lo indispensable para competir no se cobra en Gloria.</p>
+              </div>
+            </details>
+          </article>
 
-</section>
-
-<!-- 08 -->
-<section id="s08" class="wp-section">
-    <h1 class="section-title">08 · Hoja de Ruta</h1>
-    <table class="doc-table">
+          <article class="tarjeta" id="s08">
+            <div class="tarjeta-superior">
+              <span class="numero">08</span>
+              <h3>Hoja de Ruta</h3>
+            </div>
+            <p>Las etapas del proyecto, paso a paso.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<table class="doc-table">
         <tr><th>Fase</th><th>Estado</th><th>Contenido</th></tr>
         <tr><td>Fase 1 — Desarrollo</td><td><span style="color:#c5a059;">● Completada</span> — septiembre y octubre de 2026</td><td>Pruebas de rendimiento y mecánicas; versiones web, Android y Windows</td></tr>
         <tr><td>Fase 2 — Pruebas cerradas</td><td><span style="color:#c5a059;">● Completada</span> — noviembre de 2026</td><td>Desafío Multijugador, clima, noche y condición de pista, comunidad en Discord, Marketplace con el Caballo Retador</td></tr>
@@ -749,12 +1262,20 @@ footer.wp-footer p.brand {
         <tr><td>Fase 5 — Patrocinadores</td><td><span style="color:#6b7280;">● Pendiente</span></td><td>Vallas en el hipódromo y copas patrocinadas</td></tr>
         <tr><td>Fase 6 — Blockchain</td><td><span style="color:#6b7280;">● Pendiente</span> — prevista para junio de 2027, sujeta al crecimiento de la comunidad</td><td>Token $BDG en Solana (red prevista), caballos y skins especiales como NFT, y cría NFT con Triple Corona y Copa de Criadores</td></tr>
     </table>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 09 -->
-<section id="s09" class="wp-section">
-    <h1 class="section-title">09 · Equipo</h1>
-    <p>Brisas de Gloria es un proyecto de <strong>IA PowerTech</strong>, la empresa responsable del desarrollo del juego, del sitio web y de todo su ecosistema.</p>
+          <article class="tarjeta" id="s09">
+            <div class="tarjeta-superior">
+              <span class="numero">09</span>
+              <h3>Equipo</h3>
+            </div>
+            <p>Quién está detrás de Brisas de Gloria.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<p>Brisas de Gloria es un proyecto de <strong>IA PowerTech</strong>, la empresa responsable del desarrollo del juego, del sitio web y de todo su ecosistema.</p>
     <div class="badge-box">
         <div class="label">Equipo de Brisas de Gloria</div>
         Responsable de la visión, el diseño de juego y la dirección general del proyecto.<br><strong>Contacto oficial:</strong> brisasdegloriaoficial@gmail.com
@@ -775,26 +1296,77 @@ footer.wp-footer p.brand {
             </a>
         </div>
     <div class="callout">A medida que el proyecto genere ingresos, se contratarán profesionales para el desarrollo, el arte y la comunidad.</div>
-</section>
+              </div>
+            </details>
+          </article>
 
-<!-- 10 -->
-<section id="s10" class="wp-section">
-    <h1 class="section-title">10 · Aviso Legal</h1>
-    <p>Este whitepaper es un documento informativo, vivo y en actualización continua. No constituye una oferta de venta de valores ni una promesa de rendimiento financiero. Los caballos y artículos del Marketplace son bienes digitales para usar dentro del juego, no una inversión. En Brisas de Gloria las recompensas se obtienen por habilidad, y para comprar y recibir recompensas hay que ser mayor de 18 años. Las funciones marcadas como "En desarrollo" pueden cambiar.</p>
-</section>
+          <article class="tarjeta" id="s10">
+            <div class="tarjeta-superior">
+              <span class="numero">10</span>
+              <h3>Aviso Legal</h3>
+            </div>
+            <p>Alcance informativo y condiciones.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<p>Este whitepaper es un documento informativo, vivo y en actualización continua. No constituye una oferta de venta de valores ni una promesa de rendimiento financiero. Los caballos y artículos del Marketplace son bienes digitales para usar dentro del juego, no una inversión. En Brisas de Gloria las recompensas se obtienen por habilidad, y para comprar y recibir recompensas hay que ser mayor de 18 años. Las funciones marcadas como "En desarrollo" pueden cambiar.</p>
+              </div>
+            </details>
+          </article>
 
-<!-- 11 -->
-<section id="s11" class="wp-section">
-    <h1 class="section-title">11 · Conclusión</h1>
-    <p>Brisas de Gloria une una tradición deportiva centenaria con tecnología 3D moderna y con Gloria como embajadora de marca. Es gratis para quien quiera disfrutarlo, y para quien quiera competir ofrece recompensas que se ganan con habilidad, en un modelo transparente. Con una Beta jugable, un Marketplace en marcha y una hoja de ruta clara, el proyecto avanza hacia un ecosistema completo: juego, comunidad y Marketplace.</p>
+          <article class="tarjeta" id="s11">
+            <div class="tarjeta-superior">
+              <span class="numero">11</span>
+              <h3>Conclusión</h3>
+            </div>
+            <p>Hacia dónde va el Proyecto BDG.</p>
+            <details>
+              <summary>Ver más</summary>
+              <div class="detalle wp-original">
+<p>Brisas de Gloria une una tradición deportiva centenaria con tecnología 3D moderna y con Gloria como embajadora de marca. Es gratis para quien quiera disfrutarlo, y para quien quiera competir ofrece recompensas que se ganan con habilidad, en un modelo transparente. Con una Beta jugable, un Marketplace en marcha y una hoja de ruta clara, el proyecto avanza hacia un ecosistema completo: juego, comunidad y Marketplace.</p>
     <div class="gold-rule"></div>
     <p style="text-align:center; font-family:'Cinzel',serif; color:#f3e5ab; letter-spacing:1px;">En Brisas de Gloria, tu habilidad marca la diferencia.</p>
     <p style="text-align:center; font-style:italic; color:#c5a059; margin-top:8px;">Siente los vientos del triunfo. Vive las brisas del placer. Corre por tu gloria.</p>
-</section>
+              </div>
+            </details>
+          </article>
+        </div>
 
-<footer class="wp-footer">
-    <p class="brand">UN LEGADO DE PASIÓN — DESDE 2026</p>
-</footer>
+        <div class="nota">
+          Este documento se actualiza a medida que evoluciona Brisas de Gloria.
+          Las funciones futuras, fechas estimadas y características en desarrollo
+          pueden cambiar. Consulta las comunicaciones oficiales para conocer
+          las condiciones vigentes.
+        </div>
 
+      </div>
+    </section>
+
+    <section class="contenedor">
+      <div class="llamada">
+        <span class="etiqueta">Proyecto BDG · IA PowerTech</span>
+        <h2>La habilidad marca la diferencia</h2>
+        <p>
+          Descubre el videojuego, conoce sus funciones y explora el universo
+          de Brisas de Gloria.
+        </p>
+        <a class="boton" href="/?jugar=1">JUGAR GRATIS</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <div class="pie-botones">
+        <a class="boton boton-secundario" href="/">INICIO</a>
+        <a class="boton boton-secundario" href="/conoce_el_juego.html">CONOCE EL JUEGO</a>
+        <a class="boton boton-secundario" href="/preguntas_frecuentes.html">PREGUNTAS FRECUENTES</a>
+        <a class="boton boton-secundario" href="/terminos_legales.html">TÉRMINOS LEGALES</a>
+      </div>
+      <small>IA PowerTech · Proyecto BDG · Brisas de Gloria · brisasdegloria.com</small>
+    </div>
+  </footer>
+
+  <script src="/gloria_te_explica.js" defer></script>
 </body>
 </html>
