@@ -605,6 +605,33 @@
     @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }  }
 </style>
     <script defer src="/_vercel/insights/script.js"></script>
+<style>
+    /* ===== Edición Fundadora (mudada desde la página principal, 14-dic-2026) ===== */
+        .fundadora { position:relative; max-width:900px; margin:34px auto 6px; border-radius:14px; overflow:hidden; border:1px solid #c5a059; box-shadow:0 18px 45px #000a; background:#3a0a14; }
+        .fundadora-escena { display:block; width:100%; height:auto; }
+        .fundadora-velo { background:linear-gradient(180deg,#4a0e1b 0%,#3a0a14 45%,#2a060e 100%); border-top:1px solid #c5a059; padding:var(--fund-relleno,38px) 30px 28px; text-align:center; }
+        .fundadora-ante { font-family:'Cinzel',serif; color:#c5a059; letter-spacing:6px; font-size:13px; }
+        .fundadora h2 { font-family:'Cinzel',serif; font-weight:800; font-size:clamp(24px,4.4vw,40px); letter-spacing:2px; margin:8px 0 6px; background:linear-gradient(180deg,#fff6cf 0%,#f2d77f 40%,#d4af37 70%,#a7801c 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .fundadora h2::before, .fundadora h2::after { content:"❦"; color:#c5a059; font-size:.55em; margin:0 14px; vertical-align:middle; -webkit-text-fill-color:#c5a059; }
+        .fundadora-lema { font-style:italic; color:#f3e5ab; font-size:clamp(15px,2vw,18px); margin:4px 0 16px; }
+        .fundadora-texto { color:#e2e8f0; font-size:clamp(14px,1.8vw,16px); max-width:720px; margin:0 auto 22px; }
+        .fundadora-texto b { color:#c5a059; font-weight:700; }
+        .fundadora-form { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:0 auto 14px; max-width:780px; }
+        .fundadora-form input, .fundadora-form select { flex:1 1 200px; padding:13px 14px; border-radius:8px; border:1px solid #c5a05999; background:#1d0509cc; color:#f3e5ab; font-size:15px; font-family:'Montserrat',sans-serif; }
+        .fundadora-form button { flex:0 1 200px; padding:13px 20px; border-radius:8px; border:2px solid #5a4010; background:linear-gradient(180deg,#fff6cf,#f2d77f 38%,#d4af37 62%,#a7801c); color:#1a1205; font-family:'Cinzel',serif; font-weight:800; font-size:17px; letter-spacing:1.5px; cursor:pointer; }
+        .fundadora-form button:disabled { opacity:.6; cursor:wait; }
+        .fundadora-contador { color:#f3e5ab; font-weight:700; font-size:15px; margin:6px 0 12px; display:none; }
+        .fundadora-gracias { display:none; color:#f3e5ab; font-size:16px; margin:6px auto 14px; }
+        .fundadora-gracias a { display:inline-block; margin-top:10px; padding:10px 22px; border-radius:8px; background:#229ed9; color:#fff; font-weight:700; text-decoration:none; }
+        .fundadora-error { display:none; color:#fca5a5; font-size:14px; margin:4px 0 10px; }
+        .fundadora-letra { color:#94a3b8; font-size:12px; font-style:italic; max-width:760px; margin:8px auto 0; line-height:1.55; }
+        @media (max-width:600px){ .fundadora-velo{ padding:28px 16px 22px; } .fundadora h2::before, .fundadora h2::after{ display:none; } .fundadora-form button{ flex:1 1 100%; } }
+    /* ===== Enlace de referido dentro de Mi Stud, destacado (14-dic-2026) — valores ajustables ===== */
+    .referido-stud { max-width:640px; margin:6px auto 22px; }
+    .referido-stud #recuadro_enlace_referido { max-width:640px; border:2px solid #d4a94a; background:linear-gradient(180deg,#4a0e1b,#2a060e); padding:16px 18px; box-shadow:0 10px 30px #0008; }
+    .referido-stud .invita_fila_titulo { font-size:18px; }
+    .referido-stud .invita_subtitulo { font-size:14px; }
+</style>
 </head>
 <body>
 <nav class="barra-mk">
@@ -614,6 +641,7 @@
     <a href="#explorar">Artículos</a>
     <a href="#como_funciona">Cómo funciona</a>
     <a href="/whitepaper.html">Whitepaper</a>
+    <a href="#edicion-fundadora">Edición Fundadora</a>
     <a href="#seccion_stud">Mi Stud</a>
 </nav>
 <div class="pagina">
@@ -681,6 +709,26 @@
             <div id="aviso_tienda" class="aviso"></div>
         </div>
     </section>
+
+    <!-- ===== Edición Fundadora ===== -->
+            <section id="edicion-fundadora" class="fundadora">
+                <img class="fundadora-escena" src="/fondo_edicion_fundadora.jpg" alt="Jinete y tribunas de Brisas de Gloria" loading="lazy">
+                <div class="fundadora-velo">
+                    <div class="fundadora-ante">EDICIÓN FUNDADORA</div>
+                    <h2>400 CABALLOS FUNDADORES</h2>
+                    <p class="fundadora-lema">Sé uno de los primeros en formar parte de la historia de Brisas de Gloria.</p>
+                    <p class="fundadora-texto">Los Fundadores podrán obtener un <b>Caballo Fundador</b> con <b>sello permanente</b>, reconocimiento especial dentro del juego y una asignación de BDG según las condiciones de la edición.</p>
+                    <form id="form_edicion_fundadora" class="fundadora-form">
+                        <input id="correo_fundadora" type="email" required placeholder="Correo electrónico" autocomplete="email">
+                        <select id="pais_fundadora" required><option value="" disabled selected>País</option><option>Afganistán</option><option>Albania</option><option>Alemania</option><option>Andorra</option><option>Angola</option><option>Anguila</option><option>Antigua y Barbuda</option><option>Arabia Saudí</option><option>Argelia</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaiyán</option><option>Bahamas</option><option>Bangladés</option><option>Barbados</option><option>Baréin</option><option>Bélgica</option><option>Belice</option><option>Benín</option><option>Bermudas</option><option>Bielorrusia</option><option>Bolivia</option><option>Bosnia y Herzegovina</option><option>Botsuana</option><option>Brasil</option><option>Brunéi</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Bután</option><option>Cabo Verde</option><option>Camboya</option><option>Camerún</option><option>Canadá</option><option>Caribe neerlandés</option><option>Catar</option><option>Chad</option><option>Chequia</option><option>Chile</option><option>China</option><option>Chipre</option><option>Ciudad del Vaticano</option><option>Colombia</option><option>Comoras</option><option>Congo</option><option>Corea del Norte</option><option>Corea del Sur</option><option>Costa Rica</option><option>Côte d’Ivoire</option><option>Croacia</option><option>Cuba</option><option>Curazao</option><option>Dinamarca</option><option>Dominica</option><option>Ecuador</option><option>Egipto</option><option>El Salvador</option><option>Emiratos Árabes Unidos</option><option>Eritrea</option><option>Eslovaquia</option><option>Eslovenia</option><option>España</option><option>Estados Unidos</option><option>Estonia</option><option>Esuatini</option><option>Etiopía</option><option>Filipinas</option><option>Finlandia</option><option>Fiyi</option><option>Francia</option><option>Gabón</option><option>Gambia</option><option>Georgia</option><option>Ghana</option><option>Gibraltar</option><option>Granada</option><option>Grecia</option><option>Groenlandia</option><option>Guadalupe</option><option>Guam</option><option>Guatemala</option><option>Guayana Francesa</option><option>Guernesey</option><option>Guinea</option><option>Guinea Ecuatorial</option><option>Guinea-Bisáu</option><option>Guyana</option><option>Haití</option><option>Honduras</option><option>Hungría</option><option>India</option><option>Indonesia</option><option>Irak</option><option>Irán</option><option>Irlanda</option><option>Isla de Man</option><option>Isla de Navidad</option><option>Isla Norfolk</option><option>Islandia</option><option>Islas Aland</option><option>Islas Caimán</option><option>Islas Cocos</option><option>Islas Cook</option><option>Islas Feroe</option><option>Islas Georgia del Sur y Sandwich del Sur</option><option>Islas Malvinas</option><option>Islas Marianas del Norte</option><option>Islas Marshall</option><option>Islas Pitcairn</option><option>Islas Salomón</option><option>Islas Turcas y Caicos</option><option>Islas Vírgenes Británicas</option><option>Islas Vírgenes de EE. UU.</option><option>Israel</option><option>Italia</option><option>Jamaica</option><option>Japón</option><option>Jersey</option><option>Jordania</option><option>Kazajistán</option><option>Kenia</option><option>Kirguistán</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Laos</option><option>Lesoto</option><option>Letonia</option><option>Líbano</option><option>Liberia</option><option>Libia</option><option>Liechtenstein</option><option>Lituania</option><option>Luxemburgo</option><option>Macedonia del Norte</option><option>Madagascar</option><option>Malasia</option><option>Malaui</option><option>Maldivas</option><option>Mali</option><option>Malta</option><option>Marruecos</option><option>Martinica</option><option>Mauricio</option><option>Mauritania</option><option>Mayotte</option><option>México</option><option>Micronesia</option><option>Moldavia</option><option>Mónaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Mozambique</option><option>Myanmar (Birmania)</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Nicaragua</option><option>Níger</option><option>Nigeria</option><option>Niue</option><option>Noruega</option><option>Nueva Caledonia</option><option>Nueva Zelanda</option><option>Omán</option><option>Países Bajos</option><option>Pakistán</option><option>Palaos</option><option>Panamá</option><option>Papúa Nueva Guinea</option><option>Paraguay</option><option>Perú</option><option>Polinesia Francesa</option><option>Polonia</option><option>Portugal</option><option>Puerto Rico</option><option>RAE de Hong Kong (China)</option><option>RAE de Macao (China)</option><option>Reino Unido</option><option>República Centroafricana</option><option>República Democrática del Congo</option><option>República Dominicana</option><option>Reunión</option><option>Ruanda</option><option>Rumanía</option><option>Rusia</option><option>Sáhara Occidental</option><option>Samoa</option><option>Samoa Americana</option><option>San Bartolomé</option><option>San Cristóbal y Nieves</option><option>San Marino</option><option>San Martín</option><option>San Pedro y Miquelón</option><option>San Vicente y las Granadinas</option><option>Santa Elena</option><option>Santa Lucía</option><option>Santo Tomé y Príncipe</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leona</option><option>Singapur</option><option>Sint Maarten</option><option>Siria</option><option>Somalia</option><option>Sri Lanka</option><option>Sudáfrica</option><option>Sudán</option><option>Sudán del Sur</option><option>Suecia</option><option>Suiza</option><option>Surinam</option><option>Svalbard y Jan Mayen</option><option>Tailandia</option><option>Taiwán</option><option>Tanzania</option><option>Tayikistán</option><option>Territorio Británico del Océano Índico</option><option>Territorios Palestinos</option><option>Timor-Leste</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad y Tobago</option><option>Túnez</option><option>Turkmenistán</option><option>Turquía</option><option>Tuvalu</option><option>Ucrania</option><option>Uganda</option><option>Uruguay</option><option>Uzbekistán</option><option>Vanuatu</option><option>Venezuela</option><option>Vietnam</option><option>Wallis y Futuna</option><option>Yemen</option><option>Yibuti</option><option>Zambia</option><option>Zimbabue</option><option>Otro</option></select>
+                        <button id="boton_anotarme_fundadora" type="submit">ANOTARME</button>
+                    </form>
+                    <p id="error_fundadora" class="fundadora-error"></p>
+                    <div id="gracias_fundadora" class="fundadora-gracias">¡Listo! Ya estás anotado en la Edición Fundadora.<br><a href="https://t.me/BDG_SalaDeJuegos" target="_blank" rel="noopener">Entra a nuestro Telegram</a></div>
+                    <p id="contador_fundadora" class="fundadora-contador"></p>
+                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por méritos en la Beta: el principal es la actividad en el juego y también suma el reto semanal de habilidad; en caso de empate, tiene prioridad quien se inscribió primero. Consulta el <a href="/preguntas_frecuentes.html#reglamento-edicion-fundadora" style="color:#c5a059;text-decoration:underline;">reglamento completo</a>. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
+                </div>
+            </section>
 
     <!-- ===== ACCESO A MI STUD (cuadrito debajo del Marketplace) ===== -->
     <button class="acceso-stud marco" id="acceso_stud" type="button">
@@ -846,6 +894,26 @@
     <!-- ===== MI STUD (24-nov-2026): nombre, chaquetilla, mantilla, caballos y skins del jugador ===== -->
     <section class="stud marco oculto" id="seccion_stud">
         <h2 class="titulo-mistud"><i></i><span class="foil">MI STUD</span><i></i></h2>
+        <div class="referido-stud">
+            <div id="recuadro_enlace_referido">
+            <div class="invita_cabecera"><span class="invita_fila_titulo"><span class="invita_icono">🔗</span>TU ENLACE DE REFERIDO</span><span class="invita_subtitulo">Crea tu enlace personal y compártelo con tus amigos.</span></div>
+            <form id="form_enlace_referido" autocomplete="on">
+            <input id="apodo_enlace_referido" type="text" maxlength="20" placeholder="Tu apodo (será tu enlace)" required>
+            <input id="correo_enlace_referido" type="email" maxlength="120" placeholder="Tu correo" required>
+            <button id="boton_crear_enlace_referido" type="submit">CREAR MI ENLACE</button>
+            </form>
+            <div id="vista_previa_referido"></div>
+            <div id="resultado_enlace_referido">
+            <p>Este es tu enlace. Compártelo con tus amigos, en tus grupos y en tus redes:</p>
+            <div id="mi_enlace_referido"></div><br>
+            <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
+            <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
+            <button type="button" id="boton_otro_enlace_referido">CREAR OTRO ENLACE</button>
+            <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
+            </div>
+            <div id="aviso_enlace_referido"></div>
+            </div>
+        </div>
         <div id="stud_fuera">
             <p class="vacio">Entra con tu cuenta del juego para ver tus caballos, escoger los colores de tu stud y equipar tus skins.</p>
             <button class="comprar" id="boton_entrar_stud" type="button">ENTRAR <small>MI STUD</small></button>
@@ -2086,5 +2154,132 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     });
 </script>
 <script src="/Tutorial_De_recarga.js"></script>
+    <!-- ===== Recuadro "Tu enlace de referido" (7-dic): cualquiera crea su enlace con su apodo y su correo; se guarda en "enlaces_referidos" ===== -->
+    <style>
+        /* Valores ajustables del recuadro */
+        :root { --referido-fondo: #2b1215; --referido-borde: #ffd955; --referido-texto: #f3e6c8; --referido-boton: #ffd955; --referido-boton-texto: #1a1205; }
+        :root { --invita-fondo: #0E1424; --invita-borde: #2A3142; --invita-titulo: #E6E8EC; --invita-subtitulo: #A9AFBA; --invita-icono: #C5A059; }
+        #recuadro_enlace_referido { max-width: 520px; margin: 12px auto 4px; border: 1px solid var(--invita-borde); border-radius: 12px; background: var(--invita-fondo); color: var(--invita-subtitulo); padding: 10px 14px; text-align: left; font-family: 'Montserrat', sans-serif; }
+        #recuadro_enlace_referido summary { cursor: pointer; list-style: none; }
+        #recuadro_enlace_referido summary::-webkit-details-marker { display: none; }
+        .invita_fila_titulo { display: flex; align-items: center; gap: 8px; color: var(--invita-titulo); font-weight: 700; font-size: 15px; letter-spacing: .5px; }
+        .invita_fila_titulo .invita_icono { color: var(--invita-icono); font-size: 15px; }
+        .invita_fila_titulo .invita_flecha { margin-left: auto; color: var(--invita-icono); font-size: 13px; transition: transform .2s; }
+        #recuadro_enlace_referido[open] .invita_flecha { transform: rotate(180deg); }
+        .invita_subtitulo { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--invita-subtitulo); }
+        .invita_cabecera { margin-bottom: 10px; }
+        #resultado_enlace_referido, #vista_previa_referido, #aviso_enlace_referido { text-align: center; }
+        #recuadro_enlace_referido p { margin: 0 0 8px; font-size: 13px; }
+        .enlace_invita_y_gana { display: inline-block; margin-top: 10px; color: var(--referido-borde); font-size: 13px; font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--referido-borde); }
+        #form_enlace_referido { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 760px; margin: 0 auto; }
+        #form_enlace_referido input { flex: 1 1 170px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--referido-borde); background: #120708; color: var(--referido-texto); font-size: 14px; }
+        #recuadro_enlace_referido button { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--referido-boton); color: var(--referido-boton-texto); font-weight: 700; font-size: 13px; cursor: pointer; }
+        #vista_previa_referido { font-size: 13px; margin-top: 6px; opacity: .85; word-break: break-all; }
+        #resultado_enlace_referido { display: none; }
+        #mi_enlace_referido { display: inline-block; margin: 6px 0 10px; padding: 8px 12px; border: 1px dashed var(--referido-borde); border-radius: 8px; font-weight: 700; font-size: 16px; word-break: break-all; }
+        #aviso_enlace_referido { min-height: 18px; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--referido-borde); }
+    </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        // Valores ajustables
+        const DIRECCION_DE_LA_PAGINA = "https://www.brisasdegloria.com/?ref=";
+        const CLAVE_MI_ENLACE = "bdg_mi_enlace_referido"; // el navegador recuerda el enlace de la persona
+        const $ = (id) => document.getElementById(id);
+        const limpiarApodo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 20);
+        function mostrarEnlace(codigo) {
+            const enlace = DIRECCION_DE_LA_PAGINA + codigo;
+            $("mi_enlace_referido").textContent = enlace;
+            $("form_enlace_referido").style.display = "none";
+            $("vista_previa_referido").style.display = "none";
+            $("resultado_enlace_referido").style.display = "block";
+            $("boton_copiar_enlace_referido").onclick = () => {
+                try { navigator.clipboard.writeText(enlace).then(() => { $("aviso_enlace_referido").textContent = "¡Enlace copiado! Pégalo donde quieras."; }); }
+                catch (e) { $("aviso_enlace_referido").textContent = "Copia tu enlace: " + enlace; }
+            };
+            $("boton_compartir_enlace_referido").onclick = () => {
+                if (navigator.share) { navigator.share({ title: "Brisas de Gloria", text: "Juega gratis a Brisas de Gloria:", url: enlace }).catch(() => {}); }
+                else { $("boton_copiar_enlace_referido").click(); }
+            };
+            if (!navigator.share) { $("boton_compartir_enlace_referido").style.display = "none"; }
+        }
+        // Botón para crear otro enlace: olvida el que se recuerda y vuelve a mostrar el formulario limpio
+        $("boton_otro_enlace_referido").onclick = () => {
+            try { localStorage.removeItem(CLAVE_MI_ENLACE); } catch (e) {}
+            $("apodo_enlace_referido").value = "";
+            $("correo_enlace_referido").value = "";
+            $("aviso_enlace_referido").textContent = "";
+            $("resultado_enlace_referido").style.display = "none";
+            $("form_enlace_referido").style.display = "flex";
+            $("vista_previa_referido").style.display = "block";
+            $("vista_previa_referido").textContent = "";
+        };
+        // Si esta persona ya creó su enlace antes, se le muestra de una vez
+        try { const guardado = localStorage.getItem(CLAVE_MI_ENLACE); if (guardado) { mostrarEnlace(guardado); } } catch (e) {}
+        $("apodo_enlace_referido").addEventListener("input", () => {
+            const c = limpiarApodo($("apodo_enlace_referido").value);
+            $("vista_previa_referido").textContent = c ? "Tu enlace será: " + DIRECCION_DE_LA_PAGINA + c : "";
+        });
+        const app = initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }, "enlaces_referidos");
+        const db = getFirestore(app);
+        $("form_enlace_referido").addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const codigo = limpiarApodo($("apodo_enlace_referido").value);
+            const correo = $("correo_enlace_referido").value.trim().toLowerCase();
+            const aviso = $("aviso_enlace_referido");
+            if (codigo.length < 3) { aviso.textContent = "Tu apodo debe tener al menos 3 letras o números."; return; }
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { aviso.textContent = "Escribe un correo válido."; return; }
+            const boton = $("boton_crear_enlace_referido");
+            boton.disabled = true; aviso.textContent = "Un momento...";
+            try {
+                await setDoc(doc(db, "enlaces_referidos", codigo), { codigo, correo, fecha: serverTimestamp() });
+                try { localStorage.setItem(CLAVE_MI_ENLACE, codigo); } catch (e) {}
+                aviso.textContent = "";
+                mostrarEnlace(codigo);
+            } catch (e) {
+                aviso.textContent = "Ese apodo ya lo tiene otra persona. Prueba con otro.";
+            }
+            boton.disabled = false;
+        });
+    </script>
+<!-- ===== Edición Fundadora: anotados en Firebase ===== -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // Valor ajustable: el contador solo se muestra desde esta cantidad de anotados
+    const MINIMO_PARA_MOSTRAR_CONTADOR = 20;
+    const app = initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }, "edicion_fundadora");
+    const db = getFirestore(app);
+    const contador = document.getElementById("contador_fundadora");
+    async function mostrarContador(){
+        try {
+            const r = await getDoc(doc(db, "contador_edicion_fundadora", "total"));
+            const n = r.exists() ? (r.data().anotados || 0) : 0;
+            if (n >= MINIMO_PARA_MOSTRAR_CONTADOR){ contador.textContent = "👥 " + n.toLocaleString("es") + " personas ya se anotaron"; contador.style.display = "block"; }
+        } catch(e) {}
+    }
+    mostrarContador();
+    const form = document.getElementById("form_edicion_fundadora");
+    form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const boton = document.getElementById("boton_anotarme_fundadora");
+        const error = document.getElementById("error_fundadora");
+        const correo = document.getElementById("correo_fundadora").value.trim().toLowerCase();
+        const pais = document.getElementById("pais_fundadora").value;
+        error.style.display = "none"; boton.disabled = true;
+        try {
+            const lote = writeBatch(db);
+            lote.set(doc(db, "anotados_edicion_fundadora", correo), { correo, pais, fecha: serverTimestamp(), origen: (location.search || (window.bdgCodigoReferido ? "?ref=" + window.bdgCodigoReferido() : "") || "directo").slice(0, 100) });
+            lote.set(doc(db, "contador_edicion_fundadora", "total"), { anotados: increment(1), ultimo: correo }, { merge: true });
+            await lote.commit();
+            form.style.display = "none";
+            document.getElementById("gracias_fundadora").style.display = "block";
+        } catch(e) {
+            error.textContent = "Este correo ya está anotado o hubo un problema. Intenta de nuevo en un momento.";
+            error.style.display = "block"; boton.disabled = false;
+        }
+    });
+</script>
+<script src="/gloria_te_explica.js" defer></script>
 </body>
 </html>

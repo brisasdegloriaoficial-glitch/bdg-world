@@ -366,8 +366,76 @@
         @media (max-width:700px) { .boton-ayuda { width:100%; max-width:360px; min-width:0; } }
         @media (max-width:600px){ .fundadora-velo{ padding:28px 16px 22px; } .fundadora h2::before, .fundadora h2::after{ display:none; } .fundadora-form button{ flex:1 1 100%; } }
     </style>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&display=swap">
+    <style>
+        /* ===== Página principal nueva (14-dic-2026) — valores ajustables ===== */
+        :root { --v2-dorado:#d4a94a; --v2-dorado-claro:#f3e5ab; --v2-vino:#5a1624; --v2-vino-oscuro:#2a0910; --v2-negro:#120508; --v2-suave:#c9b8a0;
+                --v2-portada-alto:600px; --v2-titulo-tamano:42px; --v2-boton-jugar-tamano:40px; }
+        body.pagina-v2 { background:linear-gradient(180deg,var(--v2-vino-oscuro),var(--v2-negro) 60%,var(--v2-vino-oscuro)); }
+        .v2-portada { position:relative; height:var(--v2-portada-alto); background:var(--v2-vino-oscuro) url(/Ejemplar_Fundador_1_Full.jpg) -150px center/auto 100% no-repeat; border-bottom:4px solid var(--v2-dorado); border-radius:0 0 50% 50%/0 0 60px 60px; overflow:hidden; }
+        .v2-portada::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(18,5,8,0) 0%,rgba(18,5,8,0) 44%,rgba(42,9,16,.9) 58%,var(--v2-vino-oscuro) 72%); }
+        .v2-portada-interior { position:absolute; right:3%; top:50%; transform:translateY(-50%); width:45%; text-align:center; }
+        .v2-titulo-oro { font-family:'Cinzel Decorative','Cinzel',serif; font-weight:900; font-size:var(--v2-titulo-tamano); line-height:1.1; white-space:nowrap; background:linear-gradient(180deg,#fff1b8 0%,#f0c868 35%,#b07c28 55%,#e8bf62 75%,#8a5a18 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 2px rgba(0,0,0,.9)); margin:0; }
+        .v2-frase { font-family:'Montserrat',sans-serif; font-size:24px; font-weight:700; color:#f5ecd9; margin:18px 0 26px; text-shadow:0 2px 8px #000; }
+        .v2-boton-jugar { font-family:'Cinzel',serif; font-weight:800; font-size:var(--v2-boton-jugar-tamano); padding:18px 70px; border-radius:60px; border:3px solid #fff1b8; background:linear-gradient(180deg,#f6d98a,#d4a94a 55%,#a97c2a); color:#2a1505; cursor:pointer; box-shadow:0 6px 22px rgba(212,169,74,.45); }
+        .v2-descargas { margin-top:18px; font-family:'Montserrat',sans-serif; font-size:17px; font-weight:700; }
+        .v2-descargas a { color:#f5ecd9; text-decoration:none; margin:0 8px; }
+        .v2-descargas a:hover { color:var(--v2-dorado); }
+        .v2-zona-juego { max-width:900px; margin:26px auto 0; padding:0 16px; text-align:center; }
+        .v2-zona-juego #recuadro_enlace_referido { max-width:460px; }
+        .v2-zona-juego #aviso-inicio { display:none; }
+        .v2-seccion { max-width:1100px; margin:auto; padding:56px 20px 10px; text-align:center; }
+        .v2-titulo { font-family:'Cinzel',serif; font-weight:800; color:var(--v2-dorado); font-size:30px; letter-spacing:2px; display:flex; align-items:center; gap:18px; justify-content:center; margin:0 0 26px; }
+        .v2-titulo::before, .v2-titulo::after { content:""; height:1px; width:120px; background:linear-gradient(90deg,transparent,var(--v2-dorado)); }
+        .v2-titulo::after { transform:scaleX(-1); }
+        .v2-tarjetas { display:grid; gap:20px; grid-template-columns:repeat(4,1fr); }
+        .v2-tarjeta { background:linear-gradient(180deg,rgba(90,22,36,.85),rgba(42,9,16,.9)); border:1px solid rgba(212,169,74,.55); border-radius:16px; color:#f5ecd9; font-family:'Montserrat',sans-serif; }
+        .v2-caballo { overflow:hidden; text-decoration:none; display:block; transition:transform .2s; }
+        .v2-caballo:hover { transform:translateY(-4px); }
+        .v2-caballo img { width:100%; height:210px; object-fit:cover; display:block; }
+        .v2-caballo h3 { margin:12px 0 10px; font-size:20px; color:var(--v2-dorado-claro); }
+        .v2-ver { display:inline-block; margin-bottom:16px; padding:8px 30px; border-radius:30px; background:linear-gradient(180deg,#f6d98a,#d4a94a 55%,#a97c2a); color:#2a1505; font-weight:700; font-size:14px; }
+        .v2-ir { display:inline-block; margin-top:24px; border:2px solid var(--v2-dorado); color:var(--v2-dorado-claro); border-radius:40px; padding:10px 26px; font-family:'Montserrat',sans-serif; font-weight:700; text-decoration:none; }
+        .v2-equipo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+        .v2-miembro { display:flex; align-items:center; gap:20px; text-align:left; padding:18px; }
+        .v2-miembro img { width:130px; height:130px; object-fit:cover; border-radius:14px; border:2px solid var(--v2-dorado); flex:none; }
+        .v2-miembro img.v2-gloria { object-position:center 20%; }
+        .v2-miembro h3 { font-size:22px; margin:0; color:var(--v2-dorado-claro); }
+        .v2-eslogan { color:var(--v2-dorado); font-weight:700; font-size:14px; margin:2px 0 8px; }
+        .v2-miembro p { margin:0; color:var(--v2-suave); font-size:15px; }
+        .v2-despedida { position:relative; max-width:1100px; margin:60px auto 0; border-radius:18px; overflow:hidden; border:2px solid var(--v2-dorado); }
+        .v2-despedida video { width:100%; display:block; max-height:520px; object-fit:cover; }
+        .v2-despedida-velo { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:36px; background:linear-gradient(180deg,rgba(18,5,8,0) 40%,rgba(18,5,8,.85)); }
+        .v2-despedida-velo h2 { font-family:'Cinzel',serif; color:var(--v2-dorado-claro); font-size:34px; margin:0 0 16px; text-shadow:0 2px 10px #000; }
+        .v2-despedida-velo .v2-boton-jugar { font-size:26px; padding:14px 50px; }
+        .v2-pie { margin-top:60px; border-top:1px solid rgba(212,169,74,.35); background:rgba(18,5,8,.92); padding:28px 20px; text-align:center; font-family:'Montserrat',sans-serif; font-size:14px; color:var(--v2-suave); }
+        .v2-pie-botones { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:20px; }
+        .v2-pie-botones a { color:var(--v2-dorado-claro); font-size:18px; font-weight:700; border:2px solid var(--v2-dorado); border-radius:30px; padding:10px 24px; background:rgba(90,22,36,.6); text-decoration:none; }
+        .v2-siguenos { margin-bottom:12px; }
+        .v2-siguenos a { display:inline-block; margin:3px 5px; padding:4px 12px; border:1px solid rgba(212,169,74,.45); border-radius:20px; font-size:12px; color:var(--v2-suave); text-decoration:none; }
+        /* Colores vino/dorado para las piezas que vienen de la página anterior */
+        .pagina-v2 .cabecera { background:rgba(18,5,8,.94); border-bottom:1px solid rgba(212,169,74,.35); }
+        .pagina-v2 #contacto { background:transparent !important; border-top:0; }
+        .pagina-v2 #contacto .tarjeta, .pagina-v2 .otras-formas { background:rgba(42,9,16,.92) !important; border-color:rgba(212,169,74,.45) !important; }
+        .pagina-v2 #recuadro_enlace_referido { background:rgba(42,9,16,.95); border-color:rgba(212,169,74,.55); }
+        @media (max-width:820px) {
+            .v2-portada { height:auto; min-height:560px; background-position:62% 0; background-size:auto 330px; border-radius:0 0 50% 50%/0 0 30px 30px; }
+            .v2-portada::before { background:linear-gradient(180deg,rgba(18,5,8,0) 0px,rgba(18,5,8,0) 230px,var(--v2-vino-oscuro) 330px); }
+            .v2-portada-interior { position:relative; right:auto; top:auto; transform:none; width:100%; padding:300px 16px 34px; }
+            .v2-descargas a { display:inline-block; margin:4px 8px; }
+            .v2-titulo-oro { font-size:clamp(20px,6.4vw,34px); }
+            .v2-frase { font-size:18px; }
+            .v2-boton-jugar { font-size:28px; padding:14px 44px; }
+            .v2-tarjetas { grid-template-columns:repeat(2,1fr); }
+            .v2-caballo img { height:160px; }
+            .v2-equipo { grid-template-columns:1fr; }
+            .v2-titulo::before, .v2-titulo::after { width:40px; }
+            .v2-despedida-velo h2 { font-size:22px; }
+        }
+    </style>
 </head>
-<body>
+<body class="pagina-v2">
     <!-- ===== Recuadro "Tu enlace de referido" (7-dic): cualquiera crea su enlace con su apodo y su correo; se guarda en "enlaces_referidos" ===== -->
     <style>
         /* Valores ajustables del recuadro */
@@ -463,16 +531,16 @@
         <div class="cabecera-interior">
             <a class="cabecera-logo" href="#inicio"><img src="/Logo_PaginaPrincipal.png" alt="Brisas de Gloria"></a>
             <nav aria-label="Navegación principal">
-                <a href="#inicio" class="activo">Inicio</a>
-                <a href="#sobre-el-juego">Cómo se juega</a>
-                <a href="#contacto">Comunidad</a>
+                <a href="/" class="activo">Inicio</a>
+                <a href="/tienda_bdg.html">Marketplace</a>
+                <a href="/tienda_bdg.html#seccion_stud">Mi Stud</a>
+                <a href="/conoce_el_juego.html">Conoce el juego</a>
+                <a href="/escuela_de_jinete.html">Escuela de Jinete</a>
             </nav>
             <details class="menu-explorar">
-                <summary>Explorar <span aria-hidden="true">⌄</span></summary>
+                <summary>Más <span aria-hidden="true">⌄</span></summary>
                 <div class="menu-explorar-panel">
-                    <a href="/tienda_bdg.html">Marketplace</a>
-                    <a href="/whitepaper.html">Whitepaper</a>
-                    <a href="#mas-informacion">Información del proyecto</a>
+                    <a href="/whitepaper.html">Whitepaper y Hoja de ruta</a>
                     <a href="/preguntas_frecuentes.html">Preguntas frecuentes</a>
                     <a href="/terminos_legales.html">Términos legales</a>
                 </div>
@@ -481,57 +549,16 @@
         </div>
     </header>
 
-    <div id="inicio" class="portada">
-        <div class="portada-interior">
-            <div class="antetitulo">EL GALOPE FINAL</div>
-            <h1>BRISAS DE GLORIA</h1>
+    <section id="inicio" class="v2-portada">
+        <div class="v2-portada-interior">
+            <h1 class="v2-titulo-oro">BRISASDEGLORIA.COM</h1>
+            <p class="v2-frase">Videojuego 3D de habilidad<br>Compite por grandes premios</p>
+            <button id="boton-jugar" class="v2-boton-jugar" type="button" onclick="mostrarJuego()">JUGAR GRATIS</button>
+            <div class="v2-descargas"><a href="/BrisasDeGloria.apk">&#129302; Descargar para Android</a> · <a href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe">Windows</a></div>
+        </div>
+    </section>
 
-            <div class="hero-banner">
-                <video autoplay muted loop playsinline poster="/Hero_Poster.jpg" aria-label="Video del juego Brisas de Gloria">
-                    <source src="/Hero_BrisasDeGloria.mp4" type="video/mp4">
-                </video>
-                <div class="hero-banner-overlay">
-                    <p>Videojuego 3D. Tu habilidad decide la carrera.</p>
-                </div>
-            </div>
-
-            <p class="hero-subtitulo">Juega gratis, sube de nivel y gana recompensas.</p>
-
-            <div class="hero-actions">
-                <button id="boton-jugar" class="boton-dorado boton-jugar-principal" onclick="mostrarJuego()">JUGAR GRATIS</button>
-                <p class="aviso-peso">En el teléfono el juego pesa unos 66 MB: mejor con wifi.</p>
-                <a class="hero-como-jugar" href="#sobre-el-juego">¿Cómo se juega?</a>
-            </div>
-            <p class="hero-gratis">Entra y prueba el juego gratis. No necesitas comprar nada para comenzar.</p>
-            <!-- ===== Edición Fundadora ===== -->
-            <section id="edicion-fundadora" class="fundadora">
-                <img class="fundadora-escena" src="/fondo_edicion_fundadora.jpg" alt="Jinete y tribunas de Brisas de Gloria" loading="lazy">
-                <div class="fundadora-velo">
-                    <div class="fundadora-ante">EDICIÓN FUNDADORA</div>
-                    <h2>400 CABALLOS FUNDADORES</h2>
-                    <p class="fundadora-lema">Sé uno de los primeros en formar parte de la historia de Brisas de Gloria.</p>
-                    <p class="fundadora-texto">Los Fundadores podrán obtener un <b>Caballo Fundador</b> con <b>sello permanente</b>, reconocimiento especial dentro del juego y una asignación de BDG según las condiciones de la edición.</p>
-                    <form id="form_edicion_fundadora" class="fundadora-form">
-                        <input id="correo_fundadora" type="email" required placeholder="Correo electrónico" autocomplete="email">
-                        <select id="pais_fundadora" required><option value="" disabled selected>País</option><option>Afganistán</option><option>Albania</option><option>Alemania</option><option>Andorra</option><option>Angola</option><option>Anguila</option><option>Antigua y Barbuda</option><option>Arabia Saudí</option><option>Argelia</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaiyán</option><option>Bahamas</option><option>Bangladés</option><option>Barbados</option><option>Baréin</option><option>Bélgica</option><option>Belice</option><option>Benín</option><option>Bermudas</option><option>Bielorrusia</option><option>Bolivia</option><option>Bosnia y Herzegovina</option><option>Botsuana</option><option>Brasil</option><option>Brunéi</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Bután</option><option>Cabo Verde</option><option>Camboya</option><option>Camerún</option><option>Canadá</option><option>Caribe neerlandés</option><option>Catar</option><option>Chad</option><option>Chequia</option><option>Chile</option><option>China</option><option>Chipre</option><option>Ciudad del Vaticano</option><option>Colombia</option><option>Comoras</option><option>Congo</option><option>Corea del Norte</option><option>Corea del Sur</option><option>Costa Rica</option><option>Côte d’Ivoire</option><option>Croacia</option><option>Cuba</option><option>Curazao</option><option>Dinamarca</option><option>Dominica</option><option>Ecuador</option><option>Egipto</option><option>El Salvador</option><option>Emiratos Árabes Unidos</option><option>Eritrea</option><option>Eslovaquia</option><option>Eslovenia</option><option>España</option><option>Estados Unidos</option><option>Estonia</option><option>Esuatini</option><option>Etiopía</option><option>Filipinas</option><option>Finlandia</option><option>Fiyi</option><option>Francia</option><option>Gabón</option><option>Gambia</option><option>Georgia</option><option>Ghana</option><option>Gibraltar</option><option>Granada</option><option>Grecia</option><option>Groenlandia</option><option>Guadalupe</option><option>Guam</option><option>Guatemala</option><option>Guayana Francesa</option><option>Guernesey</option><option>Guinea</option><option>Guinea Ecuatorial</option><option>Guinea-Bisáu</option><option>Guyana</option><option>Haití</option><option>Honduras</option><option>Hungría</option><option>India</option><option>Indonesia</option><option>Irak</option><option>Irán</option><option>Irlanda</option><option>Isla de Man</option><option>Isla de Navidad</option><option>Isla Norfolk</option><option>Islandia</option><option>Islas Aland</option><option>Islas Caimán</option><option>Islas Cocos</option><option>Islas Cook</option><option>Islas Feroe</option><option>Islas Georgia del Sur y Sandwich del Sur</option><option>Islas Malvinas</option><option>Islas Marianas del Norte</option><option>Islas Marshall</option><option>Islas Pitcairn</option><option>Islas Salomón</option><option>Islas Turcas y Caicos</option><option>Islas Vírgenes Británicas</option><option>Islas Vírgenes de EE. UU.</option><option>Israel</option><option>Italia</option><option>Jamaica</option><option>Japón</option><option>Jersey</option><option>Jordania</option><option>Kazajistán</option><option>Kenia</option><option>Kirguistán</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Laos</option><option>Lesoto</option><option>Letonia</option><option>Líbano</option><option>Liberia</option><option>Libia</option><option>Liechtenstein</option><option>Lituania</option><option>Luxemburgo</option><option>Macedonia del Norte</option><option>Madagascar</option><option>Malasia</option><option>Malaui</option><option>Maldivas</option><option>Mali</option><option>Malta</option><option>Marruecos</option><option>Martinica</option><option>Mauricio</option><option>Mauritania</option><option>Mayotte</option><option>México</option><option>Micronesia</option><option>Moldavia</option><option>Mónaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Mozambique</option><option>Myanmar (Birmania)</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Nicaragua</option><option>Níger</option><option>Nigeria</option><option>Niue</option><option>Noruega</option><option>Nueva Caledonia</option><option>Nueva Zelanda</option><option>Omán</option><option>Países Bajos</option><option>Pakistán</option><option>Palaos</option><option>Panamá</option><option>Papúa Nueva Guinea</option><option>Paraguay</option><option>Perú</option><option>Polinesia Francesa</option><option>Polonia</option><option>Portugal</option><option>Puerto Rico</option><option>RAE de Hong Kong (China)</option><option>RAE de Macao (China)</option><option>Reino Unido</option><option>República Centroafricana</option><option>República Democrática del Congo</option><option>República Dominicana</option><option>Reunión</option><option>Ruanda</option><option>Rumanía</option><option>Rusia</option><option>Sáhara Occidental</option><option>Samoa</option><option>Samoa Americana</option><option>San Bartolomé</option><option>San Cristóbal y Nieves</option><option>San Marino</option><option>San Martín</option><option>San Pedro y Miquelón</option><option>San Vicente y las Granadinas</option><option>Santa Elena</option><option>Santa Lucía</option><option>Santo Tomé y Príncipe</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leona</option><option>Singapur</option><option>Sint Maarten</option><option>Siria</option><option>Somalia</option><option>Sri Lanka</option><option>Sudáfrica</option><option>Sudán</option><option>Sudán del Sur</option><option>Suecia</option><option>Suiza</option><option>Surinam</option><option>Svalbard y Jan Mayen</option><option>Tailandia</option><option>Taiwán</option><option>Tanzania</option><option>Tayikistán</option><option>Territorio Británico del Océano Índico</option><option>Territorios Palestinos</option><option>Timor-Leste</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad y Tobago</option><option>Túnez</option><option>Turkmenistán</option><option>Turquía</option><option>Tuvalu</option><option>Ucrania</option><option>Uganda</option><option>Uruguay</option><option>Uzbekistán</option><option>Vanuatu</option><option>Venezuela</option><option>Vietnam</option><option>Wallis y Futuna</option><option>Yemen</option><option>Yibuti</option><option>Zambia</option><option>Zimbabue</option><option>Otro</option></select>
-                        <button id="boton_anotarme_fundadora" type="submit">ANOTARME</button>
-                    </form>
-                    <p id="error_fundadora" class="fundadora-error"></p>
-                    <div id="gracias_fundadora" class="fundadora-gracias">¡Listo! Ya estás anotado en la Edición Fundadora.<br><a href="https://t.me/BDG_SalaDeJuegos" target="_blank" rel="noopener">Entra a nuestro Telegram</a></div>
-                    <p id="contador_fundadora" class="fundadora-contador"></p>
-                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por méritos en la Beta: el principal es la actividad en el juego y también suma el reto semanal de habilidad; en caso de empate, tiene prioridad quien se inscribió primero. Consulta el <a href="/preguntas_frecuentes.html#reglamento-edicion-fundadora" style="color:#c5a059;text-decoration:underline;">reglamento completo</a>. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
-                </div>
-            </section>
-
-            <div class="accesos-portada">
-                <div class="fila-descargas">
-                    <a class="boton-secundario boton-descarga" href="/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
-                    <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
-                </div>
-                <div class="fila-tienda">
-                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
-                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
-                </div>
+    <div class="v2-zona-juego">
             <div id="recuadro_enlace_referido">
             <div class="invita_cabecera"><span class="invita_fila_titulo"><span class="invita_icono">🔗</span>TU ENLACE DE REFERIDO</span><span class="invita_subtitulo">Crea tu enlace personal y compártelo con tus amigos.</span></div>
             <form id="form_enlace_referido" autocomplete="on">
@@ -551,8 +578,6 @@
             <div id="aviso_enlace_referido"></div>
             </div>
                 <button id="boton-compartir" class="boton-compartir" onclick="compartirJuego()"><span id="texto-compartir">COMPARTIR JUEGO</span></button>
-            </div>
-
             <div id="aviso-inicio" class="aviso-desliza" aria-label="Desliza hacia abajo">DESLIZA PARA DESCUBRIR<span>&#8595;</span></div>
 
             <div id="contenedor-juego">
@@ -600,7 +625,6 @@
                 <p><strong>Importante:</strong> no ignores las advertencias de seguridad si no puedes verificar el archivo. Descarga siempre Brisas de Gloria desde nuestros canales oficiales.</p>
                 </div>
             </details>
-        </div>
     </div>
 
     <script>
@@ -733,275 +757,27 @@
         }
     </script>
 
-    <div id="aviso-pantalla" class="aviso-desliza"><b id="texto-desliza" style="font-weight:600">Desliza hacia abajo</b><span>&#8595;</span></div>
 
-    <section id="sobre-el-juego" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">El juego</span>
-            <h2>Tu habilidad escribe la carrera</h2>
-            <p class="entrada">Controla el ritmo, administra la energía y decide cuándo acelerar. Cada carrera pone a prueba tu estrategia y tu habilidad.</p>
-            <details class="desplegable-detalles" open>
-                <summary>Ver controles de computadora y Android</summary>
-                <div class="rejilla dos">
-                <div class="tarjeta controles-col">
-                    <h3>Controles en computadora</h3>
-                    <ul>
-                        <li><strong>Flecha arriba:</strong> arrear (acelerar)</li>
-                        <li><strong>Flecha abajo:</strong> frenar</li>
-                        <li><strong>Flechas izquierda y derecha:</strong> cambiar de carril</li>
-                        <li><strong>Clic izquierdo o derecho:</strong> fusta de ese lado</li>
-                        <li><strong>Tecla Control:</strong> cambiar de cámara</li>
-                        <li><strong>Rueda del mouse:</strong> zoom</li>
-                    </ul>
-                </div>
-                <div class="tarjeta controles-col">
-                    <h3>Controles en Android</h3>
-                    <ul>
-                        <li><strong>Izquierda, arriba:</strong> arrear (ARREO)</li>
-                        <li><strong>Izquierda, a los lados:</strong> cambiar de carril</li>
-                        <li><strong>Izquierda, abajo:</strong> cambiar de cámara</li>
-                        <li><strong>Derecha, a los lados:</strong> fusta de ese lado</li>
-                        <li><strong>Derecha, abajo:</strong> frenar</li>
-                        <li><strong>Juntar o separar dos dedos:</strong> zoom</li>
-                    </ul>
-                </div>
-                </div>
-            </details>
+    <div id="aviso-pantalla" class="aviso-desliza" style="display:none"><b id="texto-desliza"></b><span></span></div>
+
+    <section id="marketplace" class="v2-seccion">
+        <h2 class="v2-titulo">MARKETPLACE</h2>
+        <div class="v2-tarjetas">
+            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Americano_Lateral.jpg" alt="Caballo Americano" loading="lazy"><h3>Americano</h3><span class="v2-ver">Ver</span></a>
+            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Arabe_Lateral.jpg" alt="Caballo Árabe" loading="lazy"><h3>Árabe</h3><span class="v2-ver">Ver</span></a>
+            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Cuarto_de_Milla_Lateral.jpg" alt="Caballo Cuarto de Milla" loading="lazy"><h3>Cuarto de Milla</h3><span class="v2-ver">Ver</span></a>
+            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Ingles_Lateral.jpg" alt="Caballo Inglés" loading="lazy"><h3>Inglés</h3><span class="v2-ver">Ver</span></a>
         </div>
+        <a class="v2-ir" href="/tienda_bdg.html">IR AL MARKETPLACE</a>
     </section>
 
-    <details class="mas-informacion" id="mas-informacion" open>
-        <summary>Más sobre Brisas de Gloria <span>Marketplace, becas, caballos y proyecto</span></summary>
-        <div class="mas-informacion-contenido">
-    <section id="tu-camino" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Tu recorrido</span>
-            <h2>Tu camino en Brisas de Gloria</h2>
-            <p class="entrada">Comienzas desde abajo: entrena tu caballo, gánate el equipo de Cobre y asciende de liga. Cada paso depende de tu dedicación y tu habilidad.</p>
-            <div class="rejilla tres">
-                <div class="tarjeta">
-                    <span class="numero">01</span>
-                    <h3>Juega gratis · Carreras de Honor</h3>
-                    <p>Corre, sube de nivel y haz crecer tu caballo.</p>
-                    <div class="nota"><p>Juega gratis contra la IA, por el honor de ganar. Puedes llevar tu caballo por todos los niveles sin recargar.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <span class="numero">02</span>
-                    <h3>Mejora tu caballo</h3>
-                    <p>Entrénalo con Centi, la moneda gratis del juego.</p>
-                    <div class="nota"><p>Tu caballo mejora a medida que lo entrenas. El entrenamiento se adquiere con Centi.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <span class="numero">03</span>
-                    <h3>Gana tu equipo gratis</h3>
-                    <p>Fusta, botas, brida y corazón según tu liga.</p>
-                    <div class="nota"><p>Al pasar cada tramo de niveles recibes el equipo completo de tu nueva liga: Cobre, Plata, Oro, Platino y Diamante. Cada metal da una ventaja pequeña que ayuda, pero no decide la carrera. Si no quieres esperar, también lo adquieres con Gloria en el Marketplace.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <span class="numero">04</span>
-                    <h3>Jornada de Gloria</h3>
-                    <p>En niveles avanzados: 1 Gloria por día y compites por recompensas diarias y mensuales.</p>
-                    <div class="nota"><p>Con 1 Gloria compites todo el día contra jugadores reales. Cada carrera suma puntos y cuentan 15 por día. Los tres mejores del día reciben su recompensa al cierre, y una parte se acumula para la gran final del mes. Recomendado: 7 Gloria a la semana o 10 de una vez.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <span class="numero">05</span>
-                    <h3>Carrera Élite</h3>
-                    <p>En los niveles más altos: 1 Gloria por carrera contra jugadores reales, con recompensa al terminar.</p>
-                    <div class="nota"><p>Para jugadores avanzados. Cada carrera es independiente, se corre contra jugadores reales y las recompensas para los tres primeros se entregan al terminar. Corre todas las que quieras.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <span class="numero">06</span>
-                    <h3>Marketplace</h3>
-                    <p>Pon tu caballo a la venta cuando cumpla las condiciones.</p>
-                    <div class="nota"><p>Compra, vende y descubre caballos y artículos dentro del ecosistema BDG.</p></div>
-                </div>
-            </div>
-            <div class="franja"><b>Ligas</b>: Cobre → Plata → Oro → Platino → Diamante → Meteoro</div>
+    <section id="equipo" class="v2-seccion">
+        <h2 class="v2-titulo">EQUIPO</h2>
+        <div class="v2-equipo">
+            <div class="v2-tarjeta v2-miembro"><img src="/Logo_IA_PowerTech.jpg" alt="IA PowerTech"><div><h3>IA PowerTech</h3><p class="v2-eslogan">Tu estudio de diseño digital</p><p>Estudio creador de Brisas de Gloria.</p></div></div>
+            <div class="v2-tarjeta v2-miembro"><img class="v2-gloria" src="/Gloria_BrisasDeGloria.jpg" alt="Gloria"><div><h3>Gloria</h3><p class="v2-eslogan">Guía del juego</p><p>Te acompaña en cada paso, desde tu primera carrera.</p></div></div>
         </div>
     </section>
-
-    <section id="carreras" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Competencia</span>
-            <h2>Sistema de carreras</h2>
-            <p class="entrada">Administra la energía, controla el ritmo, elige tu trayectoria y usa cada recurso en el momento adecuado. Compite contra la IA o contra jugadores reales en múltiples distancias.</p>
-            <div class="rejilla tres">
-                <div class="tarjeta">
-                    <h3>Carreras de Honor</h3>
-                    <p>Tu etapa de aprendizaje: lleva tu caballo desde el primer nivel hasta lo más alto, completamente gratis.</p>
-                    <div class="nota"><p>Contra la IA o contra otros jugadores, por el honor de ganar. Aprende a correr, sube de nivel, entrena y haz crecer tu caballo.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <h3>Jornada de Gloria</h3>
-                    <p>En niveles avanzados: recompensas diarias y mensuales.</p>
-                    <div class="nota"><ul>
-                        <li>1 Gloria por día de competencia. Recarga libre: diaria, semanal o mensual (recomendado: 7 Gloria a la semana o 10 de una vez).</li>
-                        <li>Solo contra jugadores reales. Cada carrera oficial del día suma puntos.</li>
-                        <li>La jornada arranca con un mínimo de 3 jugadores.</li>
-                        <li>La recarga no compra victorias: tu habilidad decide.</li>
-                    </ul>
-                    <table class="tabla-reparto">
-                        <tr><td colspan="2"><b>Reparto de lo recargado en el día</b></td></tr>
-                        <tr><td>1.º del día</td><td>35 %</td></tr>
-                        <tr><td>2.º del día</td><td>10 %</td></tr>
-                        <tr><td>3.º del día</td><td>5 %</td></tr>
-                        <tr class="destacada"><td>Fondo de la gran final del mes</td><td>42 %</td></tr>
-                        <tr><td>Proyecto</td><td>8 %</td></tr>
-                    </table>
-                    <p style="margin-top:8px;">Ejemplo: con 30 jugadores entran 30 Gloria. El 1.º recibe 10,50 Gloria y 12,60 Gloria se suman a la final del mes.</p></div>
-                </div>
-                <div class="tarjeta">
-                    <h3>Carrera Élite</h3>
-                    <p>1 Gloria por carrera, en los niveles más altos: jugadores reales y recompensas para los tres primeros.</p>
-                    <div class="nota"><ul>
-                        <li>Para jugadores avanzados. Jugadores reales en una sola carrera.</li>
-                        <li>La carrera arranca cuando se llena el cupo. Recompensas publicadas antes de la inscripción y entregadas al terminar.</li>
-                        <li>Corre todas las carreras que quieras en el día.</li>
-                    </ul>
-                    <table class="tabla-reparto">
-                        <tr><td colspan="2"><b>Carrera completa: 12 Gloria</b></td></tr>
-                        <tr><td>1.º lugar</td><td>6 Gloria</td></tr>
-                        <tr><td>2.º lugar</td><td>3 Gloria</td></tr>
-                        <tr><td>3.º lugar</td><td>1 Gloria</td></tr>
-                        <tr class="destacada"><td>Fondo de la gran final del mes</td><td>1 Gloria</td></tr>
-                        <tr><td>Proyecto</td><td>1 Gloria</td></tr>
-                    </table></div>
-                </div>
-            </div>
-            <div class="franja"><b>Temporada corta</b>: 4 semanas, con la gran final del mes · <b>Temporada larga</b>: 12 temporadas cortas</div>
-
-            <div class="bloque-proyecto" id="ocho-por-ciento">
-                <h3>¿A dónde va el 8 % del proyecto?</h3>
-                <p class="entrada-proyecto">Un juego en línea tiene costos reales todos los días. De cada 100 Gloria recargadas, 8 van al proyecto y se reparten así:</p>
-                <div class="barra-proyecto">
-                    <span style="width:35%; background:#c5a059;">35 %</span>
-                    <span style="width:25%; background:#e0c27a;">25 %</span>
-                    <span style="width:15%; background:#9fb3c8;">15 %</span>
-                    <span style="width:10%; background:#7c8aa0;">10 %</span>
-                    <span style="width:15%; background:#a33a52; color:#f3e5ab;">15 %</span>
-                </div>
-                <div class="leyenda-proyecto">
-                    <div><i style="background:#c5a059;"></i><span><b>Servidores e infraestructura</b><br>35 % · 2,80 Gloria</span></div>
-                    <div><i style="background:#e0c27a;"></i><span><b>Mantenimiento y desarrollo del juego</b><br>25 % · 2,00 Gloria</span></div>
-                    <div><i style="background:#9fb3c8;"></i><span><b>Pasarela de recarga y comisiones</b><br>15 % · 1,20 Gloria</span></div>
-                    <div><i style="background:#7c8aa0;"></i><span><b>Legal y contable</b><br>10 % · 0,80 Gloria</span></div>
-                    <div><i style="background:#a33a52;"></i><span><b>Creadores del proyecto</b><br>15 % · 1,20 Gloria</span></div>
-                </div>
-                <p class="cierre-proyecto">El grueso sostiene el juego. A los creadores les queda solo el 15 % de ese 8 %: 1,20 Gloria de cada 100.</p>
-            </div>
-
-            <p class="lema">EN BRISAS DE GLORIA, TU HABILIDAD MARCA LA DIFERENCIA.</p>
-            <p class="nota-pequena">Juego limpio: cualquiera puede jugar; para recibir recompensas hay que ser mayor de edad. Ni el equipo de Brisas de Gloria ni sus familiares compiten por recompensas.</p>
-        </div>
-    </section>
-
-    <section id="cria-nft" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Próximamente · 2027</span>
-            <h2>Cría NFT</h2>
-            <p class="entrada">Al llegar a los niveles más altos, tu caballo pasa a ser NFT. Cuando termina su etapa de competencia no se quema: se retira con su historial y sigue siendo tuyo. Puedes conservarlo o venderlo en el Marketplace.</p>
-            <div class="bloque-proyecto">
-                <h3>Cría, Triple Corona y Copa de Criadores</h3>
-                <div class="nota" style="max-width:720px; margin:0 auto 18px;"><ul>
-                    <li>Aparea dos NFT y obtén una cría por 100 Gloria. Los padres pueden criar todas las veces que quieras; la cría no se aparea.</li>
-                    <li>La cría nace NFT y compite una temporada larga. Ese año corre la <b>Triple Corona</b> (tres carreras) y, si queda entre los mejores, la <b>Copa de Criadores</b>. Después se retira.</li>
-                </ul></div>
-                <p class="entrada-proyecto">Las recompensas de la Triple Corona y la Copa de Criadores salen de las 100 Gloria de cada cría:</p>
-                <div class="barra-proyecto">
-                    <span style="width:10%; background:#c5a059;">10 %</span>
-                    <span style="width:10%; background:#d4b26a;">10 %</span>
-                    <span style="width:10%; background:#e0c27a;">10 %</span>
-                    <span style="width:30%; background:#f3e5ab;">30 %</span>
-                    <span style="width:40%; background:#7c8aa0;">40 %</span>
-                </div>
-                <div class="leyenda-proyecto">
-                    <div><i style="background:#c5a059;"></i><span><b>Triple Corona · 1.ª carrera</b><br>10 %</span></div>
-                    <div><i style="background:#d4b26a;"></i><span><b>Triple Corona · 2.ª carrera</b><br>10 %</span></div>
-                    <div><i style="background:#e0c27a;"></i><span><b>Triple Corona · 3.ª carrera</b><br>10 %</span></div>
-                    <div><i style="background:#f3e5ab;"></i><span><b>Copa de Criadores</b><br>30 %</span></div>
-                    <div><i style="background:#7c8aa0;"></i><span><b>Proyecto</b><br>40 %</span></div>
-                </div>
-            </div>
-            <p class="nota-pequena">En desarrollo. Llega con el token $BDG, con fecha prevista para el 1 de junio de 2027.</p>
-        </div>
-    </section>
-
-    <section id="becas" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Oportunidades</span>
-            <h2>Programa de becas BDG</h2>
-            <div class="tarjeta" style="max-width: 620px; margin: 0 auto;">
-                <h3>Acceso mediante beca</h3>
-                <p>Obtén una beca por 30 días, compite y gana recompensas diarias y mensuales.</p>
-                <div class="nota"><p>La beca cubre la recarga durante 30 días: el becado no recarga. La habilidad del jugador determina el resultado de cada carrera.</p></div>
-                <span class="etiqueta">En desarrollo</span>
-            </div>
-        </div>
-    </section>
-
-    <section id="ejemplares" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Ejemplares</span>
-            <h2>Escoge tu caballo</h2>
-            <p class="entrada">En el Marketplace tienes más de 400 caballos para escoger. Cada uno muestra dónde corre, cómo corre y las potencias que más aprovecha. Escoge el tuyo o ármalo a tu gusto.</p>
-            <div class="rejilla cuatro ejemplares">
-                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Americano#vitrina">
-                    <img src="/BDG_Caballo_Americano_Noche.jpg" alt="Caballo Americano" loading="lazy">
-                    <div class="ejemplar-label">Americano<small>Ver sus caballos</small></div>
-                </a>
-                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Árabe#vitrina">
-                    <img src="/BDG_Caballo_Arabe_Noche.jpg" alt="Caballo Árabe" loading="lazy">
-                    <div class="ejemplar-label">Árabe<small>Ver sus caballos</small></div>
-                </a>
-                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Cuarto de Milla#vitrina">
-                    <img src="/BDG_Caballo_Cuarto_de_Milla_Noche.jpg" alt="Caballo Cuarto de Milla" loading="lazy">
-                    <div class="ejemplar-label">Cuarto de Milla<small>Ver sus caballos</small></div>
-                </a>
-                <a class="ejemplar-card ejemplar-raza" href="/tienda_bdg.html?raza=Inglés#vitrina">
-                    <img src="/BDG_Caballo_Ingles_Noche.jpg" alt="Caballo Inglés" loading="lazy">
-                    <div class="ejemplar-label">Inglés<small>Ver sus caballos</small></div>
-                </a>
-            </div>
-            <p class="nota-pequena">Desde la Versatilidad Básica de 10 Gloria hasta la Excepcional de 100 Gloria. El precio no compra victorias.</p>
-            <div class="acceso"><a class="boton-dorado" href="/tienda_bdg.html#vitrina">VER TODOS LOS CABALLOS</a></div>
-        </div>
-    </section>
-
-    <section id="tu-caballo" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Personalización</span>
-            <h2>Equipo de carrera</h2>
-            <p class="entrada">Fusta para la fuerza del fustazo, brida para la firmeza del jinete, botas para la estabilidad en la cancha y corazón para que la estamina rinda más. Se gana jugando al subir de liga o se adquiere en el Marketplace. Ayuda, pero tu habilidad decide la carrera.</p>
-            <div class="acceso" style="margin-top:0;"><a class="boton-dorado" href="/tienda_bdg.html">VER ARTÍCULOS EN MARKETPLACE</a></div>
-        </div>
-    </section>
-
-    <section id="marketplace" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Compra y descubre</span>
-            <h2>Marketplace</h2>
-            <p class="entrada">Compra, vende y descubre caballos y artículos dentro del ecosistema BDG: caballos del proyecto, comida, equipo del caballo, equipo del jinete, cuidados, entrenamiento y cosméticos.</p>
-            <div class="acceso" style="margin-top:0;"><a class="boton-dorado" href="/tienda_bdg.html">ENTRAR AL MARKETPLACE</a></div>
-        </div>
-    </section>
-
-    <section id="gloria" class="seccion">
-        <div class="seccion-interior gloria-bloque">
-            <img src="/Gloria_BrisasDeGloria.jpg" alt="Gloria, embajadora del proyecto Brisas de Gloria">
-            <div>
-                <span class="antetitulo-seccion">Embajadora del proyecto</span>
-                <h2>Gloria</h2>
-                <p>Gloria es la imagen y la voz de Brisas de Gloria: modelo y presentadora del proyecto, embajadora de la marca y protagonista de los videos promocionales.</p>
-                <ul>
-                    <li><strong>Dentro del juego:</strong> guía al jugador nuevo en los tutoriales y narra los momentos clave de cada carrera.</li>
-                    <li><strong>Fuera del juego:</strong> presenta las novedades del proyecto a la comunidad, en videos, redes sociales y material para patrocinadores e inversionistas.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-        </div>
-    </details>
 
     <section id="contacto" class="seccion">
         <div class="seccion-interior">
@@ -1029,7 +805,7 @@
             </div>
             <div class="tarjeta suscripcion">
                 <h3>Recibe las novedades</h3>
-                <p>Deja tu correo y te avisamos de nuevas carreras, recompensas y la llegada de la Beta.</p>
+                <p>Deja tu correo y te avisamos de las novedades y los grandes premios.</p>
                 <form id="form-suscripcion" class="form-suscripcion" onsubmit="return false;" novalidate>
                     <input type="email" id="correo-suscripcion" placeholder="Tu correo electrónico" autocomplete="email" maxlength="120" required>
                     <button type="submit" id="boton-suscripcion" class="boton-dorado">SUSCRIBIRME</button>
@@ -1040,130 +816,28 @@
         </div>
     </section>
 
-    <details class="mas-informacion documentos-secundarios" open>
-        <summary>Economía y documentación <span>Consulta los detalles del ecosistema, Whitepaper y hoja de ruta</span></summary>
-        <div class="mas-informacion-contenido">
-    <section id="ecosistema" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Proyecto BDG</span>
-            <h2>Ecosistema</h2>
-            <p class="entrada">Un entorno que integra videojuego, comunidad, Marketplace y activos digitales.</p>
-            <div class="rejilla tres">
-                <div class="tarjeta centrada moneda">
-                    <img src="/Moneda_Cobre.jpg" alt="Moneda Centi">
-                    <span class="tipo">Moneda de utilidad</span>
-                    <h3>Centi</h3>
-                    <p>La moneda gratuita del juego y la milésima parte de una Gloria. Con Centi se adquieren artículos y servicios del Marketplace.</p>
-                </div>
-                <div class="tarjeta centrada moneda">
-                    <img src="/Moneda_Gloria.jpg" alt="Moneda Gloria">
-                    <span class="tipo">Moneda interna</span>
-                    <h3>Gloria</h3>
-                    <p>La moneda estable del juego: 1 Gloria vale $1. Sirve para recargas, Marketplace y recompensas.</p>
-                </div>
-                <div class="tarjeta centrada moneda">
-                    <img src="/Moneda_BDG.jpg" alt="Moneda $BDG">
-                    <span class="tipo">Moneda del ecosistema</span>
-                    <h3>$BDG</h3>
-                    <p>Arranca como moneda interna y pasará a token cuando cuente con el aval legal correspondiente. Suministro fijo: nunca se crean más, solo se queman. Al convertir, 1 Gloria = 3.000 $BDG; su precio lo fija el mercado.</p>
-                    <p style="margin-top:8px;">Junto con el token llegan los NFT: los caballos y los skins especiales del equipo de carrera. Fecha prevista: 1 de junio de 2027.</p>
-                    <span class="etiqueta">Próximamente</span>
-                </div>
-            </div>
-            <div class="franja">1 Gloria = $1 = 1.000 Centi · Conversión: 1 Gloria = 3.000 $BDG · Para jugar no necesitas ninguna moneda: el juego es gratis</div>
+    <section class="v2-despedida" id="despedida">
+        <video autoplay muted loop playsinline preload="metadata" poster="/Hero_Poster.jpg" aria-label="Video de Brisas de Gloria"><source src="/Hero_BrisasDeGloria.mp4" type="video/mp4"></video>
+        <div class="v2-despedida-velo">
+            <h2>Te esperamos en la pista</h2>
+            <button class="v2-boton-jugar" type="button" onclick="window.scrollTo(0,0);mostrarJuego()">JUGAR GRATIS</button>
         </div>
     </section>
 
-    <section id="whitepaper" class="seccion">
-        <div class="seccion-interior" style="text-align:center;">
-            <span class="antetitulo-seccion">Documentación</span>
-            <h2>Whitepaper</h2>
-            <p class="entrada">Conoce el proyecto en profundidad: el videojuego, el sistema competitivo, el Marketplace, el token y la hoja de ruta.</p>
-            <div class="botones-whitepaper">
-                <a class="boton-dorado" href="/whitepaper.html">LEER WHITEPAPER</a>
-                <a class="boton-secundario" href="/Whitepaper_BrisasDeGloria.pdf" download>DESCARGAR EN PDF</a>
-            </div>
+    <footer class="v2-pie pie">
+        <div class="v2-pie-botones">
+            <a href="/conoce_el_juego.html">Conoce el juego</a>
+            <a href="/escuela_de_jinete.html">Escuela de Jinete</a>
+            <a href="/whitepaper.html">Whitepaper y Hoja de ruta</a>
+            <a href="/preguntas_frecuentes.html">Preguntas frecuentes</a>
+            <a href="/terminos_legales.html">Términos legales</a>
         </div>
-    </section>
-
-    <section id="hoja-de-ruta" class="seccion">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Evolución</span>
-            <h2>Hoja de ruta</h2>
-            <p class="entrada">El camino de crecimiento de Brisas de Gloria.</p>
-            <div class="rejilla tres">
-                <div class="tarjeta">
-                    <h3>Juego y experiencia</h3>
-                    <div class="nota"><ul>
-                        <li>Hipódromo 3D con tribunas, rieles y gatera de partida numerada.</li>
-                        <li>Ejemplares rivales controlados por la máquina en pista.</li>
-                        <li>Múltiples cámaras con zoom, incluida la vista en primera persona desde el jinete.</li>
-                        <li>Photo finish al cruzar la meta.</li>
-                    </ul></div>
-                    <span class="etiqueta">Disponible</span>
-                </div>
-                <div class="tarjeta">
-                    <h3>Competencia</h3>
-                    <div class="nota"><ul>
-                        <li>Desafío Multijugador: carreras entre jugadores reales por internet, con código de invitación.</li>
-                        <li>Múltiples niveles de dificultad en cada distancia, en grama y en arena.</li>
-                        <li>Distancias oficiales, con carreras de una y de dos vueltas.</li>
-                    </ul></div>
-                    <span class="etiqueta">Disponible</span>
-                </div>
-                <div class="tarjeta">
-                    <h3>Plataformas</h3>
-                    <div class="nota"><ul>
-                        <li>Controles táctiles para Android.</li>
-                        <li>Versiones jugables en navegador, Android y Windows.</li>
-                    </ul></div>
-                    <span class="etiqueta">Disponible</span>
-                </div>
-            </div>
+        <div class="v2-siguenos">Síguenos:
+            <a href="https://www.youtube.com/@BRISASDEGLORIA" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@brisas.de.gloria" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/brisasdegloriaoficial" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/PROYECTO_BDG" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61586059813810" target="_blank" rel="noopener">Facebook</a><a href="https://www.twitch.tv/proyectobdg" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/proyectobdg" target="_blank" rel="noopener">Kick</a>
         </div>
-    </section>
-
-        </div>
-    </details>
-
-    <section id="jugar-final" class="seccion" style="text-align:center;">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Empieza ya</span>
-            <h2>Descarga el juego</h2>
-            <div class="accesos-final">
-                <div class="fila-descargas">
-                    <a class="boton-secundario boton-descarga" href="/BrisasDeGloria.apk">DESCARGAR PARA ANDROID</a>
-                    <a class="boton-secundario boton-descarga" href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe">DESCARGAR PARA WINDOWS</a>
-                </div>
-                <div class="fila-tienda">
-                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html">MARKETPLACE</a>
-                    <a class="boton-dorado boton-tienda" href="/tienda_bdg.html#seccion_stud">MI STUD</a>
-                </div>
-                <a class="enlace_invita_y_gana" href="#recuadro_enlace_referido">🔗 Crea tu enlace de referido</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Preguntas frecuentes y Términos legales a la vista (6-dic-2026) ===== -->
-    <section id="preguntas-y-terminos" class="seccion" style="text-align:center;">
-        <div class="seccion-interior">
-            <span class="antetitulo-seccion">Ayuda</span>
-            <h2>¿Tienes dudas?</h2>
-            <p class="entrada">Encuentra respuestas rápidas sobre el juego, las recargas, el Marketplace y la Edición Fundadora.</p>
-            <div class="fila-ayuda">
-                <a class="boton-dorado boton-ayuda" href="/preguntas_frecuentes.html">PREGUNTAS FRECUENTES</a>
-                <a class="boton-dorado boton-ayuda" href="/terminos_legales.html">TÉRMINOS LEGALES</a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="pie">
-        <div class="pie-interior">
-            <span>IA PowerTech · Proyecto BDG · Brisas de Gloria</span>
-            <span>Contacto por correo y redes · Equipo de Brisas de Gloria</span>
-            <span><a href="/preguntas_frecuentes.html" style="color:#c5a059;text-decoration:underline;">Preguntas frecuentes</a> · <a href="/terminos_legales.html" style="color:#c5a059;text-decoration:underline;">Términos legales</a></span>
-        </div>
+        <div>IA PowerTech · Proyecto BDG · Brisas de Gloria · brisasdegloria.com</div>
     </footer>
+
 
     <script>
         function revisarAvisoDesliza() {
@@ -1247,44 +921,7 @@
     </script>
 <script src="/Tutorial_De_recarga.js"></script>
 
-<!-- ===== Edición Fundadora: anotados en Firebase ===== -->
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    // Valor ajustable: el contador solo se muestra desde esta cantidad de anotados
-    const MINIMO_PARA_MOSTRAR_CONTADOR = 20;
-    const app = initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }, "edicion_fundadora");
-    const db = getFirestore(app);
-    const contador = document.getElementById("contador_fundadora");
-    async function mostrarContador(){
-        try {
-            const r = await getDoc(doc(db, "contador_edicion_fundadora", "total"));
-            const n = r.exists() ? (r.data().anotados || 0) : 0;
-            if (n >= MINIMO_PARA_MOSTRAR_CONTADOR){ contador.textContent = "👥 " + n.toLocaleString("es") + " personas ya se anotaron"; contador.style.display = "block"; }
-        } catch(e) {}
-    }
-    mostrarContador();
-    const form = document.getElementById("form_edicion_fundadora");
-    form.addEventListener("submit", async (ev) => {
-        ev.preventDefault();
-        const boton = document.getElementById("boton_anotarme_fundadora");
-        const error = document.getElementById("error_fundadora");
-        const correo = document.getElementById("correo_fundadora").value.trim().toLowerCase();
-        const pais = document.getElementById("pais_fundadora").value;
-        error.style.display = "none"; boton.disabled = true;
-        try {
-            const lote = writeBatch(db);
-            lote.set(doc(db, "anotados_edicion_fundadora", correo), { correo, pais, fecha: serverTimestamp(), origen: (location.search || (window.bdgCodigoReferido ? "?ref=" + window.bdgCodigoReferido() : "") || "directo").slice(0, 100) });
-            lote.set(doc(db, "contador_edicion_fundadora", "total"), { anotados: increment(1), ultimo: correo }, { merge: true });
-            await lote.commit();
-            form.style.display = "none";
-            document.getElementById("gracias_fundadora").style.display = "block";
-        } catch(e) {
-            error.textContent = "Este correo ya está anotado o hubo un problema. Intenta de nuevo en un momento.";
-            error.style.display = "block"; boton.disabled = false;
-        }
-    });
-</script>
+
 <!-- ===== Enlaces de referidos (7-dic): guarda el código del enlace ?ref= y cuenta la visita en "visitas_referidos" ===== -->
 <script>
     // Valores ajustables
@@ -1326,5 +963,12 @@
         } catch (e) {}
     }
 </script>
+<!-- Abrir el juego al llegar con ?jugar=1 (desde las páginas secundarias) -->
+<script>
+    window.addEventListener('load', function () {
+        try { if (new URLSearchParams(location.search).get('jugar') === '1') { mostrarJuego(); } } catch (e) {}
+    });
+</script>
+<script src="/gloria_te_explica.js" defer></script>
 </body>
 </html>

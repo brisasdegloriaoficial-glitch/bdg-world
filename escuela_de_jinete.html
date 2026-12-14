@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J8PNZQ5K3D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J8PNZQ5K3D');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escuela de Jinete · Brisas de Gloria</title>
+<meta name="description" content="Aprende a correr en Brisas de Gloria: arreo, carriles, fusta, cámaras y cómo administrar tus fuerzas en la pista.">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@900&family=Montserrat:wght@400;600;700&display=swap">
+<style>
+    /* ===== Valores ajustables ===== */
+    :root { --dorado:#d4a94a; --dorado-claro:#f3e5ab; --vino:#5a1624; --vino-oscuro:#2a0910; --negro:#120508; --texto:#f5ecd9; --suave:#c9b8a0;
+            --oscuridad-video:.62; --ancho-nube:620px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Montserrat',sans-serif; color:var(--texto); background:var(--negro); line-height:1.5; }
+    a { color:inherit; }
+    /* Video de fondo fijo */
+    .fondo-video { position:fixed; inset:0; z-index:-2; }
+    .fondo-video video { width:100%; height:100%; object-fit:cover; }
+    .fondo-velo { position:fixed; inset:0; z-index:-1; background:rgba(18,5,8,var(--oscuridad-video)); }
+    /* Cabecera */
+    .cabecera { position:sticky; top:0; z-index:10; background:rgba(18,5,8,.92); border-bottom:1px solid rgba(212,169,74,.35); }
+    .cabecera-interior { max-width:1180px; margin:auto; display:flex; align-items:center; gap:22px; padding:10px 20px; flex-wrap:wrap; }
+    .cabecera-interior > a img { height:46px; display:block; }
+    .cabecera nav { display:flex; gap:20px; flex:1; justify-content:center; flex-wrap:wrap; font-weight:700; font-size:15px; }
+    .cabecera nav a { text-decoration:none; }
+    .cabecera nav a.activo { color:var(--dorado); border-bottom:2px solid var(--dorado); }
+    .boton-dorado { display:inline-block; background:linear-gradient(180deg,#f6d98a,#d4a94a 55%,#a97c2a); color:#2a1505; font-weight:800; border:2px solid #fff1b8; border-radius:40px; padding:11px 26px; font-family:'Cinzel',serif; letter-spacing:1px; text-decoration:none; box-shadow:0 4px 14px rgba(212,169,74,.35); }
+    /* Portada de la escuela */
+    .portada { min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 20px; }
+    .portada .ante { font-family:'Cinzel',serif; color:var(--dorado); letter-spacing:6px; font-size:14px; }
+    .portada h1 { font-family:'Cinzel Decorative','Cinzel',serif; font-weight:900; font-size:clamp(34px,7vw,72px); margin:8px 0 12px; line-height:1.05;
+        background:linear-gradient(180deg,#fff1b8 0%,#f0c868 35%,#b07c28 55%,#e8bf62 75%,#8a5a18 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 2px rgba(0,0,0,.9)); }
+    .portada p { font-size:clamp(16px,2.2vw,21px); max-width:640px; margin:0 0 10px; text-shadow:0 2px 8px #000; }
+    .portada .baja { margin-top:26px; font-size:14px; color:var(--dorado-claro); animation:baja 1.6s ease-in-out infinite; }
+    @keyframes baja { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+    /* Nubes de cada lección: aparecen al bajar */
+    .lecciones { padding:10px 20px 40px; }
+    .nube { max-width:var(--ancho-nube); margin:0 auto 70px; background:rgba(42,9,16,.92); border:2px solid var(--dorado); border-radius:26px; padding:24px 26px 20px; position:relative;
+        box-shadow:0 18px 50px rgba(0,0,0,.7); opacity:0; transform:translateY(40px) scale(.97); transition:opacity .6s ease, transform .6s ease; }
+    .nube.vista { opacity:1; transform:none; }
+    .nube:nth-child(odd) { margin-left:max(20px, calc(50% - var(--ancho-nube) + 40px)); }
+    .nube:nth-child(even) { margin-right:max(20px, calc(50% - var(--ancho-nube) + 40px)); }
+    .nube::after { content:""; position:absolute; bottom:-13px; left:60px; width:22px; height:22px; background:rgba(42,9,16,.92); border-right:2px solid var(--dorado); border-bottom:2px solid var(--dorado); transform:rotate(45deg); }
+    .nube .numero { font-family:'Cinzel',serif; color:var(--dorado); font-size:13px; letter-spacing:4px; }
+    .nube h2 { font-family:'Cinzel',serif; color:var(--dorado-claro); font-size:26px; margin:2px 0 10px; }
+    .nube .intro { color:var(--suave); margin:0 0 14px; }
+    .modos { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .modo { background:rgba(18,5,8,.6); border:1px solid rgba(212,169,74,.4); border-radius:14px; padding:12px 14px; }
+    .modo b { display:block; color:var(--dorado); font-size:13px; letter-spacing:1px; margin-bottom:4px; }
+    .modo span { font-size:15px; }
+    .consejo { margin:14px 0 0; padding:10px 14px; border-left:3px solid var(--dorado); background:rgba(212,169,74,.08); border-radius:0 10px 10px 0; font-size:14px; color:var(--dorado-claro); }
+    /* Graduación */
+    .graduacion { text-align:center; padding:30px 20px 70px; }
+    .graduacion h2 { font-family:'Cinzel',serif; color:var(--dorado-claro); font-size:clamp(24px,4vw,36px); margin:0 0 18px; text-shadow:0 2px 10px #000; }
+    .graduacion .boton-dorado { font-size:26px; padding:14px 50px; }
+    /* Pie */
+    .pie { border-top:1px solid rgba(212,169,74,.35); background:rgba(18,5,8,.95); padding:28px 20px; text-align:center; font-size:14px; color:var(--suave); }
+    .pie-botones { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:16px; }
+    .pie-botones a { color:var(--dorado-claro); font-size:17px; font-weight:700; border:2px solid var(--dorado); border-radius:30px; padding:9px 22px; background:rgba(90,22,36,.6); text-decoration:none; }
+    @media (max-width:700px) {
+        .modos { grid-template-columns:1fr; }
+        .nube:nth-child(odd), .nube:nth-child(even) { margin-left:auto; margin-right:auto; }
+        .cabecera nav { gap:12px; font-size:13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .nube { opacity:1; transform:none; transition:none; } .portada .baja { animation:none; } }
+</style>
+</head>
+<body>
+    <div class="fondo-video"><video autoplay muted loop playsinline preload="metadata" poster="/Hero_Poster.jpg"><source src="/Hero_BrisasDeGloria.mp4" type="video/mp4"></video></div>
+    <div class="fondo-velo"></div>
+
+    <header class="cabecera">
+        <div class="cabecera-interior">
+            <a href="/"><img src="/Logo_PaginaPrincipal.png" alt="Brisas de Gloria"></a>
+            <nav aria-label="Navegación principal">
+                <a href="/">Inicio</a>
+                <a href="/tienda_bdg.html">Marketplace</a>
+                <a href="/tienda_bdg.html#seccion_stud">Mi Stud</a>
+                <a href="/conoce_el_juego.html">Conoce el juego</a>
+                <a href="/escuela_de_jinete.html" class="activo">Escuela de Jinete</a>
+            </nav>
+            <a class="boton-dorado" href="/?jugar=1">JUGAR GRATIS</a>
+        </div>
+    </header>
+
+    <section class="portada">
+        <div class="ante">BRISAS DE GLORIA</div>
+        <h1>Escuela de Jinete</h1>
+        <p>Todo jinete pasa por la escuela antes de salir a la pista.</p>
+        <p>Aquí aprendes a llevar las riendas. Lo demás lo pone tu habilidad.</p>
+        <div class="baja">Baja para empezar la clase &#8595;</div>
+    </section>
+
+    <main class="lecciones">
+        <article class="nube">
+            <div class="numero">LECCIÓN I</div>
+            <h2>Arrear y frenar</h2>
+            <p class="intro">El arreo le pide velocidad al caballo; el freno te ayuda a guardar fuerzas y a acomodarte.</p>
+            <div class="modos">
+                <div class="modo"><b>COMPUTADORA</b><span>Flecha arriba: arrear · Flecha abajo: frenar</span></div>
+                <div class="modo"><b>TELÉFONO</b><span>Izquierda, arriba: arrear · Derecha, abajo: frenar</span></div>
+            </div>
+        </article>
+
+        <article class="nube">
+            <div class="numero">LECCIÓN II</div>
+            <h2>Cambiar de carril</h2>
+            <p class="intro">Busca el hueco, sal del encierro y toma la mejor línea en las curvas.</p>
+            <div class="modos">
+                <div class="modo"><b>COMPUTADORA</b><span>Flechas izquierda y derecha</span></div>
+                <div class="modo"><b>TELÉFONO</b><span>Izquierda, hacia los lados</span></div>
+            </div>
+        </article>
+
+        <article class="nube">
+            <div class="numero">LECCIÓN III</div>
+            <h2>La fusta</h2>
+            <p class="intro">Un fustazo a tiempo despierta al caballo en el momento justo. Úsala de cada lado.</p>
+            <div class="modos">
+                <div class="modo"><b>COMPUTADORA</b><span>Clic izquierdo: fusta izquierda · Clic derecho: fusta derecha</span></div>
+                <div class="modo"><b>TELÉFONO</b><span>Derecha, hacia los lados: fusta de ese lado</span></div>
+            </div>
+        </article>
+
+        <article class="nube">
+            <div class="numero">LECCIÓN IV</div>
+            <h2>Cámaras y zoom</h2>
+            <p class="intro">Mira la carrera desde donde mejor la leas: cerca del caballo o desde lo alto.</p>
+            <div class="modos">
+                <div class="modo"><b>COMPUTADORA</b><span>Tecla Control (Ctrl): cambiar de cámara · Rueda del mouse: zoom</span></div>
+                <div class="modo"><b>TELÉFONO</b><span>Izquierda, abajo: cambiar de cámara · Juntar o separar dos dedos: zoom</span></div>
+            </div>
+        </article>
+
+        <article class="nube">
+            <div class="numero">LECCIÓN V</div>
+            <h2>Administra tus fuerzas</h2>
+            <p class="intro">El arreo y la fusta son limitados en cada carrera. Mira el contador en pantalla y guárdalos para el momento que decide.</p>
+            <p class="consejo">Consejo de jinete: cada caballo tiene su estilo. Conócelo y corre a su manera.</p>
+        </article>
+    </main>
+
+    <section class="graduacion">
+        <h2>¡Clase terminada! La pista te espera</h2>
+        <a class="boton-dorado" href="/?jugar=1">JUGAR GRATIS</a>
+    </section>
+
+    <footer class="pie">
+        <div class="pie-botones">
+            <a href="/">Inicio</a>
+            <a href="/conoce_el_juego.html">Conoce el juego</a>
+            <a href="/whitepaper.html">Whitepaper y Hoja de ruta</a>
+            <a href="/preguntas_frecuentes.html">Preguntas frecuentes</a>
+            <a href="/terminos_legales.html">Términos legales</a>
+        </div>
+        <div>IA PowerTech · Proyecto BDG · Brisas de Gloria · brisasdegloria.com</div>
+    </footer>
+
+    <script>
+        // Las nubes aparecen al bajar
+        (function () {
+            var nubes = document.querySelectorAll('.nube');
+            if (!('IntersectionObserver' in window)) { nubes.forEach(function (n) { n.classList.add('vista'); }); return; }
+            var ob = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vista'); ob.unobserve(e.target); } });
+            }, { threshold: 0.25 });
+            nubes.forEach(function (n) { ob.observe(n); });
+        })();
+    </script>
+    <script src="/gloria_te_explica.js" defer></script>
+</body>
+</html>
