@@ -387,6 +387,19 @@
         .v2-referido > summary, .v2-portada-pie .boton-compartir, .v2-ref-chico { list-style:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--v2-dorado-claro); background:rgba(18,5,8,.7); border:1px solid rgba(212,169,74,.55); border-radius:20px; padding:5px 12px; text-decoration:none; letter-spacing:0; margin:0; }
         .v2-referido > summary::-webkit-details-marker { display:none; }
         .v2-referido[open] #recuadro_enlace_referido { position:absolute; right:0; bottom:36px; width:min(440px,90vw); margin:0; z-index:20; text-align:left; background:#2a0910 !important; box-shadow:0 14px 40px rgba(0,0,0,.75); }
+        .v2-ico { width:18px; height:18px; vertical-align:-3px; }
+        .v2-modal { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.7); padding:16px; }
+        .v2-modal.abierto { display:flex; }
+        .v2-modal-caja { max-width:480px; background:#2a0910; border:2px solid var(--v2-dorado); border-radius:18px; padding:22px 22px 18px; color:#f5ecd9; font-family:'Montserrat',sans-serif; box-shadow:0 18px 50px #000; }
+        .v2-modal-caja h3 { font-family:'Cinzel',serif; color:var(--v2-encabezado-color); margin:0 0 12px; font-size:20px; }
+        .v2-modal-caja p { font-size:14px; line-height:1.5; margin:0 0 10px; }
+        .v2-modal-nota { color:var(--v2-dorado-claro); }
+        .v2-modal-botones { display:flex; gap:10px; align-items:center; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+        .v2-modal-botones .v2-ver { margin:0; text-decoration:none; padding:8px 20px; }
+        /* Cómo jugar: que no se corte el texto en pantallas angostas */
+        #overlay-tutorial { justify-content:safe center; padding:20px 16px; }
+        #overlay-tutorial ul { padding:0; max-width:100%; }
+        #overlay-tutorial li, #overlay-tutorial p { max-width:100%; overflow-wrap:anywhere; }
         .v2-ref-video { cursor:pointer; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600; color:var(--v2-dorado-claro); background:rgba(18,5,8,.7); border:1px solid rgba(212,169,74,.55); border-radius:20px; padding:5px 12px; }
         .v2-video-pie { bottom:18px; }
         /* Comunidad en una sola línea */
@@ -570,7 +583,7 @@
             <h1 class="v2-titulo-oro">BRISASDEGLORIA.COM</h1>
             <p class="v2-frase">Videojuego 3D de habilidad<br>Compite por grandes premios</p>
             <button id="boton-jugar" class="v2-boton-jugar" type="button" onclick="mostrarJuego()">JUGAR GRATIS</button>
-            <div class="v2-descargas"><a href="/BrisasDeGloria.apk">&#129302; Descargar para Android</a> · <a href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe">Windows</a></div>
+            <div class="v2-descargas">Descargar: <a href="/BrisasDeGloria.apk" onclick="return avisoDescarga(this)"><svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23a11.4 11.4 0 0 0-9.76 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Android</a> – <a href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe" onclick="return avisoDescarga(this)">Windows <svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A4EF" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12h8v7.7l-8-1.1zM11 12h11v9.3l-11-1.5z"/></svg></a></div>
         </div>
         <div class="v2-portada-pie">
             <details id="v2-referido" class="v2-referido">
@@ -843,18 +856,6 @@
         </div>
     </section>
 
-    <div class="v2-instalar">
-            <details class="otras-formas aviso-seguridad">
-                <summary>Información importante antes de instalar</summary>
-                <div class="aviso-instalacion">
-                <p><strong>Antes de instalar, ten en cuenta:</strong> Brisas de Gloria se encuentra en fase de distribución previa a su publicación en las tiendas oficiales. Por este motivo, tu dispositivo podría mostrar advertencias de seguridad al descargar o abrir el juego.</p>
-                <p><strong>En Android:</strong> es posible que aparezca una advertencia indicando que la aplicación procede de una fuente externa a Google Play. Antes de continuar, verifica que el archivo provenga exclusivamente de nuestra página oficial y revisa los permisos solicitados.</p>
-                <p><strong>En Windows:</strong> Windows puede mostrar una advertencia de Microsoft Defender SmartScreen al ejecutar el instalador. Esto puede ocurrir con aplicaciones nuevas que todavía no cuentan con suficiente reconocimiento. Verifica siempre el origen y la autenticidad del archivo antes de ejecutarlo.</p>
-                <p><strong>Importante:</strong> no ignores las advertencias de seguridad si no puedes verificar el archivo. Descarga siempre Brisas de Gloria desde nuestros canales oficiales.</p>
-                </div>
-            </details>
-    </div>
-
     <footer class="v2-pie pie">
         <div class="v2-siguenos">Síguenos:
             <a href="https://www.youtube.com/@BRISASDEGLORIA" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@brisas.de.gloria" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/brisasdegloriaoficial" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/PROYECTO_BDG" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61586059813810" target="_blank" rel="noopener">Facebook</a><a href="https://www.twitch.tv/proyectobdg" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/proyectobdg" target="_blank" rel="noopener">Kick</a>
@@ -986,6 +987,30 @@
             localStorage.setItem(marca, "1");
         } catch (e) {}
     }
+</script>
+
+    <!-- Aviso amable antes de descargar (14-dic-2026) -->
+    <div id="v2-aviso-descarga" class="v2-modal" onclick="if(event.target===this) cerrarAvisoDescarga()">
+        <div class="v2-modal-caja" role="dialog" aria-label="Antes de instalar">
+            <h3>¡Gracias por descargar Brisas de Gloria!</h3>
+            <p>Brisas de Gloria todavía no está en las tiendas oficiales, por eso tu teléfono o tu computadora pueden mostrarte un aviso de seguridad. Es lo normal con las aplicaciones nuevas.</p>
+            <p class="v2-modal-nota">Sigue las indicaciones de Google, Android y Windows, y descarga Brisas de Gloria solo desde brisasdegloria.com o nuestros canales oficiales.</p>
+            <p>¿Prefieres no instalar nada? Juega gratis ahora mismo en el navegador.</p>
+            <div class="v2-modal-botones">
+                <a id="v2-aviso-seguir" class="v2-ver" href="#">CONTINUAR CON LA DESCARGA</a>
+                <button type="button" class="v2-ref-video" onclick="cerrarAvisoDescarga();mostrarJuego()">JUGAR EN EL NAVEGADOR</button>
+                <button type="button" class="v2-ref-video" onclick="cerrarAvisoDescarga()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+<script>
+    function avisoDescarga(enlace) {
+        document.getElementById('v2-aviso-seguir').href = enlace.href;
+        document.getElementById('v2-aviso-descarga').classList.add('abierto');
+        return false;
+    }
+    function cerrarAvisoDescarga() { document.getElementById('v2-aviso-descarga').classList.remove('abierto'); }
+    document.getElementById('v2-aviso-seguir').addEventListener('click', function () { setTimeout(cerrarAvisoDescarga, 300); });
 </script>
 <script>
     function abrirReferido() { var d = document.getElementById('v2-referido'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
