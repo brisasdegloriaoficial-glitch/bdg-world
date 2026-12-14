@@ -387,7 +387,12 @@
         .v2-referido > summary, .v2-portada-pie .boton-compartir, .v2-ref-chico { list-style:none; cursor:pointer; font-size:12px; font-weight:600; color:var(--v2-dorado-claro); background:rgba(18,5,8,.7); border:1px solid rgba(212,169,74,.55); border-radius:20px; padding:5px 12px; text-decoration:none; letter-spacing:0; margin:0; }
         .v2-referido > summary::-webkit-details-marker { display:none; }
         .v2-referido[open] #recuadro_enlace_referido { position:absolute; right:0; bottom:36px; width:min(440px,90vw); margin:0; z-index:20; text-align:left; background:#2a0910 !important; box-shadow:0 14px 40px rgba(0,0,0,.75); }
-        .v2-ref-chico { display:inline-block; margin-top:12px; }
+        .v2-ref-video { cursor:pointer; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600; color:var(--v2-dorado-claro); background:rgba(18,5,8,.7); border:1px solid rgba(212,169,74,.55); border-radius:20px; padding:5px 12px; }
+        .v2-video-pie { bottom:18px; }
+        /* Comunidad en una sola línea */
+        .pagina-v2 #contacto .redes-comunidad { display:flex !important; flex-direction:row !important; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:14px 22px; }
+        .pagina-v2 #contacto .acceso-red { flex:0 1 230px; margin:0 !important; }
+        .pagina-v2 #contacto .acceso-red small { font-size:12px; }
         .v2-instalar { max-width:700px; margin:26px auto 0; padding:0 16px; }
         .pagina-v2 #contacto { padding:34px 20px 10px; }
         .pagina-v2 #contacto h2, .v2-despedida-velo h2 { font-family:'Cinzel',serif; font-weight:800; color:var(--v2-encabezado-color); font-size:var(--v2-encabezado-tamano); text-shadow:0 0 14px rgba(255,216,74,.45), 0 2px 4px #000; }
@@ -401,7 +406,7 @@
         .v2-tarjeta { background:linear-gradient(180deg,rgba(90,22,36,.85),rgba(42,9,16,.9)); border:1px solid rgba(212,169,74,.55); border-radius:16px; color:#f5ecd9; font-family:'Montserrat',sans-serif; }
         .v2-caballo { overflow:hidden; text-decoration:none; display:block; transition:transform .2s; }
         .v2-caballo:hover { transform:translateY(-4px); }
-        .v2-caballo img { width:100%; height:150px; object-fit:cover; display:block; }
+        .v2-caballo img { width:100%; height:170px; object-fit:cover; object-position:center top; display:block; }
         .v2-caballo h3 { margin:8px 0 6px; font-size:16px; color:var(--v2-dorado-claro); }
         .v2-ver { display:inline-block; margin-bottom:12px; padding:5px 24px; border-radius:30px; background:linear-gradient(180deg,#f6d98a,#d4a94a 55%,#a97c2a); color:#2a1505; font-weight:700; font-size:14px; }
         .v2-ir { display:inline-block; margin-top:16px; border:2px solid var(--v2-dorado); color:var(--v2-dorado-claro); border-radius:40px; padding:10px 26px; font-family:'Montserrat',sans-serif; font-weight:700; text-decoration:none; }
@@ -771,7 +776,6 @@
             <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Ingles_Lateral.jpg" alt="Caballo Inglés" loading="lazy"><h3>Inglés</h3><span class="v2-ver">Ver</span></a>
         </div>
         <a class="v2-ir" href="/tienda_bdg.html">IR AL MARKETPLACE</a>
-        <div><a class="v2-ref-chico" href="#inicio" onclick="abrirReferido();return false;">&#128279; Crea tu enlace de referido</a></div>
     </section>
 
     <section id="equipo" class="v2-seccion">
@@ -833,6 +837,10 @@
             <h2>Te esperamos en la pista</h2>
             <button class="v2-boton-jugar" type="button" onclick="window.scrollTo(0,0);mostrarJuego()">JUGAR GRATIS</button>
         </div>
+        <div class="v2-portada-pie v2-video-pie">
+            <button type="button" class="v2-ref-video" onclick="abrirReferido()">&#128279; Tu enlace de referido</button>
+            <button type="button" class="v2-ref-video" onclick="compartirJuego()">COMPARTIR JUEGO</button>
+        </div>
     </section>
 
     <div class="v2-instalar">
@@ -851,7 +859,6 @@
         <div class="v2-siguenos">Síguenos:
             <a href="https://www.youtube.com/@BRISASDEGLORIA" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@brisas.de.gloria" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/brisasdegloriaoficial" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/PROYECTO_BDG" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61586059813810" target="_blank" rel="noopener">Facebook</a><a href="https://www.twitch.tv/proyectobdg" target="_blank" rel="noopener">Twitch</a><a href="https://kick.com/proyectobdg" target="_blank" rel="noopener">Kick</a>
         </div>
-        <div><a class="v2-ref-chico" href="#inicio" onclick="abrirReferido();return false;">&#128279; Crea tu enlace de referido</a></div>
         <div>IA PowerTech · Proyecto BDG · Brisas de Gloria · brisasdegloria.com</div>
     </footer>
 
