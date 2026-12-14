@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Escuela de Jinete · Brisas de Gloria</title>
-<meta name="description" content="Aprende a correr en Brisas de Gloria: arreo, carriles, fusta, cámaras y cómo administrar tus fuerzas en la pista.">
+<meta name="description" content="Aprende a correr en Brisas de Gloria: arreo, carriles, fusta / látigo, cámaras y cómo administrar tus fuerzas en la pista.">
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@900&family=Montserrat:wght@400;600;700&display=swap">
 <style>
@@ -57,6 +57,13 @@
     .modo { background:rgba(18,5,8,.6); border:1px solid rgba(212,169,74,.4); border-radius:14px; padding:12px 14px; }
     .modo b { display:block; color:var(--dorado); font-size:13px; letter-spacing:1px; margin-bottom:4px; }
     .modo span { font-size:15px; }
+    .controles { list-style:none; margin:0; padding:0; }
+    .controles li { background:rgba(18,5,8,.6); border:1px solid rgba(212,169,74,.4); border-radius:12px; padding:9px 14px; margin-bottom:8px; font-size:15px; display:grid; grid-template-columns:150px 1fr 1fr; gap:10px; align-items:center; }
+    .controles li i { font-style:normal; color:var(--dorado); font-size:13px; }
+    .controles.dos li { grid-template-columns:110px 1fr; }
+    @media (max-width:640px) { .controles li, .controles.dos li { grid-template-columns:1fr; gap:2px; } }
+    .controles li b { color:var(--dorado); }
+    .controles li small { display:block; color:var(--suave); font-size:13px; margin-top:2px; }
     .consejo { margin:14px 0 0; padding:10px 14px; border-left:3px solid var(--dorado); background:rgba(212,169,74,.08); border-radius:0 10px 10px 0; font-size:14px; color:var(--dorado-claro); }
     /* Graduación */
     .graduacion { text-align:center; padding:30px 20px 70px; }
@@ -102,49 +109,45 @@
 
     <main class="lecciones">
         <article class="nube">
+            <div class="numero">ANTES DE SALIR</div>
+            <h2>Elige tu mando</h2>
+            <p class="intro">El mando se escoge en la antesala de la carrera.</p>
+            <ul class="controles dos"><li><b>Android</b><span>Mando virtual en la pantalla, con los dedos.</span></li><li><b>Windows</b><span>Teclado, o el mando virtual con el mouse.</span></li></ul>
+            <p class="consejo">En Windows también puedes escoger el mando virtual en la antesala: los mismos botones de Android, pero con el mouse. En una laptop táctil también sirve, aunque con el mouse se juega mejor.</p>
+        </article>
+
+        <article class="nube">
             <div class="numero">LECCIÓN I</div>
             <h2>Arrear y frenar</h2>
             <p class="intro">El arreo le pide velocidad al caballo; el freno te ayuda a guardar fuerzas y a acomodarte.</p>
-            <div class="modos">
-                <div class="modo"><b>COMPUTADORA</b><span>Flecha arriba: arrear · Flecha abajo: frenar</span></div>
-                <div class="modo"><b>TELÉFONO</b><span>Izquierda, arriba: arrear · Derecha, abajo: frenar</span></div>
-            </div>
+            <ul class="controles"><li><b>Arrear</b><span><i>Android:</i> Flecha arriba</span><span><i>Windows:</i> Flecha arriba</span></li><li><b>Frenar</b><span><i>Android:</i> Flecha abajo</span><span><i>Windows:</i> Flecha abajo</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN II</div>
             <h2>Cambiar de carril</h2>
-            <p class="intro">Busca el hueco, sal del encierro y toma la mejor línea en las curvas.</p>
-            <div class="modos">
-                <div class="modo"><b>COMPUTADORA</b><span>Flechas izquierda y derecha</span></div>
-                <div class="modo"><b>TELÉFONO</b><span>Izquierda, hacia los lados</span></div>
-            </div>
+            <p class="intro">Busca el hueco, sal del encierro y toma la mejor línea, también en las curvas.</p>
+            <ul class="controles"><li><b>Carril a la izquierda</b><span><i>Android:</i> Flecha izquierda</span><span><i>Windows:</i> Flecha izquierda</span></li><li><b>Carril a la derecha</b><span><i>Android:</i> Flecha derecha</span><span><i>Windows:</i> Flecha derecha</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN III</div>
-            <h2>La fusta</h2>
-            <p class="intro">Un fustazo a tiempo despierta al caballo en el momento justo. Úsala de cada lado.</p>
-            <div class="modos">
-                <div class="modo"><b>COMPUTADORA</b><span>Clic izquierdo: fusta izquierda · Clic derecho: fusta derecha</span></div>
-                <div class="modo"><b>TELÉFONO</b><span>Derecha, hacia los lados: fusta de ese lado</span></div>
-            </div>
+            <h2>La fusta / látigo</h2>
+            <p class="intro">Un latigazo a tiempo despierta al caballo en el momento justo.</p>
+            <ul class="controles"><li><b>Fusta / látigo</b><span><i>Android:</i> Círculo central</span><span><i>Windows:</i> Tecla Ctrl</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN IV</div>
             <h2>Cámaras y zoom</h2>
-            <p class="intro">Mira la carrera desde donde mejor la leas: cerca del caballo o desde lo alto.</p>
-            <div class="modos">
-                <div class="modo"><b>COMPUTADORA</b><span>Tecla Control (Ctrl): cambiar de cámara · Rueda del mouse: zoom</span></div>
-                <div class="modo"><b>TELÉFONO</b><span>Izquierda, abajo: cambiar de cámara · Juntar o separar dos dedos: zoom</span></div>
-            </div>
+            <p class="intro">Las cámaras van cambiando solas durante la carrera, y tú también puedes cambiarlas cuando quieras.</p>
+            <ul class="controles"><li><b>Cambiar de cámara</b><span><i>Android:</i> Botón de cámara, abajo a la izquierda</span><span><i>Windows:</i> Tecla Alt</span></li><li><b>Zoom</b><span><i>Android:</i> Juntar y separar los dedos</span><span><i>Windows:</i> Rueda del mouse (scroll)</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN V</div>
-            <h2>Administra tus fuerzas</h2>
-            <p class="intro">El arreo y la fusta son limitados en cada carrera. Mira el contador en pantalla y guárdalos para el momento que decide.</p>
+            <h2>La estamina manda</h2>
+            <p class="intro">Si arreas y usas la fusta / látigo sin medida, tu caballo se vacía. Dosifica sus fuerzas y guárdalas para el final.</p>
             <p class="consejo">Consejo de jinete: cada caballo tiene su estilo. Conócelo y corre a su manera.</p>
         </article>
     </main>

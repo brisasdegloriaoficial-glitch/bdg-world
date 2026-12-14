@@ -2050,7 +2050,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     }
     $("acceso_stud").addEventListener("click", abrirStud);
     document.querySelectorAll('a[href="#seccion_stud"]').forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); abrirStud(); }));
-    if (location.hash === "#seccion_stud") abrirStud();
+    if (location.hash === "#seccion_stud") { abrirStud(); window.addEventListener("load", () => setTimeout(abrirStud, 300)); }
     pintarAccesoStud();
 
     // ---------- saldo y recargas de Gloria ----------

@@ -13,23 +13,17 @@
     var DISTANCIA_DERECHA = "18px";
     var PASOS = [
         { titulo: "¡Hola! Soy Gloria", texto: "Te enseño a correr en un minuto. Tú llevas las riendas: tu habilidad decide la carrera." },
-        { titulo: "En la computadora", lista: [
-            "Flecha arriba: arrear (acelerar)",
-            "Flecha abajo: frenar",
-            "Flechas izquierda y derecha: cambiar de carril",
-            "Clic izquierdo y derecho: fusta de ese lado",
-            "Tecla Control (Ctrl): cambiar de cámara",
-            "Rueda del mouse: zoom"
+        { titulo: "Elige tu mando", texto: "Android: mando virtual en la pantalla, con los dedos. Windows: teclado, o el mando virtual con el mouse. Lo escoges en la antesala de la carrera." },
+        { titulo: "Los controles", lista: [
+            "<b>Arrear</b> – Android: Flecha arriba · Windows: Flecha arriba",
+            "<b>Frenar</b> – Android: Flecha abajo · Windows: Flecha abajo",
+            "<b>Carril a la izquierda</b> – Android: Flecha izquierda · Windows: Flecha izquierda",
+            "<b>Carril a la derecha</b> – Android: Flecha derecha · Windows: Flecha derecha",
+            "<b>Fusta / látigo</b> – Android: Círculo central · Windows: Tecla Ctrl",
+            "<b>Cambiar de cámara</b> – Android: Botón de cámara, abajo a la izquierda · Windows: Tecla Alt",
+            "<b>Zoom</b> – Android: Juntar y separar los dedos · Windows: Rueda del mouse (scroll)"
         ] },
-        { titulo: "En el teléfono", lista: [
-            "Izquierda, arriba: arrear (ARREO)",
-            "Izquierda, a los lados: cambiar de carril",
-            "Izquierda, abajo: cambiar de cámara",
-            "Derecha, a los lados: fusta de ese lado",
-            "Derecha, abajo: frenar",
-            "Juntar o separar dos dedos: zoom"
-        ] },
-        { titulo: "Un secreto de jinete", texto: "El arreo y la fusta son limitados en cada carrera. Mira el contador en pantalla y guárdalos para el momento justo.", enlace: true }
+        { titulo: "La estamina manda", texto: "Si arreas y usas la fusta / látigo sin medida, tu caballo se vacía. Dosifica sus fuerzas y guárdalas para el final.", enlace: true }
     ];
     // ==============================
 

@@ -371,7 +371,7 @@
     <style>
         /* ===== Página principal nueva (14-dic-2026) — valores ajustables ===== */
         :root { --v2-dorado:#d4a94a; --v2-dorado-claro:#f3e5ab; --v2-vino:#5a1624; --v2-vino-oscuro:#2a0910; --v2-negro:#120508; --v2-suave:#c9b8a0;
-                --v2-portada-alto:440px; --v2-titulo-tamano:42px; --v2-encabezado-color:#ffd84a; --v2-encabezado-tamano:32px; --v2-boton-jugar-tamano:30px; }
+                --v2-portada-alto:440px; --v2-titulo-tamano:42px; --v2-encabezado-color:#ffd84a; --v2-encabezado-tamano:32px; --v2-boton-jugar-tamano:30px; --v2-mistud-color:#b8953a; }
         body.pagina-v2 { background:linear-gradient(180deg,var(--v2-vino-oscuro),var(--v2-negro) 60%,var(--v2-vino-oscuro)); }
         .v2-portada { position:relative; height:var(--v2-portada-alto); background:var(--v2-vino-oscuro) url(/Ejemplar_Fundador_1_Full.jpg) -100px center/auto 100% no-repeat; border-bottom:4px solid var(--v2-dorado); border-radius:0 0 50% 50%/0 0 60px 60px; overflow:hidden; }
         .v2-portada::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(18,5,8,0) 0%,rgba(18,5,8,0) 36%,rgba(42,9,16,.9) 48%,var(--v2-vino-oscuro) 53.5%); }
@@ -422,6 +422,11 @@
         .v2-caballo img { width:100%; height:170px; object-fit:cover; object-position:center top; display:block; }
         .v2-caballo h3 { margin:8px 0 6px; font-size:16px; color:var(--v2-dorado-claro); }
         .v2-ver { display:inline-block; margin-bottom:12px; padding:5px 24px; border-radius:30px; background:linear-gradient(180deg,#f6d98a,#d4a94a 55%,#a97c2a); color:#2a1505; font-weight:700; font-size:14px; }
+        .v2-titulo-enlace { color:inherit; text-decoration:none; cursor:pointer; }
+        .v2-titulo-enlace:hover { color:#fff1b8; }
+        .v2-titulo-punto { color:var(--v2-mistud-color); text-shadow:none; }
+        .v2-mistud { color:var(--v2-mistud-color); text-shadow:0 2px 4px #000; }
+        .v2-mistud:hover { color:#ffd84a; }
         .v2-ir { display:inline-block; margin-top:16px; border:2px solid var(--v2-dorado); color:var(--v2-dorado-claro); border-radius:40px; padding:10px 26px; font-family:'Montserrat',sans-serif; font-weight:700; text-decoration:none; }
         .v2-equipo { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
         .v2-miembro { display:flex; align-items:center; gap:16px; text-align:left; padding:14px; }
@@ -460,6 +465,8 @@
             .v2-caballo img { height:120px; }
             .v2-equipo { grid-template-columns:1fr; }
             .v2-titulo::before, .v2-titulo::after { width:40px; }
+            #marketplace .v2-titulo { font-size:22px; gap:10px; letter-spacing:1px; }
+            #marketplace .v2-titulo::before, #marketplace .v2-titulo::after { display:none; }
             .v2-despedida-velo h2 { font-size:22px; }
         }
     </style>
@@ -622,25 +629,17 @@
 
                     <div id="overlay-tutorial">
                         <h3>Cómo jugar</h3>
-                        <ul class="controles-teclado">
-                            <li>Flecha arriba: Arrear (acelerar)</li>
-                            <li>Flecha abajo: Frenar</li>
-                            <li>Flecha izquierda: Cambiar al carril de la izquierda</li>
-                            <li>Flecha derecha: Cambiar al carril de la derecha</li>
-                            <li>Clic izquierdo del mouse: Fusta izquierda</li>
-                            <li>Clic derecho del mouse: Fusta derecha</li>
-                            <li>Tecla Control (Ctrl): Cambiar de cámara</li>
-                            <li>Rueda del mouse: Zoom (funciona en todas las cámaras)</li>
+                        <ul class="controles-lista">
+                            <li><b>Arrear</b> – Android: Flecha arriba · Windows: Flecha arriba</li>
+                            <li><b>Frenar</b> – Android: Flecha abajo · Windows: Flecha abajo</li>
+                            <li><b>Carril a la izquierda</b> – Android: Flecha izquierda · Windows: Flecha izquierda</li>
+                            <li><b>Carril a la derecha</b> – Android: Flecha derecha · Windows: Flecha derecha</li>
+                            <li><b>Fusta / látigo</b> – Android: Círculo central · Windows: Tecla Ctrl</li>
+                            <li><b>Cambiar de cámara</b> – Android: Botón de cámara, abajo a la izquierda · Windows: Tecla Alt</li>
+                            <li><b>Zoom</b> – Android: Juntar y separar los dedos · Windows: Rueda del mouse (scroll)</li>
+                            <li>En Windows también puedes escoger el mando virtual en la antesala: los mismos botones de Android, pero con el mouse. En una laptop táctil también sirve, aunque con el mouse se juega mejor.</li>
                         </ul>
-                        <ul class="controles-tactil">
-                            <li>Izquierda, arriba: Arrear (ARREO)</li>
-                            <li>Izquierda, a los lados: Cambiar de carril</li>
-                            <li>Izquierda, abajo: Cambiar de cámara</li>
-                            <li>Derecha, a los lados: Fusta de ese lado</li>
-                            <li>Derecha, abajo: Frenar</li>
-                            <li>Juntar o separar dos dedos: Zoom</li>
-                        </ul>
-                        <p class="nota-limite">El arreo y la fusta son limitados durante la carrera — mira el contador en pantalla y úsalos con cuidado.</p>
+                        <p class="nota-limite">La estamina manda: si arreas y usas la fusta / látigo sin medida, tu caballo se vacía. Dosifica sus fuerzas.</p>
                         <p class="cargando-juego">El juego se está cargando. La primera vez puede tardar un poco.</p>
                         <button id="boton-empezar" class="boton-dorado" onclick="empezarJuego()">EMPEZAR</button>
                     </div>
@@ -781,14 +780,13 @@
     <div id="aviso-pantalla" class="aviso-desliza" style="display:none"><b id="texto-desliza"></b><span></span></div>
 
     <section id="marketplace" class="v2-seccion">
-        <h2 class="v2-titulo">MARKETPLACE</h2>
+        <h2 class="v2-titulo"><a class="v2-titulo-enlace" href="/tienda_bdg.html">MARKETPLACE</a><span class="v2-titulo-punto">·</span><a class="v2-titulo-enlace v2-mistud" href="/tienda_bdg.html#seccion_stud">MI STUD</a></h2>
         <div class="v2-tarjetas">
             <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Americano_Lateral.jpg" alt="Caballo Americano" loading="lazy"><h3>Americano</h3><span class="v2-ver">Ver</span></a>
             <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Arabe_Lateral.jpg" alt="Caballo Árabe" loading="lazy"><h3>Árabe</h3><span class="v2-ver">Ver</span></a>
             <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Cuarto_de_Milla_Lateral.jpg" alt="Caballo Cuarto de Milla" loading="lazy"><h3>Cuarto de Milla</h3><span class="v2-ver">Ver</span></a>
             <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Ingles_Lateral.jpg" alt="Caballo Inglés" loading="lazy"><h3>Inglés</h3><span class="v2-ver">Ver</span></a>
         </div>
-        <a class="v2-ir" href="/tienda_bdg.html">IR AL MARKETPLACE</a>
     </section>
 
     <section id="equipo" class="v2-seccion">
