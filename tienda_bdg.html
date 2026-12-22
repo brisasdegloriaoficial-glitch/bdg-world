@@ -127,6 +127,15 @@
     .pago { margin-top: 9px; font-size: 10.5px; color: #cbd5e1; line-height: 1.5; }
     .aviso { margin-top: 8px; font-size: 12.5px; min-height: 16px; line-height: 1.5; }
     .aviso.error { color: #ffd2d2; font-size: 14.5px; font-weight: 800; background: rgba(200,16,46,.28); border: 1.5px solid #ff6b6b; border-radius: 10px; padding: 8px 12px; }
+    /* ===== CÓDIGO DE REGALO O DE BECA (22-dic-2026): valores ajustables ===== */
+    .ms-codigo { margin: 14px 0 4px; padding: 14px 16px; border: 1px solid #785a28; border-radius: 12px; background: rgba(58,10,20,.55); text-align: center; }
+    .ms-codigo b { display: block; color: #f3e5ab; font-size: 15px; }
+    .ms-codigo small { display: block; margin: 3px 0 10px; color: #cbb994; font-size: 12.5px; }
+    .ms-codigo-fila { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .ms-codigo-fila input { flex: 1 1 220px; max-width: 300px; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid #c5a059; background: #120708; color: #ffffff; font-size: 15px; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
+    .ms-codigo-fila button { padding: 10px 16px; border: 0; border-radius: 8px; background: linear-gradient(180deg,#f3e5ab,#c5a059); color: #1a1205; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .ms-codigo-fila button:disabled { opacity: .6; cursor: default; }
+    .ms-beca { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 20px; background: #1f3d33; color: #b9ffd6; font-size: 11px; }
     /* ===== MI STUD ===== */
     .acceso-stud { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 520px; margin: 10px auto 4px; padding: 8px 14px; border-radius: 14px; background: linear-gradient(180deg, #16203a, #0d1426); cursor: pointer; text-align: left; }
     .acceso-stud .texto { flex: 1; text-align: center; }
@@ -960,6 +969,16 @@
     </section>
             <div class="ms-tit"><h3 class="foil">Tus caballerizas</h3><i></i></div>
             <div class="stud-caballos ms-cuadras" id="stud_caballos"></div>
+            <!-- ===== Código de Regalo o de Beca (22-dic-2026) ===== -->
+            <div class="ms-codigo" id="ms_codigo">
+                <b>¿Tienes un código?</b>
+                <small>Escribe tu Código de Regalo o de Beca y arma tu caballo.</small>
+                <div class="ms-codigo-fila">
+                    <input id="codigo_caballo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BDG-R-XXXX-XXXX-XXXX" aria-label="Código de Regalo o de Beca">
+                    <button type="button" id="boton_usar_codigo">USAR CÓDIGO</button>
+                </div>
+                <div id="aviso_codigo" class="aviso"></div>
+            </div>
             <div class="ms-tit"><h3 class="foil">Tu equipo de carrera</h3><i></i></div>
             <div class="stud-equipo ms-pared" id="stud_equipo"></div>
             <details class="ms-perso" id="ms_perso">
@@ -1375,6 +1394,11 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     let tipoEscogido = "cobre";
     let caballoActivo = 0;
     let caballos = [];
+    let codigoActivo = null;                 // (22-dic) código que se está canjeando: { codigo, clase, nombre_clase, tipo, versatilidad }
+    function fechaLarga(iso) {
+        const f = new Date(iso);
+        return isNaN(f) ? "" : f.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+    }
     function caballoNuevo() { return { raza: "", segmentos: {} }; }
     function reiniciarCaballos() {
         caballos = Array.from({ length: TIPOS_CABALLO[tipoEscogido].gratis ? 1 : CABALLOS_POR_COMPRA }, caballoNuevo);
@@ -1436,6 +1460,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const b = ev.target.closest("button[data-tipo]");
         if (!b) return;
         tipoEscogido = b.dataset.tipo;
+        codigoActivo = null;                 // escogió otra cosa: el código no se gasta, lo puede escribir otra vez
         reiniciarCaballos();
         pintarCompra();
     });
@@ -1465,11 +1490,14 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     });
     function pintarCompra() {
         const tp = TIPOS_CABALLO[tipoEscogido];
-        $("boton_pagar").innerHTML = tp.gratis ? 'GRATIS <small>RECLAMAR</small>'
+        $("boton_pagar").innerHTML = codigoActivo ? 'CANJEAR <small>' + codigoActivo.nombre_clase.toUpperCase() + '</small>'
+            : tp.gratis ? 'GRATIS <small>RECLAMAR</small>'
             : '<span id="precio_producto">' + tp.precio + '</span> GLORIA <small>COMPRAR</small>';
         document.querySelector(".cinta").classList.toggle("oculto", !!tp.gratis);
         document.querySelector(".promo-lanzamiento").classList.toggle("oculto", !!tp.gratis);
-        document.querySelector(".pago").textContent = tp.gratis
+        document.querySelector(".pago").textContent = codigoActivo
+            ? "Con tu " + codigoActivo.nombre_clase + " te llevas un caballo de Versatilidad " + codigoActivo.versatilidad + ". Escoge bien: el código sirve una sola vez."
+            : tp.gratis
             ? "Un caballo gratis por cuenta, para que pruebes el juego. Escoge bien: se reclama una sola vez."
             : "Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1).";
         document.querySelectorAll(".tipo").forEach((x) => x.classList.toggle("activo", x.dataset.tipo === tipoEscogido));
@@ -1736,12 +1764,15 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     // ELEGIR ESTE / LLÉVALO GRATIS: llena el armador con ese caballo y baja hasta allá
     function vtElegir(c, tipo) {
+        // (22-dic) con un código puesto, un caballo de esa misma versatilidad se arma para el código
+        if (codigoActivo && tipo === codigoActivo.tipo) tipo = "codigo";
+        else codigoActivo = null;
         if (tipoEscogido !== tipo) { tipoEscogido = tipo; reiniciarCaballos(); }
         const destino = caballos[caballoActivo];
         destino.raza = c.raza.valor;
         Object.keys(OPCIONES).forEach((s) => { destino.segmentos[s] = (c.seg[s] || valorInicial(s)).slice(); });
         const libre = caballos.findIndex((x) => !x.raza);
-        let texto = "✓ Listo: " + c.raza.nombre + " " + (TIPOS_CABALLO[tipo].gratis ? "gratis" : TIPOS_CABALLO[tipo].nombre) + ".";
+        let texto = "✓ Listo: " + c.raza.nombre + " " + (codigoActivo ? "con tu código" : TIPOS_CABALLO[tipo].gratis ? "gratis" : TIPOS_CABALLO[tipo].nombre) + ".";
         if (libre >= 0) { caballoActivo = libre; texto += " Ahora escoge tu caballo " + (libre + 1) + " de regalo (2x1): ármalo aquí o escógelo en la vitrina."; }
         pintarCompra();
         $("vt_aviso_armar").textContent = texto;
@@ -1942,9 +1973,10 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         $("stud_caballos").innerHTML = (stud.caballos || []).length ? stud.caballos.map((h) =>
             '<article class="ficha-caballo ms-cuadra"><div class="ms-arco"></div>' + retratoRaza(h.raza) +
             '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + h.raza + " · " + h.versatilidad + "</small></div>" +
-            '<p class="ms-linea">' + h.estilo + " · " + h.distancia + (h.nombre !== h.codigo ? "<br>" + h.codigo : "") + "</p>" +
+            '<p class="ms-linea">' + h.estilo + " · " + h.distancia + (h.nombre !== h.codigo ? "<br>" + h.codigo : "") +
+                (h.beca_hasta ? '<br><span class="ms-beca">Beca hasta el ' + fechaLarga(h.beca_hasta) + "</span>" : "") + "</p>" +
             '<details class="ficha-detalle"><summary>Ver ficha</summary>' +
-            (h.nombre_fijo ? "" : '<input class="nombre-caballo" data-nombre="' + h.numero + '" maxlength="18" placeholder="Ponle nombre (una sola vez)" value="' + (stud.nombres[h.numero] || "").replace(/"/g, "") + '">') +
+            (h.nombre_fijo ? "" : '<input class="nombre-caballo" data-nombre="' + h.numero + '" maxlength="12" placeholder="Ponle nombre (una vez, 12 letras)" value="' + (stud.nombres[h.numero] || "").replace(/"/g, "") + '">') +
             '<div class="mantilla" style="background:' + c.mantilla + '"></div>' +
             "<span>Color del caballo:</span>" + (h.pelaje_fijo
                 ? '<div class="chips pelajes"><i class="pelaje si" style="background:' + (PELAJES[h.pelaje] || "#777") + '"></i></div><small class="nombre-pelaje">' + h.pelaje + "</small><br>"
@@ -2101,6 +2133,60 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         avisoFlotante("¡Recarga recibida! Tu Gloria aparecerá en tu saldo en unos minutos.");
     }
 
+    // ---------- Código de Regalo o de Beca (22-dic-2026) ----------
+    // Primero se revisa (no se gasta) y se abre el armador con el caballo que trae; se gasta solo al pulsar CANJEAR.
+    async function pedirAlCobrador(ruta, datos) {
+        const r = await fetch(BASE_COBRADOR + ruta, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({ idToken: await jugador.getIdToken() }, datos))
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || "No se pudo. Intenta de nuevo.");
+        return d;
+    }
+    $("boton_usar_codigo").addEventListener("click", async () => {
+        if (!jugador) return;
+        const escrito = $("codigo_caballo").value.trim();
+        if (!escrito) { aviso("aviso_codigo", "Escribe tu código.", "error"); return; }
+        $("boton_usar_codigo").disabled = true;
+        aviso("aviso_codigo", "Revisando tu código…");
+        try {
+            const d = await pedirAlCobrador("/revisar-codigo", { codigo: escrito });
+            if (!TIPOS_CABALLO[d.tipo]) throw new Error("Ese código no sirve. Escríbenos y lo revisamos.");
+            codigoActivo = d;
+            TIPOS_CABALLO.codigo = Object.assign({}, TIPOS_CABALLO[d.tipo], { gratis: true, precio: 0 });
+            tipoEscogido = "codigo";
+            reiniciarCaballos();
+            pintarCompra();
+            aviso("aviso_codigo", "✓ " + d.nombre_clase + ": un caballo de Versatilidad " + d.versatilidad + ".", "bien");
+            aviso("aviso_tienda", "✓ Código aceptado. Arma tu caballo y pulsa CANJEAR.", "bien");
+            $("vt_aviso_armar").textContent = "";
+            $("seccion_caballos").scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (e) {
+            aviso("aviso_codigo", e.message || "No se pudo revisar el código. Intenta de nuevo.", "error");
+        }
+        $("boton_usar_codigo").disabled = false;
+    });
+    $("codigo_caballo").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); $("boton_usar_codigo").click(); } });
+    async function canjearCodigo() {
+        aviso("aviso_tienda", "Canjeando tu código…");
+        try {
+            const d = await pedirAlCobrador("/canjear-codigo", { codigo: codigoActivo.codigo, caballo: caballos[0] });
+            aviso("aviso_tienda", "¡Listo! Tu caballo " + d.codigo_caballo + " ya está en tu stud" +
+                (d.beca_hasta ? ", con beca hasta el " + fechaLarga(d.beca_hasta) : "") + ".", "bien");
+            aviso("aviso_codigo", "");
+            $("codigo_caballo").value = "";
+            codigoActivo = null;
+            tipoEscogido = "cobre";
+            reiniciarCaballos();
+            pintarCompra();
+            cargarStud();
+        } catch (e) {
+            aviso("aviso_tienda", e.message || "No se pudo canjear el código. Intenta de nuevo.", "error");
+        }
+        $("boton_pagar").disabled = false;
+    }
+
     // ---------- pagar ----------
     $("boton_pagar").addEventListener("click", async () => {
         if (!jugador) {
@@ -2113,6 +2199,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const falta = faltaEscoger();
         if (falta) { aviso("aviso_tienda", falta, "error"); $("aviso_tienda").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         $("boton_pagar").disabled = true;
+        if (codigoActivo) { await canjearCodigo(); return; }
         if (TIPOS_CABALLO[tipoEscogido].gratis) {
             aviso("aviso_tienda", "Reclamando tu caballo gratis…");
             try {

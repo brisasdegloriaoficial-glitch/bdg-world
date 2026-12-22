@@ -13,6 +13,9 @@
   "contadores" (documento "ventas_caballos") para el numero de venta.
   Solo entra la cuenta administradora (brisasdegloriaoficial); las reglas
   de Firestore lo protegen aunque alguien encuentre esta pagina.
+  22-dic-2026: CODIGOS PARA OTORGAR CABALLOS (Regalo y Beca). Los crea, los
+  muestra y los anula el cobrador de Cloudflare, que revisa que la sesion
+  sea la de la cuenta administradora.
 -->
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;500;700&display=swap');
@@ -131,6 +134,16 @@
     .vacio { text-align: center; color: var(--texto-suave); padding: 30px; }
     .pie { margin-top: 14px; font-size: 12px; color: var(--texto-suave); }
 
+    /* ---------- CÓDIGOS PARA OTORGAR CABALLOS ---------- */
+    #seccion_codigos { margin-top: 40px; border-top: 1px solid var(--bronce); padding-top: 24px; }
+    .crear_codigos { display: grid; grid-template-columns: 1.4fr 1.4fr .6fr .8fr 1.4fr auto; gap: 12px; align-items: end; background: var(--tarjeta); border: 1px solid var(--bronce); border-radius: 12px; padding: 14px 18px 18px; margin-bottom: 16px; }
+    .crear_codigos label { margin-top: 4px; }
+    .codigo { font-family: Consolas, 'Courier New', monospace; font-size: 15px; color: var(--amarillo); white-space: nowrap; letter-spacing: 1px; }
+    .estado.sin_usar { background: #0f3d2a; color: #6ee7b7; }
+    .estado.usado { background: #1d2a52; color: #bcd0ff; }
+    .estado.vencido, .estado.anulado { background: #3d1212; color: #fca5a5; }
+    @media (max-width: 1100px) { .crear_codigos { grid-template-columns: 1fr 1fr; } }
+
     /* ---------- VENTANAS ---------- */
     .fondo_ventana { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
     .ventana { background: var(--tarjeta); border: 1px solid var(--bronce); border-radius: 14px; padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
@@ -244,6 +257,42 @@
         </table>
     </div>
     <div class="pie">Las ventas no se borran: una venta mala se marca "Anulada" y no suma en los totales. Los totales cuentan solo las ventas pagadas.</div>
+
+    <!-- ======================= CÓDIGOS PARA OTORGAR CABALLOS (22-dic) ======================= -->
+    <div id="seccion_codigos">
+        <div class="barra"><h2>Códigos para otorgar caballos</h2></div>
+        <form id="formulario_codigos" class="crear_codigos">
+            <div>
+                <label for="codigo_clase">Tipo de código</label>
+                <select id="codigo_clase">
+                    <option value="regalo">Regalo (para siempre)</option>
+                    <option value="beca">Beca (una temporada larga)</option>
+                </select>
+            </div>
+            <div>
+                <label for="codigo_tipo">Caballo que da</label>
+                <select id="codigo_tipo">
+                    <option value="cobre">Básica (vale 10)</option>
+                    <option value="plata">Intermedia (vale 20)</option>
+                    <option value="oro">Amplia (vale 40)</option>
+                    <option value="platino">Avanzada (vale 60)</option>
+                    <option value="diamante">Excepcional, todoterreno (vale 100)</option>
+                </select>
+            </div>
+            <div><label for="codigo_cantidad">Cuántos</label><input id="codigo_cantidad" type="number" min="1" max="50" step="1" value="1" required></div>
+            <div><label for="codigo_dias">Vence en (días)</label><input id="codigo_dias" type="number" min="1" max="365" step="1" value="30" required></div>
+            <div><label for="codigo_para">Para quién (solo lo ves tú)</label><input id="codigo_para" type="text" maxlength="60" placeholder="Ej.: probador, influencer"></div>
+            <button id="boton_crear_codigos" class="boton oro" type="submit">CREAR</button>
+        </form>
+        <div id="aviso_codigos" class="aviso"></div>
+        <div class="contenedor_tabla">
+            <table>
+                <thead><tr><th>Código</th><th>Tipo</th><th>Caballo</th><th>Para</th><th>Vence</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="tabla_codigos"><tr><td colspan="7" class="vacio">Cargando códigos…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pie">Cada código sirve una sola vez. El jugador lo escribe en Mi Stud, en la casilla "¿Tienes un código?". El vencimiento es para usar el código, no para el caballo.</div>
+    </div>
 </div>
 
 <!-- ======================= VENTANA: ANOTAR VENTA ======================= -->
@@ -344,6 +393,8 @@
     const LISTA_CONTADORES = "contadores";
     const LISTA_JUGADORES = "jugadores";
     const PORCENTAJE_IMPULSADOR = 10;                           // % de comisión del impulsador
+    const BASE_COBRADOR = "https://cobrador-pagos-bdg.brisasdegloriaoficial.workers.dev";
+    const PAGINA_MI_STUD = "https://www.brisasdegloria.com/tienda_bdg.html#seccion_stud";   // va en el mensaje que se copia
 
     const firebaseConfig = {
         apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o",
@@ -440,6 +491,7 @@
             $("pantalla_panel").classList.remove("oculto");
             $("sesion_correo").textContent = usuario.email || "";
             escucharVentas();
+            cargarCodigos();
         } else {
             $("pantalla_panel").classList.add("oculto");
             $("pantalla_entrada").classList.remove("oculto");
@@ -556,6 +608,16 @@
     $("boton_confirmar_si").addEventListener("click", async () => {
         if (!accionPendiente) return;
         const { accion, venta } = accionPendiente;
+        if (accion === "anular_codigo") {
+            $("boton_confirmar_si").disabled = true;
+            try {
+                await pedirAlCobrador("/anular-codigo", { codigo: accionPendiente.codigo });
+                $("ventana_confirmar").classList.add("oculto");
+                cargarCodigos();
+            } catch (e) { aviso("aviso_confirmar", e.message || "No se pudo anular.", "error"); }
+            $("boton_confirmar_si").disabled = false;
+            return;
+        }
         const cambios = {};
         if (accion === "pagar") {
             cambios.estado = "pagada";
@@ -642,6 +704,82 @@
             aviso("aviso_anotar", explicarError(e), "error");
         }
         $("boton_guardar_venta").disabled = false;
+    });
+
+    // ---------- códigos para otorgar caballos (22-dic) ----------
+    let codigos = [];
+    async function pedirAlCobrador(ruta, datos) {
+        const r = await fetch(BASE_COBRADOR + ruta, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({ idToken: await auth.currentUser.getIdToken() }, datos || {}))
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || "El cobrador no respondió bien.");
+        return d;
+    }
+    async function cargarCodigos() {
+        try {
+            codigos = (await pedirAlCobrador("/ver-codigos")).codigos;
+            pintarCodigos();
+        } catch (e) {
+            $("tabla_codigos").innerHTML = '<tr><td colspan="7" class="vacio">No se pudieron cargar los códigos. ' + texto(e.message) + "</td></tr>";
+        }
+    }
+    const nombreClase = (c) => c === "beca" ? "Beca" : "Regalo";
+    function pintarCodigos() {
+        if (!codigos.length) { $("tabla_codigos").innerHTML = '<tr><td colspan="7" class="vacio">Todavía no has creado códigos.</td></tr>'; return; }
+        $("tabla_codigos").innerHTML = codigos.map((c, i) => "<tr>"
+            + '<td><span class="codigo">' + texto(c.codigo) + "</span></td>"
+            + "<td>" + nombreClase(c.clase) + "</td><td>" + texto(c.versatilidad) + "</td><td>" + texto(c.para) + "</td>"
+            + "<td>" + fechaCorta(new Date(c.vence)) + "</td>"
+            + '<td><span class="estado ' + String(c.estado).replace(/ /g, "_") + '">' + texto(c.estado) + "</span>"
+            + (c.estado === "usado" ? "<small>" + texto(c.usado_por) + " · " + texto(c.caballo) + " · " + fechaCorta(new Date(c.usado_el)) + "</small>" : "") + "</td>"
+            + '<td class="acciones">' + (c.estado === "sin usar"
+                ? '<button data-copiar="codigo" data-i="' + i + '">Copiar código</button><button data-copiar="mensaje" data-i="' + i + '">Copiar mensaje</button><button data-copiar="anular" data-i="' + i + '">Anular</button>' : "")
+            + "</td></tr>").join("");
+    }
+    function mensajeDeCodigo(c) {
+        const vence = new Date(c.vence).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+        return "Tu Código de " + nombreClase(c.clase) + " de Brisas de Gloria:\n\n" + c.codigo + "\n\n"
+            + "1. Entra a Mi Stud con tu cuenta del juego: " + PAGINA_MI_STUD + "\n"
+            + "2. Escríbelo en la casilla «¿Tienes un código?».\n"
+            + "3. Arma tu caballo y pulsa CANJEAR.\n\n"
+            + "Sirve una sola vez y puedes usarlo hasta el " + vence + "."
+            + (c.clase === "beca" ? " El caballo de beca corre contigo una temporada larga." : "");
+    }
+    $("tabla_codigos").addEventListener("click", async (ev) => {
+        const b = ev.target.closest("button[data-copiar]");
+        if (!b) return;
+        const c = codigos[Number(b.dataset.i)];
+        if (b.dataset.copiar === "anular") {
+            accionPendiente = { accion: "anular_codigo", codigo: c.codigo };
+            aviso("aviso_confirmar", "");
+            $("confirmar_bloque_comprobante").classList.add("oculto");
+            $("confirmar_titulo").textContent = "Anular código";
+            $("confirmar_texto").textContent = c.codigo + ". Ya nadie lo podrá usar. Esto no se puede deshacer.";
+            $("ventana_confirmar").classList.remove("oculto");
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(b.dataset.copiar === "mensaje" ? mensajeDeCodigo(c) : c.codigo);
+            const antes = b.textContent;
+            b.textContent = "¡Copiado!";
+            setTimeout(() => { b.textContent = antes; }, 1500);
+        } catch (e) { aviso("aviso_codigos", "El navegador no dejó copiar. Marca el código y cópialo con el clic derecho.", "error"); }
+    });
+    $("formulario_codigos").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        $("boton_crear_codigos").disabled = true;
+        aviso("aviso_codigos", "Creando…");
+        try {
+            const d = await pedirAlCobrador("/crear-codigos", {
+                clase: $("codigo_clase").value, tipo: $("codigo_tipo").value,
+                cantidad: Number($("codigo_cantidad").value), dias: Number($("codigo_dias").value), para: $("codigo_para").value.trim()
+            });
+            aviso("aviso_codigos", d.codigos.length === 1 ? "Listo: " + d.codigos[0] : "Listos " + d.codigos.length + " códigos. Están arriba en la lista.", "bien");
+            await cargarCodigos();
+        } catch (e) { aviso("aviso_codigos", e.message || "No se pudieron crear.", "error"); }
+        $("boton_crear_codigos").disabled = false;
     });
 
     // ---------- reporte del mes (para guardar en PDF) ----------
