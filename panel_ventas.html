@@ -256,7 +256,7 @@
             </tbody>
         </table>
     </div>
-    <div class="pie">Las ventas no se borran: una venta mala se marca "Anulada" y no suma en los totales. Los totales cuentan solo las ventas pagadas.</div>
+    <div class="pie">Las ventas no se borran: una venta mala se marca "Anulada", no suma en los totales y el caballo sale de Mi Stud del jugador. Los totales cuentan solo las ventas pagadas.</div>
 
     <!-- ======================= CÓDIGOS PARA OTORGAR CABALLOS (22-dic) ======================= -->
     <div id="seccion_codigos">
@@ -595,7 +595,7 @@
             $("confirmar_bloque_comprobante").classList.remove("oculto");
         } else if (b.dataset.accion === "anular") {
             $("confirmar_titulo").textContent = "Anular venta";
-            $("confirmar_texto").textContent = "Venta N.º " + venta.numero + ". Queda tachada y deja de sumar en los totales. Esto no se puede deshacer.";
+            $("confirmar_texto").textContent = "Venta N.º " + venta.numero + ". El caballo sale de Mi Stud del jugador y la Gloria no se devuelve. La venta queda tachada y deja de sumar en los totales. Esto no se puede deshacer.";
         } else {
             $("confirmar_titulo").textContent = "Comisión pagada";
             $("confirmar_texto").textContent = "¿Ya le pagaste " + dinero(venta.comision_impulsador) + " USDT a " + venta.impulsador + " por la venta N.º " + venta.numero + "?";

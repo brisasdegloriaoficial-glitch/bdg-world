@@ -714,7 +714,7 @@
             <p class="mas-razas">✦ Más razas muy pronto ✦</p>
             <div class="promo-lanzamiento"><b>2 CABALLOS POR EL PRECIO DE 1</b><span>Compra un caballo y llévate otro sin costo. Oferta de lanzamiento por tiempo limitado.</span></div>
             <button class="comprar" id="boton_pagar" type="button"><span id="precio_producto">10</span> GLORIA <small>COMPRAR</small></button>
-            <p class="pago">Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1).</p>
+            <p class="pago">Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1). Las compras son definitivas.</p>
             <div id="aviso_tienda" class="aviso"></div>
         </div>
     </section>
@@ -946,7 +946,7 @@
                 <button class="boton" type="button" id="boton_recargar">RECARGAR</button>
                 <div id="aviso_recarga" class="aviso"></div>
             </div>
-            <p class="ms-cambio">1 Gloria = $1 = 1.000 Centi</p>
+            <p class="ms-cambio">1 Gloria = $1 = 1.000 Centi. Las recargas y las compras son definitivas.</p>
             <section class="fortuna2 marco oculto" id="seccion_fortuna">
         <div class="escena"></div><div class="luz"></div>
         <div class="contenido">
@@ -1811,7 +1811,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const chico = ARTICULOS[c.clave].length === 3;
         let html = '<section class="oculto" data-seccion="' + c.clave + '"><div class="cab"><h3 class="foil">' + c.nombre + "</h3><i></i></div>";
         if (c.clave === "equipo") {
-            html += '<p class="pago" style="margin:0 14px 4px;">Fusta, botas, brida y corazón. Se gana gratis al subir de liga, o lo adquieres aquí. Se pone solo si es mejor que el que tienes.</p>';
+            html += '<p class="pago" style="margin:0 14px 4px;">Fusta / látigo, botas, brida y corazón. Se gana gratis al subir de liga, o lo adquieres aquí. Se pone solo si es mejor que el que tienes. Las compras son definitivas.</p>';
             html += '<div class="rejilla">' + ARTICULOS.equipo.map((e) =>
                 '<article class="tile ' + e.metal + '"><div class="arte" style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;padding:6px;">' +
                 Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, e.metal, 44)).join("") + '</div>' +
