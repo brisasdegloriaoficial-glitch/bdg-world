@@ -18,7 +18,7 @@
 <style>
     /* ===== Valores ajustables ===== */
     :root { --dorado:#d4a94a; --dorado-claro:#f3e5ab; --vino:#5a1624; --vino-oscuro:#2a0910; --negro:#120508; --texto:#f5ecd9; --suave:#c9b8a0;
-            --oscuridad-video:.62; --ancho-nube:560px; }
+            --oscuridad-video:.62; --ancho-nube:760px; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:'Montserrat',sans-serif; color:var(--texto); background:var(--negro); line-height:1.5; }
     a { color:inherit; }
@@ -58,9 +58,9 @@
     .modo b { display:block; color:var(--dorado); font-size:13px; letter-spacing:1px; margin-bottom:4px; }
     .modo span { font-size:15px; }
     .controles { list-style:none; margin:0; padding:0; }
-    .controles li { background:rgba(18,5,8,.6); border:1px solid rgba(212,169,74,.4); border-radius:12px; padding:9px 14px; margin-bottom:8px; font-size:15px; display:grid; grid-template-columns:150px 1fr 1fr; gap:10px; align-items:center; }
-    .controles li i { font-style:normal; color:var(--dorado); font-size:13px; }
-    .controles.dos li { grid-template-columns:110px 1fr; }
+    .controles li { background:rgba(18,5,8,.6); border:1px solid rgba(212,169,74,.4); border-radius:12px; padding:9px 14px; margin-bottom:8px; font-size:15px; display:grid; grid-template-columns:120px 1fr 1fr 1fr; gap:12px; align-items:center; }
+    .controles li i { display:block; font-style:normal; color:var(--dorado); font-size:12px; }
+    .controles.dos li { grid-template-columns:170px 1fr; }
     @media (max-width:640px) { .controles li, .controles.dos li { grid-template-columns:1fr; gap:2px; } }
     .controles li b { color:var(--dorado); }
     .controles li small { display:block; color:var(--suave); font-size:13px; margin-top:2px; }
@@ -112,36 +112,36 @@
             <div class="numero">ANTES DE SALIR</div>
             <h2>Elige tu mando</h2>
             <p class="intro">El mando se escoge en la antesala de la carrera.</p>
-            <ul class="controles dos"><li><b>Android</b><span>Mando virtual en la pantalla, con los dedos.</span></li><li><b>Windows</b><span>Teclado, o el mando virtual con el mouse.</span></li></ul>
-            <p class="consejo">En Windows también puedes escoger el mando virtual en la antesala: los mismos botones de Android, pero con el mouse. En una laptop táctil también sirve, aunque con el mouse se juega mejor.</p>
+            <ul class="controles dos"><li><b>Teclado</b><span>En Windows, con las flechas del teclado.</span></li><li><b>Cruz virtual de Windows</b><span>La misma cruz del teléfono, con el mouse. En una laptop táctil también sirve, aunque con el mouse se juega mejor.</span></li><li><b>Cruz virtual de Android</b><span>En la pantalla del teléfono, con los dedos.</span></li></ul>
+            <p class="consejo">Las dos cruces se manejan igual; solo cambia el zoom. Y con el juego descargado y tu cuenta registrada, también corres sin Wi-Fi.</p>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN I</div>
             <h2>Arrear y frenar</h2>
             <p class="intro">El arreo le pide velocidad al caballo; el freno te ayuda a guardar fuerzas y a acomodarte.</p>
-            <ul class="controles"><li><b>Arrear</b><span><i>Android:</i> Flecha arriba</span><span><i>Windows:</i> Flecha arriba</span></li><li><b>Frenar</b><span><i>Android:</i> Flecha abajo</span><span><i>Windows:</i> Flecha abajo</span></li></ul>
+            <ul class="controles"><li><b>Arrear</b><span><i>Teclado de Windows</i>Flecha arriba</span><span><i>Cruz virtual de Windows (mouse)</i>Clic en la flecha arriba</span><span><i>Cruz virtual de Android (dedos)</i>Toca la flecha arriba</span></li><li><b>Frenar</b><span><i>Teclado de Windows</i>Flecha abajo</span><span><i>Cruz virtual de Windows (mouse)</i>Clic en la flecha abajo</span><span><i>Cruz virtual de Android (dedos)</i>Toca la flecha abajo</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN II</div>
             <h2>Cambiar de carril</h2>
             <p class="intro">Busca el hueco, sal del encierro y toma la mejor línea, también en las curvas.</p>
-            <ul class="controles"><li><b>Carril a la izquierda</b><span><i>Android:</i> Flecha izquierda</span><span><i>Windows:</i> Flecha izquierda</span></li><li><b>Carril a la derecha</b><span><i>Android:</i> Flecha derecha</span><span><i>Windows:</i> Flecha derecha</span></li></ul>
+            <ul class="controles"><li><b>Carril a la izquierda</b><span><i>Teclado de Windows</i>Flecha izquierda</span><span><i>Cruz virtual de Windows (mouse)</i>Clic en la flecha izquierda</span><span><i>Cruz virtual de Android (dedos)</i>Toca la flecha izquierda</span></li><li><b>Carril a la derecha</b><span><i>Teclado de Windows</i>Flecha derecha</span><span><i>Cruz virtual de Windows (mouse)</i>Clic en la flecha derecha</span><span><i>Cruz virtual de Android (dedos)</i>Toca la flecha derecha</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN III</div>
             <h2>La fusta / látigo</h2>
             <p class="intro">Un latigazo a tiempo despierta al caballo en el momento justo.</p>
-            <ul class="controles"><li><b>Fusta / látigo</b><span><i>Android:</i> Círculo central</span><span><i>Windows:</i> Tecla Ctrl</span></li></ul>
+            <ul class="controles"><li><b>Fusta / látigo</b><span><i>Teclado de Windows</i>Tecla Ctrl o clic derecho</span><span><i>Cruz virtual de Windows (mouse)</i>Clic en el círculo del centro</span><span><i>Cruz virtual de Android (dedos)</i>Toca el círculo del centro</span></li></ul>
         </article>
 
         <article class="nube">
             <div class="numero">LECCIÓN IV</div>
             <h2>Cámaras y zoom</h2>
             <p class="intro">Las cámaras van cambiando solas durante la carrera, y tú también puedes cambiarlas cuando quieras.</p>
-            <ul class="controles"><li><b>Cambiar de cámara</b><span><i>Android:</i> Botón de cámara, abajo a la izquierda</span><span><i>Windows:</i> Tecla Alt</span></li><li><b>Zoom</b><span><i>Android:</i> Juntar y separar los dedos</span><span><i>Windows:</i> Rueda del mouse (scroll)</span></li></ul>
+            <ul class="controles"><li><b>Cambiar de cámara</b><span><i>Teclado de Windows</i>Tecla Alt</span><span><i>Cruz virtual de Windows (mouse)</i>Clic en el botón de cámara</span><span><i>Cruz virtual de Android (dedos)</i>Toca el botón de cámara</span></li><li><b>Zoom</b><span><i>Teclado de Windows</i>Rueda del mouse (scroll)</span><span><i>Cruz virtual de Windows (mouse)</i>Rueda del mouse (scroll)</span><span><i>Cruz virtual de Android (dedos)</i>Junta y separa los dedos</span></li></ul>
         </article>
 
         <article class="nube">

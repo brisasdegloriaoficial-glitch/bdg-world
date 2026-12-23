@@ -868,8 +868,8 @@
         </div>
 
         <div class="punto-mk"><h4><span>8</span>Becas</h4>
-            <p>Una beca te cubre la Jornada de Gloria por 30 días: compites por recompensas diarias y mensuales sin recargar.</p>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">Durante esos 30 días compites en la Jornada de Gloria sin recargar. La beca que no se usa se retira y pasa a otro jugador.</div></details>
+            <p>Hay dos, y son distintas. <b>Beca de Jornada:</b> te cubre la Jornada de Gloria por 30 días. <b>Caballo de beca:</b> un caballo que corre contigo una temporada larga.</p>
+            <details class="explica"><summary>Ver explicación</summary><div class="nota"><b>Beca de Jornada:</b> durante esos 30 días compites por recompensas diarias y mensuales sin recargar. La que no se usa se retira y pasa a otro jugador.<br><b>Caballo de beca:</b> se recibe con un Código de Beca en Mi Stud. Corre contigo una temporada larga (336 días) y al terminar se quema; nunca pasa a NFT.</div></details>
         </div>
 
         </section>
@@ -1980,7 +1980,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             '<div class="mantilla" style="background:' + c.mantilla + '"></div>' +
             "<span>Color del caballo:</span>" + (h.pelaje_fijo
                 ? '<div class="chips pelajes"><i class="pelaje si" style="background:' + (PELAJES[h.pelaje] || "#777") + '"></i></div><small class="nombre-pelaje">' + h.pelaje + "</small><br>"
-                : '<div class="chips pelajes">' + Object.entries(PELAJES).map(([n, hex]) =>
+                : '<div class="chips pelajes">' + Object.entries(PELAJES).filter(([n]) => n !== "bayo").map(([n, hex]) =>
                     '<button type="button" class="pelaje' + ((stud.pelajes[h.numero] || h.pelaje) === n ? " si" : "") + '" data-caballo="' + h.numero + '" data-pelaje="' + n + '" title="' + n + '" style="background:' + hex + '"></button>').join("") + "</div>" +
                   '<small class="nombre-pelaje">' + (stud.pelajes[h.numero] || h.pelaje) + (stud.pelajes[h.numero] ? "" : " (por defecto)") + '</small><br><small class="una-vez">Puedes cambiarlo una sola vez. Al guardar, queda para siempre.</small><br>') +
             "<span>Raza:</span> " + h.raza + "<br><span>Versatilidad:</span> " + h.versatilidad + "<br><span>Pista:</span> " + h.pista +

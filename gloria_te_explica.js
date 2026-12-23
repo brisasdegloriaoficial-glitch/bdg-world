@@ -13,15 +13,30 @@
     var DISTANCIA_DERECHA = "18px";
     var PASOS = [
         { titulo: "¡Hola! Soy Gloria", texto: "Te enseño a correr en un minuto. Tú llevas las riendas: tu habilidad decide la carrera." },
-        { titulo: "Elige tu mando", texto: "Android: mando virtual en la pantalla, con los dedos. Windows: teclado, o el mando virtual con el mouse. Lo escoges en la antesala de la carrera." },
-        { titulo: "Los controles", lista: [
-            "<b>Arrear</b> – Android: Flecha arriba · Windows: Flecha arriba",
-            "<b>Frenar</b> – Android: Flecha abajo · Windows: Flecha abajo",
-            "<b>Carril a la izquierda</b> – Android: Flecha izquierda · Windows: Flecha izquierda",
-            "<b>Carril a la derecha</b> – Android: Flecha derecha · Windows: Flecha derecha",
-            "<b>Fusta / látigo</b> – Android: Círculo central · Windows: Tecla Ctrl",
-            "<b>Cambiar de cámara</b> – Android: Botón de cámara, abajo a la izquierda · Windows: Tecla Alt",
-            "<b>Zoom</b> – Android: Juntar y separar los dedos · Windows: Rueda del mouse (scroll)"
+        { titulo: "Elige tu mando", texto: "En Android juegas con la cruz virtual, con los dedos. En Windows escoges en la antesala: teclado, o la cruz virtual con el mouse." },
+        { titulo: "Teclado de Windows", lista: [
+            "<b>Arrear</b> – Flecha arriba",
+            "<b>Frenar</b> – Flecha abajo",
+            "<b>Cambiar de carril</b> – Flecha izquierda y flecha derecha",
+            "<b>Fusta / látigo</b> – Tecla Ctrl o clic derecho",
+            "<b>Cambiar de cámara</b> – Tecla Alt",
+            "<b>Zoom</b> – Rueda del mouse (scroll)"
+        ] },
+        { titulo: "Cruz virtual de Windows", lista: [
+            "<b>Arrear</b> – Clic en la flecha arriba",
+            "<b>Frenar</b> – Clic en la flecha abajo",
+            "<b>Cambiar de carril</b> – Clic en las flechas de los lados",
+            "<b>Fusta / látigo</b> – Clic en el círculo del centro",
+            "<b>Cambiar de cámara</b> – Clic en el botón de cámara",
+            "<b>Zoom</b> – Rueda del mouse (scroll)"
+        ] },
+        { titulo: "Cruz virtual de Android", lista: [
+            "<b>Arrear</b> – Toca la flecha arriba",
+            "<b>Frenar</b> – Toca la flecha abajo",
+            "<b>Cambiar de carril</b> – Toca las flechas de los lados",
+            "<b>Fusta / látigo</b> – Toca el círculo del centro",
+            "<b>Cambiar de cámara</b> – Toca el botón de cámara",
+            "<b>Zoom</b> – Junta y separa los dedos"
         ] },
         { titulo: "La estamina manda", texto: "Si arreas y usas la fusta / látigo sin medida, tu caballo se vacía. Dosifica sus fuerzas y guárdalas para el final.", enlace: true }
     ];
