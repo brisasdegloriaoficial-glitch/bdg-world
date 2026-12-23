@@ -157,6 +157,8 @@
     .ficha-caballo b.cod { display: block; font-family: 'Cinzel', serif; font-size: 15px; color: var(--dorado-claro); }
     .ficha-caballo .mantilla { height: 7px; border-radius: 4px; margin: 4px 0 6px; }
     .ficha-caballo span { color: var(--dorado-claro); font-weight: 700; }
+    /* 23-dic (Javier): los avisos de "¡Listo!" se tienen que ver */
+    #aviso_tienda.bien, #aviso_stud.bien, #aviso_recarga.bien { color:#39FF14 !important; font-size:24px !important; font-weight:800 !important; line-height:1.25; text-shadow:0 0 14px #39ff1477; }
     .ficha-caballo .pelajes { justify-content: flex-start; gap: 5px; margin: 4px 0 2px; }
     .ficha-caballo .pelaje { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #3a4560; cursor: pointer; }
     .ficha-caballo .pelaje.si { border-color: #ffe9a8; box-shadow: 0 0 0 2px rgba(255,233,168,.5); }
@@ -936,6 +938,16 @@
                     <div class="ms-letrero"><small>BIENVENIDO A TU ESTABLO</small><b class="foil" id="ms_nombre_stud">TU STUD</b></div>
                 </div>
             </div>
+            <!-- ===== Código de Regalo o de Beca (22-dic-2026) ===== -->
+            <div class="ms-codigo" id="ms_codigo">
+                <b>¿Tienes un código?</b>
+                <small>Escribe tu Código de Regalo o de Beca. Gloria te lleva paso por paso.</small>
+                <div class="ms-codigo-fila">
+                    <input id="codigo_caballo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BDG-R-XXXX-XXXX-XXXX" aria-label="Código de Regalo o de Beca">
+                    <button type="button" id="boton_usar_codigo">USAR CÓDIGO</button>
+                </div>
+                <div id="aviso_codigo" class="aviso"></div>
+            </div>
             <div class="ms-saldos">
                 <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span class="nombre">Gloria</span><b id="saldo_gloria">0</b><button class="mas" type="button" id="mas_gloria" aria-label="Recargar Gloria">+</button></div>
                 <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span class="nombre">Centi</span><b id="saldo_centi">0</b><a class="mas" href="/" aria-label="Ganar Centi">+</a></div>
@@ -969,16 +981,6 @@
     </section>
             <div class="ms-tit"><h3 class="foil">Tus caballerizas</h3><i></i></div>
             <div class="stud-caballos ms-cuadras" id="stud_caballos"></div>
-            <!-- ===== Código de Regalo o de Beca (22-dic-2026) ===== -->
-            <div class="ms-codigo" id="ms_codigo">
-                <b>¿Tienes un código?</b>
-                <small>Escribe tu Código de Regalo o de Beca y arma tu caballo.</small>
-                <div class="ms-codigo-fila">
-                    <input id="codigo_caballo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BDG-R-XXXX-XXXX-XXXX" aria-label="Código de Regalo o de Beca">
-                    <button type="button" id="boton_usar_codigo">USAR CÓDIGO</button>
-                </div>
-                <div id="aviso_codigo" class="aviso"></div>
-            </div>
             <div class="ms-tit"><h3 class="foil">Tu equipo de carrera</h3><i></i></div>
             <div class="stud-equipo ms-pared" id="stud_equipo"></div>
             <details class="ms-perso" id="ms_perso">
@@ -1499,7 +1501,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             ? "Con tu " + codigoActivo.nombre_clase + " te llevas un caballo de Versatilidad " + codigoActivo.versatilidad + ". Escoge bien: el código sirve una sola vez."
             : tp.gratis
             ? "Un caballo gratis por cuenta, para que pruebes el juego. Escoge bien: se reclama una sola vez."
-            : "Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1).";
+            : "Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1). Las compras son definitivas.";
         document.querySelectorAll(".tipo").forEach((x) => x.classList.toggle("activo", x.dataset.tipo === tipoEscogido));
         $("pestanas").innerHTML = caballos.map((c, i) =>
             '<button class="pestana' + (i === caballoActivo ? " activa" : "") + '" type="button" data-caballo="' + i + '">Caballo ' + (i + 1) +
@@ -2148,6 +2150,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (!jugador) return;
         const escrito = $("codigo_caballo").value.trim();
         if (!escrito) { aviso("aviso_codigo", "Escribe tu código.", "error"); return; }
+        // (23-dic) el canje completo se hace en una sola página, con Gloria de guía
+        location.href = "/canjear_codigo.html#" + encodeURIComponent(escrito); return;
         $("boton_usar_codigo").disabled = true;
         aviso("aviso_codigo", "Revisando tu código…");
         try {

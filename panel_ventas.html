@@ -291,7 +291,7 @@
                 <tbody id="tabla_codigos"><tr><td colspan="7" class="vacio">Cargando códigos…</td></tr></tbody>
             </table>
         </div>
-        <div class="pie">Cada código sirve una sola vez. El jugador lo escribe en Mi Stud, en la casilla "¿Tienes un código?". El vencimiento es para usar el código, no para el caballo.</div>
+        <div class="pie">Cada código sirve una sola vez. Pulsa "Copiar mensaje" y mándaselo: trae el enlace con el código ya puesto. El vencimiento es para usar el código, no para el caballo.</div>
     </div>
 </div>
 
@@ -395,6 +395,7 @@
     const PORCENTAJE_IMPULSADOR = 10;                           // % de comisión del impulsador
     const BASE_COBRADOR = "https://cobrador-pagos-bdg.brisasdegloriaoficial.workers.dev";
     const PAGINA_MI_STUD = "https://www.brisasdegloria.com/tienda_bdg.html#seccion_stud";   // va en el mensaje que se copia
+    const PAGINA_CANJEAR = "https://www.brisasdegloria.com/canjear_codigo.html";
 
     const firebaseConfig = {
         apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o",
@@ -741,9 +742,7 @@
     function mensajeDeCodigo(c) {
         const vence = new Date(c.vence).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
         return "Tu Código de " + nombreClase(c.clase) + " de Brisas de Gloria:\n\n" + c.codigo + "\n\n"
-            + "1. Entra a Mi Stud con tu cuenta del juego: " + PAGINA_MI_STUD + "\n"
-            + "2. Escríbelo en la casilla «¿Tienes un código?».\n"
-            + "3. Arma tu caballo y pulsa CANJEAR.\n\n"
+            + "Entra aquí y Gloria te lleva paso por paso:\n" + PAGINA_CANJEAR + "#" + c.codigo + "\n\n"
             + "Sirve una sola vez y puedes usarlo hasta el " + vence + "."
             + (c.clase === "beca" ? " El caballo de beca corre contigo una temporada larga." : "");
     }

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!--
+  canjear_codigo.html — Proyecto BDG · Brisas de Gloria · 23-dic-2026
+  TODO EN UNA SOLA PÁGINA: Gloria lleva al jugador paso por paso: cuenta, código, raza, color y nombre, y listo.
+  Solo se ve un paso a la vez. Nada se gasta hasta pulsar CANJEAR.
+  Habla con el cobrador: /revisar-codigo, /canjear-codigo, /mi-stud y /guardar-stud. El caballo lo decide el código, nunca la página.
+  Con canjear_codigo.html#BDG-R-... el código llega ya escrito (se borra de la dirección al abrir).
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Canjea tu código · Brisas de Gloria</title>
+<meta name="description" content="Canjea tu Código de Regalo o de Beca y recibe tu caballo en Brisas de Gloria.">
+<link rel="icon" href="/Moneda_BDG.jpg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap');
+:root { --fondo:#17060a; --vino:#2b0d14; --borde:#d4a94a; --amarillo:#ffd955; --crema:#f7ecd6; --verde:#39FF14; --rojo:#ff8a8a; }
+* { box-sizing:border-box; }
+html,body { margin:0; }
+body { min-height:100vh; background:radial-gradient(90% 60% at 50% 0,#4a121f 0,var(--fondo) 70%); color:var(--crema); font:500 16px/1.45 'Montserrat',sans-serif; padding:14px 14px 40px; }
+.hoja { max-width:860px; margin:0 auto; }
+.arriba { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+.arriba a { color:var(--amarillo); text-decoration:none; font-weight:700; }
+h1 { margin:10px 0 14px; text-align:center; color:var(--amarillo); font:800 clamp(24px,5vw,36px) 'Cinzel',serif; }
+.pasos { display:flex; gap:6px; margin:0 0 16px; padding:0; list-style:none; }
+.pasos li { flex:1; text-align:center; font-size:13px; font-weight:700; color:#a98f7c; border-top:6px solid #56303a; padding-top:7px; }
+.pasos b { display:block; font-size:18px; }
+.pasos li.ya { color:var(--verde); border-color:var(--verde); }
+.pasos li.aqui { color:var(--amarillo); border-color:var(--amarillo); }
+.gloria { display:flex; align-items:center; gap:16px; margin-bottom:16px; }
+.gloria img { flex:0 0 auto; width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:center 18%; border:3px solid var(--borde); }
+.nube { position:relative; flex:1; background:var(--crema); color:#2a1008; border-radius:18px; padding:14px 18px; font-size:18px; font-weight:600; }
+.nube::before { content:''; position:absolute; left:-12px; top:50%; margin-top:-10px; border:10px solid transparent; border-right-color:var(--crema); border-left:0; }
+.caja { background:var(--vino); border:2px solid var(--borde); border-radius:18px; padding:20px; }
+.oculto { display:none !important; }
+label { display:block; margin:10px 0 5px; font-weight:700; }
+input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--borde); background:#12050a; color:#fff; font:600 18px 'Montserrat',sans-serif; }
+#codigo { text-align:center; letter-spacing:1px; text-transform:uppercase; }
+.grande { display:block; width:100%; margin-top:18px; padding:17px; border:0; border-radius:12px; background:linear-gradient(180deg,#ffe98f,#d9a93a); color:#2a1008; font:800 20px 'Montserrat',sans-serif; cursor:pointer; text-align:center; text-decoration:none; }
+.grande:disabled { opacity:.5; cursor:default; }
+.chico { background:none; border:0; padding:12px 6px 0; color:var(--amarillo); font:700 15px 'Montserrat',sans-serif; text-decoration:underline; cursor:pointer; }
+.nota { margin:12px 0 0; font-size:14px; }
+.nota a { color:var(--amarillo); }
+.razas { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.raza { position:relative; padding:0; overflow:hidden; border:3px solid #6d4a3a; border-radius:12px; background:#12050a; color:var(--crema); font:700 15px 'Montserrat',sans-serif; cursor:pointer; }
+.raza img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; object-position:35% 55%; }
+.raza span { display:block; padding:9px 4px; }
+.raza.si,.color.si,.chip.si { border-color:var(--verde); box-shadow:0 0 0 2px var(--verde); }
+.raza.si::after { content:'✓'; position:absolute; top:6px; right:6px; width:30px; height:30px; border-radius:50%; background:var(--verde); color:#062; font:800 19px/30px sans-serif; }
+.grupo { margin-top:16px; }
+.grupo b { display:block; margin-bottom:7px; }
+.fila { display:flex; flex-wrap:wrap; gap:9px; }
+.chip,.color { padding:10px 15px; border:2px solid #8d6b3d; border-radius:24px; background:#12050a; color:var(--crema); font:700 15px 'Montserrat',sans-serif; cursor:pointer; }
+.color { display:flex; align-items:center; gap:8px; text-transform:capitalize; }
+.color i { width:24px; height:24px; border-radius:50%; border:1px solid #fff8; }
+.aviso { min-height:0; margin-top:12px; font-size:17px; font-weight:700; text-align:center; }
+.aviso.error { color:var(--rojo); }
+.exito { margin:0 0 8px; text-align:center; color:var(--verde); font:800 clamp(28px,7vw,46px)/1.1 'Montserrat',sans-serif; text-shadow:0 0 18px #39ff1488; }
+.resumen { text-align:center; font-size:19px; font-weight:700; }
+.foto-final { display:block; width:min(330px,100%); margin:14px auto; border-radius:14px; border:3px solid var(--verde); }
+@media (max-width:600px) { .razas { grid-template-columns:repeat(2,1fr); } .gloria img { width:76px; height:76px; } .gloria { gap:14px; } .nube { font-size:16px; padding:12px 14px; } .caja { padding:16px; } .pasos li { font-size:11px; } }
+</style>
+</head>
+<body>
+<div class="hoja">
+    <div class="arriba"><a href="/">← Inicio</a><span id="quien"></span></div>
+    <h1>Canjea tu código</h1>
+    <ol class="pasos" id="pasos"><li><b>1</b>Tu cuenta</li><li><b>2</b>Tu código</li><li><b>3</b>Tu caballo</li><li><b>4</b>Color y nombre</li><li><b>5</b>¡Listo!</li></ol>
+    <div class="gloria"><img src="/Gloria_BrisasDeGloria.jpg" alt="Gloria"><div class="nube" id="nube" aria-live="polite">Un momento…</div></div>
+
+    <div class="caja">
+        <form id="paso1" class="oculto">
+            <label for="correo">Correo</label><input id="correo" type="email" autocomplete="username" required>
+            <label for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" required>
+            <button class="grande" type="submit">ENTRAR</button>
+            <button class="chico" type="button" id="olvide">Olvidé mi clave</button>
+            <p class="nota">¿Todavía no tienes cuenta? <a href="/?jugar=1">Créala gratis en el juego</a> y vuelve a esta página.</p>
+        </form>
+        <form id="paso2" class="oculto">
+            <label for="codigo">Tu código</label><input id="codigo" maxlength="30" autocomplete="off" spellcheck="false" placeholder="BDG-R-XXXX-XXXX-XXXX" required>
+            <button class="grande" type="submit">SEGUIR</button>
+        </form>
+        <div id="paso3" class="oculto">
+            <div class="razas" id="razas"></div>
+            <div id="segmentos"></div>
+            <button class="grande" type="button" id="seguir3">SEGUIR</button>
+            <button class="chico" type="button" data-ir="2">← Volver</button>
+        </div>
+        <div id="paso4" class="oculto">
+            <div class="grupo" style="margin-top:0"><b>Color</b><div class="fila" id="colores"></div></div>
+            <label for="nombre">Nombre de tu caballo (de 3 a 12 letras). Si lo dejas vacío, se lo pones después.</label>
+            <input id="nombre" maxlength="12" autocomplete="off" placeholder="Nombre">
+            <p class="resumen" id="resumen"></p>
+            <button class="grande" type="button" id="canjear">CANJEAR</button>
+            <button class="chico" type="button" id="volver4" data-ir="3">← Volver</button>
+        </div>
+        <div id="paso5" class="oculto">
+            <p class="exito">¡LISTO!<br>YA TIENES TU CABALLO</p>
+            <img class="foto-final" id="foto_final" src="" alt="Tu caballo">
+            <p class="resumen" id="resumen_final"></p>
+            <p class="nota" style="text-align:center">La foto es de muestra. En la pista sale con el color que escogiste.</p>
+            <a class="grande" href="/?jugar=1">JUGAR AHORA</a>
+            <a class="grande" href="/tienda_bdg.html#seccion_stud" style="background:none;border:2px solid var(--borde);color:var(--amarillo)">VER MI STUD</a>
+        </div>
+        <div class="aviso" id="aviso" role="status"></div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // ----- AJUSTES (iguales a los del cobrador y la tienda) -----
+    const COBRADOR = "https://cobrador-pagos-bdg.brisasdegloriaoficial.workers.dev";
+    const OPCIONES = { pista: ["grama", "arena"], distancia: ["cortas", "medianas", "largas"], estilo: ["puntero", "acechador", "fondista", "rematador"], clima: ["seco", "lluvia", "nieve"], horario: ["diurno", "nocturno"] };
+    const NOMBRES = { pista: "Pista", distancia: "Distancias", estilo: "Estilo", clima: "Clima", horario: "Horario" };
+    // cuántas opciones escoge el jugador; si no sale aquí, ya viene incluida
+    const ESCOGE = {
+        cobre: { pista: 1, distancia: 1, estilo: 1, horario: 1 },
+        plata: { pista: 1, distancia: 2, estilo: 1, horario: 1 },
+        oro: { distancia: 2, estilo: 2, clima: 2 },
+        platino: { estilo: 2, clima: 2 },
+        diamante: {}
+    };
+    const RAZAS = [["Americano", "Americano"], ["Árabe", "Arabe"], ["Cuarto de Milla", "Cuarto_de_Milla"], ["Inglés", "Ingles"]];
+    const COLORES = { "castaño": "#5E3418", "alazán": "#9C4A1A", "negro": "#1A1A1A", "tordillo": "#9DA3A8", "blanco": "#EDEBE6" };
+
+    const auth = getAuth(initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }));
+    const $ = (id) => document.getElementById(id);
+    let jugador = null, paso = 0, codigo = null, raza = "", color = "castaño", seg = {}, numero = 0;
+
+    // el código que venga en el enlace se escribe solo y se quita de la dirección
+    if (/^#BDG/i.test(location.hash)) $("codigo").value = decodeURIComponent(location.hash.slice(1)).toUpperCase().slice(0, 30);
+    if (location.hash) history.replaceState(null, "", location.pathname);
+
+    const foto = (r) => "/BDG_Caballo_" + RAZAS.find((x) => x[0] === r)[1] + "_Lateral.jpg";
+    function aviso(t, error) { $("aviso").textContent = t || ""; $("aviso").className = "aviso" + (error ? " error" : ""); }
+    function dice() {
+        return {
+            1: "¡Hola! Soy Gloria. Entra con la misma cuenta con la que juegas: ahí va a quedar tu caballo.",
+            2: "¡Muy bien! Ahora pega aquí tu código y dale a SEGUIR. Tranquilo, todavía no se gasta.",
+            3: codigo ? "¡Tu código trae un caballo de Versatilidad " + codigo.versatilidad + "! " + (Object.keys(ESCOGE[codigo.tipo]).length ? "Toca la raza que quieras y escoge lo que sabe hacer." : "Corre en todo. Solo toca la raza que quieras.") + " El color viene después." : "",
+            4: "Ya casi. Escoge su color y ponle nombre. Revisa bien, porque la raza, el color y el nombre se escogen una sola vez.",
+            5: "¡Felicidades! Entra al juego, toca MI CABALLO y sal a correr con él."
+        }[paso];
+    }
+    function ir(n) {
+        paso = n;
+        for (let i = 1; i <= 5; i++) $("paso" + i).classList.toggle("oculto", i !== n);
+        [...$("pasos").children].forEach((li, i) => { li.className = i + 1 < n || n === 5 ? "ya" : i + 1 === n ? "aqui" : ""; });
+        $("nube").textContent = dice();
+        aviso("");
+        if (n === 3) pintarCaballo();
+        if (n === 4) pintarColor();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    async function pedir(ruta, datos) {
+        let r;
+        try {
+            r = await fetch(COBRADOR + ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ idToken: await jugador.getIdToken() }, datos)) });
+        } catch (e) { throw new Error("Sin conexión. Revisa el internet e intenta de nuevo."); }
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || "No se pudo. Intenta de nuevo.");
+        return d;
+    }
+
+    // ---------- 1. cuenta ----------
+    onAuthStateChanged(auth, (u) => {
+        jugador = u;
+        $("quien").innerHTML = "";
+        if (u) {
+            const b = document.createElement("button");
+            b.className = "chico"; b.style.padding = "0"; b.textContent = "Cambiar de cuenta"; b.onclick = () => signOut(auth);
+            $("quien").append((u.email || "") + "  ", b);
+        }
+        if (!u) { codigo = null; numero = 0; ir(1); } else if (paso < 2) ir(2);
+    });
+    $("paso1").addEventListener("submit", async (ev) => {
+        ev.preventDefault(); aviso("Entrando…");
+        try { await signInWithEmailAndPassword(auth, $("correo").value.trim(), $("clave").value); $("clave").value = ""; }
+        catch (e) {
+            const c = (e && e.code) || "";
+            aviso(/credential|password|user-not/.test(c) ? "Correo o clave incorrectos." : c.includes("too-many") ? "Demasiados intentos. Espera unos minutos." : "No se pudo entrar. Revisa el internet e intenta de nuevo.", true);
+        }
+    });
+    $("olvide").addEventListener("click", async () => {
+        const c = $("correo").value.trim();
+        if (!c) return aviso("Escribe tu correo arriba y vuelve a tocar aquí.", true);
+        try { await sendPasswordResetEmail(auth, c); aviso("Te mandamos un correo para cambiar tu clave."); } catch (e) { aviso("No se pudo enviar. Revisa el correo.", true); }
+    });
+
+    // ---------- 2. código (aquí no se gasta) ----------
+    $("paso2").addEventListener("submit", async (ev) => {
+        ev.preventDefault(); aviso("Revisando tu código…");
+        const b = ev.submitter || $("paso2").querySelector("button"); b.disabled = true;
+        try {
+            const d = await pedir("/revisar-codigo", { codigo: $("codigo").value.trim() });
+            if (!ESCOGE[d.tipo]) throw new Error("Ese código no sirve. Escríbenos y lo revisamos.");
+            codigo = d; raza = ""; seg = {};
+            for (const s in OPCIONES) seg[s] = ESCOGE[d.tipo][s] ? (s === "clima" ? ["seco"] : []) : (s === "clima" && d.tipo !== "diamante" ? ["seco"] : OPCIONES[s].slice());
+            ir(3);
+        } catch (e) { aviso(e.message, true); }
+        b.disabled = false;
+    });
+
+    // ---------- 3. raza y lo que sabe hacer ----------
+    function pintarCaballo() {
+        $("razas").innerHTML = RAZAS.map(([r]) => '<button type="button" class="raza' + (r === raza ? " si" : "") + '" data-raza="' + r + '" aria-pressed="' + (r === raza) + '"><img src="' + foto(r) + '" alt=""><span>' + r + "</span></button>").join("");
+        const e = ESCOGE[codigo.tipo];
+        $("segmentos").innerHTML = Object.keys(e).map((s) => '<div class="grupo"><b>' + NOMBRES[s] + " (escoge " + e[s] + ')</b><div class="fila">' +
+            OPCIONES[s].map((o) => '<button type="button" class="chip' + (seg[s].includes(o) ? " si" : "") + '" data-s="' + s + '" data-o="' + o + '">' + o + "</button>").join("") + "</div></div>").join("");
+    }
+    $("razas").addEventListener("click", (ev) => { const b = ev.target.closest("[data-raza]"); if (b) { raza = b.dataset.raza; aviso(""); pintarCaballo(); } });
+    $("segmentos").addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-s]"); if (!b) return;
+        const s = b.dataset.s, o = b.dataset.o, n = ESCOGE[codigo.tipo][s], fija = s === "clima" ? "seco" : "";
+        let l = seg[s].slice();
+        if (l.includes(o)) { if (o !== fija) l = l.filter((x) => x !== o); }
+        else { l.push(o); while (l.length > n) l.splice(l.findIndex((x) => x !== fija), 1); }
+        if (s === "distancia" && n === 2 && l.length === 2 && !l.includes("medianas")) l = [o, "medianas"];
+        seg[s] = OPCIONES[s].filter((x) => l.includes(x)); aviso(""); pintarCaballo();
+    });
+    $("seguir3").addEventListener("click", () => {
+        if (!raza) return aviso("Toca la raza de tu caballo.", true);
+        for (const s in ESCOGE[codigo.tipo]) if (seg[s].length !== ESCOGE[codigo.tipo][s]) return aviso("En " + NOMBRES[s].toLowerCase() + " escoge " + ESCOGE[codigo.tipo][s] + ".", true);
+        ir(4);
+    });
+
+    // ---------- 4. color, nombre y CANJEAR ----------
+    function pintarColor() {
+        $("colores").innerHTML = Object.entries(COLORES).map(([n, h]) => '<button type="button" class="color' + (n === color ? " si" : "") + '" data-color="' + n + '" aria-pressed="' + (n === color) + '"><i style="background:' + h + '"></i>' + n + "</button>").join("");
+        $("resumen").textContent = "Tu caballo: " + raza + ", color " + color + ".";
+        $("canjear").textContent = numero ? "GUARDAR COLOR Y NOMBRE" : "CANJEAR";
+        $("volver4").classList.toggle("oculto", !!numero);
+    }
+    $("colores").addEventListener("click", (ev) => { const b = ev.target.closest("[data-color]"); if (b) { color = b.dataset.color; pintarColor(); } });
+    $("canjear").addEventListener("click", async () => {
+        const nombre = $("nombre").value.trim().replace(/\s+/g, " ");
+        if (nombre && !/^[\p{L}\p{N} .'-]{3,12}$/u.test(nombre)) return aviso("El nombre lleva de 3 a 12 letras o números.", true);
+        $("canjear").disabled = true; aviso(numero ? "Guardando…" : "Canjeando tu código…");
+        try {
+            if (!numero) {
+                const d = await pedir("/canjear-codigo", { codigo: codigo.codigo, caballo: { raza: raza, segmentos: seg } });
+                numero = Number(String(d.codigo_caballo).replace(/\D/g, ""));
+                codigo.beca_hasta = d.beca_hasta; codigo.caballo = d.codigo_caballo; $("codigo").value = "";
+            }
+            const s = await pedir("/mi-stud", {});
+            await pedir("/guardar-stud", { nombre: s.nombre, colores: s.colores, equipo: s.equipo, pelajes: { [numero]: color }, nombres: nombre ? { [numero]: nombre } : {} });
+            $("foto_final").src = foto(raza);
+            const f = codigo.beca_hasta ? new Date(codigo.beca_hasta).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }) : "";
+            $("resumen_final").textContent = (nombre || codigo.caballo) + " · " + raza + " " + color + " · " + codigo.versatilidad + (f ? " · beca hasta el " + f : "");
+            ir(5);
+        } catch (e) {
+            if (numero) { pintarColor(); $("nube").textContent = "¡El caballo ya es tuyo! Solo falta guardar su color y su nombre."; }
+            aviso(e.message, true);
+        }
+        $("canjear").disabled = false;
+    });
+    document.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => ir(Number(b.dataset.ir))));
+</script>
+</body>
+</html>
