@@ -1319,8 +1319,12 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         { valor: "Americano", nombre: "Americano", estilo: "Acechador", color: "r-azul", foto: "/BDG_Caballo_Americano_Lateral.jpg", encuadre: "35% 55%" },
         { valor: "Árabe", nombre: "Árabe", estilo: "Fondista", color: "r-verde", foto: "/BDG_Caballo_Arabe_Lateral.jpg", encuadre: "35% 55%" },
         { valor: "Cuarto de Milla", nombre: "Cuarto de Milla", estilo: "Puntero", color: "r-naranja", foto: "/BDG_Caballo_Cuarto_de_Milla_Lateral.jpg", encuadre: "35% 55%" },
-        { valor: "Inglés", nombre: "Inglés", estilo: "Rematador", color: "r-violeta", foto: "/BDG_Caballo_Ingles_Lateral.jpg", encuadre: "35% 55%" }
+        { valor: "Inglés", nombre: "Real Británico", estilo: "Rematador", color: "r-violeta", foto: "/BDG_Caballo_Ingles_Lateral.jpg", encuadre: "35% 55%" }
     ];
+
+    // 24-dic-2026: la raza Inglés se muestra como "Real Británico"; por dentro sigue siendo
+    // "Inglés", para que los caballos ya otorgados y el cobrador sigan funcionando igual.
+    const nombreRaza = (v) => (RAZAS_A_LA_VENTA.find((r) => r.valor === v) || { nombre: v }).nombre;
 
     // ---------- CATEGORÍAS Y ARTÍCULOS (precios aprobados; se venden muy pronto) ----------
     const CATEGORIAS = [
@@ -1732,7 +1736,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             '<div class="vt-pot-item">' + vtIcono(p, "oro", 40) + "<div><b>" + p.nombre + "</b><i>" + p.pieza + "</i><small>" + p.texto + "</small></div></div>").join("");
     }
     vtPintarPotencias();
-    const vtRazaPedida = new URLSearchParams(location.search).get("raza");
+    const vtRazaEnlace = new URLSearchParams(location.search).get("raza");
+    const vtRazaPedida = (RAZAS_A_LA_VENTA.find((r) => r.nombre === vtRazaEnlace) || { valor: vtRazaEnlace }).valor;
     if (vtRazaPedida && VT_ORDEN_RAZA.includes(vtRazaPedida)) vtFiltro.raza = vtRazaPedida;
     vtPintarFiltros();
     vtPintar();
@@ -1974,7 +1979,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
         $("stud_caballos").innerHTML = (stud.caballos || []).length ? stud.caballos.map((h) =>
             '<article class="ficha-caballo ms-cuadra"><div class="ms-arco"></div>' + retratoRaza(h.raza) +
-            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + h.raza + " · " + h.versatilidad + "</small></div>" +
+            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + nombreRaza(h.raza) + " · " + h.versatilidad + "</small></div>" +
             '<p class="ms-linea">' + h.estilo + " · " + h.distancia + (h.nombre !== h.codigo ? "<br>" + h.codigo : "") +
                 (h.beca_hasta ? '<br><span class="ms-beca">Beca hasta el ' + fechaLarga(h.beca_hasta) + "</span>" : "") + "</p>" +
             '<details class="ficha-detalle"><summary>Ver ficha</summary>' +
@@ -1985,7 +1990,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                 : '<div class="chips pelajes">' + Object.entries(PELAJES).filter(([n]) => n !== "bayo").map(([n, hex]) =>
                     '<button type="button" class="pelaje' + ((stud.pelajes[h.numero] || h.pelaje) === n ? " si" : "") + '" data-caballo="' + h.numero + '" data-pelaje="' + n + '" title="' + n + '" style="background:' + hex + '"></button>').join("") + "</div>" +
                   '<small class="nombre-pelaje">' + (stud.pelajes[h.numero] || h.pelaje) + (stud.pelajes[h.numero] ? "" : " (por defecto)") + '</small><br><small class="una-vez">Puedes cambiarlo una sola vez. Al guardar, queda para siempre.</small><br>') +
-            "<span>Raza:</span> " + h.raza + "<br><span>Versatilidad:</span> " + h.versatilidad + "<br><span>Pista:</span> " + h.pista +
+            "<span>Raza:</span> " + nombreRaza(h.raza) + "<br><span>Versatilidad:</span> " + h.versatilidad + "<br><span>Pista:</span> " + h.pista +
             "<br><span>Distancias:</span> " + h.distancia + "<br><span>Estilo:</span> " + h.estilo + "<br><span>Clima:</span> " + h.clima +
             "<br><span>Horario:</span> " + h.horario + "</details></article>").join("") +
               '<a class="ms-libre" href="#vitrina"><b>+</b><span>Caballeriza libre<br>Escoge tu próximo caballo en el Marketplace</span></a>'

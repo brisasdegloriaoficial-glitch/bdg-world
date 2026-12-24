@@ -124,7 +124,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
         platino: { estilo: 2, clima: 2 },
         diamante: {}
     };
-    const RAZAS = [["Americano", "Americano"], ["Árabe", "Arabe"], ["Cuarto de Milla", "Cuarto_de_Milla"], ["Inglés", "Ingles"]];
+    const RAZAS = [["Americano", "Americano"], ["Árabe", "Arabe"], ["Cuarto de Milla", "Cuarto_de_Milla"], ["Inglés", "Ingles", "Real Británico"]];   // [lo que recibe el cobrador, su foto, cómo se muestra]
     const COLORES = { "castaño": "#5E3418", "alazán": "#9C4A1A", "negro": "#1A1A1A", "tordillo": "#9DA3A8", "blanco": "#EDEBE6" };
 
     const auth = getAuth(initializeApp({ apiKey: "AIzaSyBBCoP76rSGFDJChiY6zAospJBcYJcpM6o", authDomain: "brisas-de-gloria.firebaseapp.com", projectId: "brisas-de-gloria", messagingSenderId: "81329985500" }));
@@ -135,6 +135,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
     if (/^#BDG/i.test(location.hash)) $("codigo").value = decodeURIComponent(location.hash.slice(1)).toUpperCase().slice(0, 30);
     if (location.hash) history.replaceState(null, "", location.pathname);
 
+    const nombreRaza = (r) => { const x = RAZAS.find((y) => y[0] === r); return (x && x[2]) || r; };
     const foto = (r) => "/BDG_Caballo_" + RAZAS.find((x) => x[0] === r)[1] + "_Lateral.jpg";
     function aviso(t, error) { $("aviso").textContent = t || ""; $("aviso").className = "aviso" + (error ? " error" : ""); }
     function dice() {
@@ -207,7 +208,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
 
     // ---------- 3. raza y lo que sabe hacer ----------
     function pintarCaballo() {
-        $("razas").innerHTML = RAZAS.map(([r]) => '<button type="button" class="raza' + (r === raza ? " si" : "") + '" data-raza="' + r + '" aria-pressed="' + (r === raza) + '"><img src="' + foto(r) + '" alt=""><span>' + r + "</span></button>").join("");
+        $("razas").innerHTML = RAZAS.map(([r]) => '<button type="button" class="raza' + (r === raza ? " si" : "") + '" data-raza="' + r + '" aria-pressed="' + (r === raza) + '"><img src="' + foto(r) + '" alt=""><span>' + nombreRaza(r) + "</span></button>").join("");
         const e = ESCOGE[codigo.tipo];
         $("segmentos").innerHTML = Object.keys(e).map((s) => '<div class="grupo"><b>' + NOMBRES[s] + " (escoge " + e[s] + ')</b><div class="fila">' +
             OPCIONES[s].map((o) => '<button type="button" class="chip' + (seg[s].includes(o) ? " si" : "") + '" data-s="' + s + '" data-o="' + o + '">' + o + "</button>").join("") + "</div></div>").join("");
@@ -231,7 +232,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
     // ---------- 4. color, nombre y CANJEAR ----------
     function pintarColor() {
         $("colores").innerHTML = Object.entries(COLORES).map(([n, h]) => '<button type="button" class="color' + (n === color ? " si" : "") + '" data-color="' + n + '" aria-pressed="' + (n === color) + '"><i style="background:' + h + '"></i>' + n + "</button>").join("");
-        $("resumen").textContent = "Tu caballo: " + raza + ", color " + color + ".";
+        $("resumen").textContent = "Tu caballo: " + nombreRaza(raza) + ", color " + color + ".";
         $("canjear").textContent = numero ? "GUARDAR COLOR Y NOMBRE" : "CANJEAR";
         $("volver4").classList.toggle("oculto", !!numero);
     }
@@ -250,7 +251,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
             await pedir("/guardar-stud", { nombre: s.nombre, colores: s.colores, equipo: s.equipo, pelajes: { [numero]: color }, nombres: nombre ? { [numero]: nombre } : {} });
             $("foto_final").src = foto(raza);
             const f = codigo.beca_hasta ? new Date(codigo.beca_hasta).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }) : "";
-            $("resumen_final").textContent = (nombre || codigo.caballo) + " · " + raza + " " + color + " · " + codigo.versatilidad + (f ? " · beca hasta el " + f : "");
+            $("resumen_final").textContent = (nombre || codigo.caballo) + " · " + nombreRaza(raza) + " " + color + " · " + codigo.versatilidad + (f ? " · beca hasta el " + f : "");
             ir(5);
         } catch (e) {
             if (numero) { pintarColor(); $("nube").textContent = "¡El caballo ya es tuyo! Solo falta guardar su color y su nombre."; }
