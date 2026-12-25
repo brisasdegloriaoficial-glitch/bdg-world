@@ -13,11 +13,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brisas de Gloria</title>
     <script defer src="/_vercel/insights/script.js"></script>
-    <meta name="description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de nivel y compite por grandes premios. Beta abierta en web, Android y PC.">
+    <meta name="description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de liga y compite por grandes premios. Beta abierta en web, Android y PC.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Brisas de Gloria">
     <meta property="og:title" content="Brisas de Gloria">
-    <meta property="og:description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de nivel y compite por grandes premios. Beta abierta en web, Android y PC.">
+    <meta property="og:description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de liga y compite por grandes premios. Beta abierta en web, Android y PC.">
     <meta property="og:image" content="https://bdg-world.vercel.app/Hero_Poster.jpg">
     <meta property="og:url" content="https://bdg-world.vercel.app/">
     <meta name="twitter:card" content="summary_large_image">
@@ -398,10 +398,16 @@
         #overlay-tutorial .controles-tres + .nota-limite { margin-bottom:8px; max-width:none; }
         @media (max-width:900px) { .controles-tres { grid-template-columns:1fr; } }
         @media (pointer:coarse) { .solo-computadora { display:none; } }
-        .v2-patrocinio { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:22px; padding:14px; text-align:left; }
-        .v2-patrocinio img { width:100%; aspect-ratio:2/1; object-fit:cover; border-radius:12px; border:2px solid var(--v2-dorado); display:block; }
-        .v2-patrocinio h3 { margin:0 0 8px; font-size:22px; color:var(--v2-dorado-claro); }
-        .v2-patrocinio p { margin:0 0 16px; font-size:16px; color:var(--v2-suave); }
+        /* 25-dic: tres fotos (curva grande; partida y llegada debajo), cada una con su explicación */
+        .v2-patrocinio { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding:16px; text-align:left; }
+        .v2-patrocinio figure { margin:0; }
+        .v2-patrocinio .v2-pat-grande, .v2-patrocinio .v2-pat-cierre { grid-column:1 / -1; }
+        .v2-patrocinio img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:12px; border:2px solid var(--v2-dorado); display:block; }
+        .v2-patrocinio .v2-pat-grande img { aspect-ratio:2/1; }
+        .v2-patrocinio h3 { margin:12px 0 6px; font-size:19px; color:var(--v2-dorado-claro); }
+        .v2-patrocinio p { margin:0; font-size:16px; color:var(--v2-suave); }
+        .v2-patrocinio .v2-pat-cierre { text-align:center; padding-top:4px; }
+        .v2-patrocinio .v2-pat-cierre p { margin:0 0 14px; }
         @media (max-width:760px) { .v2-patrocinio { grid-template-columns:1fr; text-align:center; } }
         .v2-portada-pie { position:absolute; right:3%; bottom:30px; z-index:5; display:flex; gap:8px; align-items:center; font-family:'Montserrat',sans-serif; }
         .v2-referido { position:relative; }
@@ -865,14 +871,33 @@
         </div>
     </section>
 
-    <!-- Patrocinadores (23-dic-2026) -->
+    <!-- Patrocinadores (25-dic-2026) -->
     <section id="patrocinadores" class="v2-seccion">
         <h2 class="v2-titulo">PATROCINADORES</h2>
         <div class="v2-tarjeta v2-patrocinio">
-            <img src="/Patrocinadores_Llegada.jpg" alt="Vallas publicitarias en la llegada del hipódromo de Brisas de Gloria" loading="lazy">
-            <div>
-                <h3>Tu marca en la pista</h3>
-                <p>Vallas en las curvas, en la gatera y en la llegada. Se ven en cada carrera y en la foto de llegada.</p>
+            <figure class="v2-pat-grande">
+                <img src="/Patrocinadores_Curva.jpg" alt="Caballos doblando la curva junto a las vallas publicitarias de Brisas de Gloria" width="1200" height="600" loading="lazy">
+                <figcaption>
+                    <h3>LAS CURVAS: TU MARCA EN LA PISTA</h3>
+                    <p>Tu valla va en las curvas por donde pasan los caballos, y el jugador la ve mientras corre. Las marcas cambian de puesto en cada carrera.</p>
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="/Patrocinadores_Partida.jpg" alt="Caballos saliendo de la partida con el letrero grande encima" width="1200" height="800" loading="lazy">
+                <figcaption>
+                    <h3>LA PARTIDA: EL LETRERO GRANDE</h3>
+                    <p>Todo este espacio es para una sola marca. El letrero va encima de los caballos cuando salen.</p>
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="/Patrocinadores_Llegada.jpg" alt="Caballos cruzando la meta frente al medallón de la llegada" width="1200" height="800" loading="lazy">
+                <figcaption>
+                    <h3>LA LLEGADA: EL MEDALLÓN COMPLETO</h3>
+                    <p>Todo este espacio es para una sola marca. Tu logo reemplaza el medallón del centro, y tu marca va también en los cuadros de abajo. Es lo que se ve cuando los caballos cruzan la meta y en la foto de llegada.</p>
+                </figcaption>
+            </figure>
+            <div class="v2-pat-cierre">
+                <p>Envíanos tu logo y, si quieres, nosotros mismos te hacemos el arte, sin costo adicional.</p>
                 <a class="boton-dorado" href="mailto:brisasdegloriaoficial@gmail.com?subject=Patrocinio%20en%20Brisas%20de%20Gloria">QUIERO PATROCINAR</a>
             </div>
         </div>
