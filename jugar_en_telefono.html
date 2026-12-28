@@ -73,6 +73,12 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
   G.getProgramParameter=function(p,q){return q===35718&&p?sueltos(this,p).length:param.call(this,p,q);};
   G.getActiveUniform=function(p,i){var f=fichas.get(p);return activo.call(this,p,f?f[i]:i);};
 })();
+// Sonido (27-dic-2026): el motor pide una reserva de sonido muy corta (46 milésimas) y, si el
+// aparato va cargado, la música se corta. Con una reserva más larga suena seguida.
+(function(){
+  var P=(window.BaseAudioContext||window.AudioContext||window.webkitAudioContext||{}).prototype,crea=P&&P.createScriptProcessor;
+  if(crea)P.createScriptProcessor=function(n,e,s){return crea.call(this,Math.max(n||0,8192),e,s);};
+})();
 </script>
 <script src="BrisasDeGloria.js"></script>
 <script>
