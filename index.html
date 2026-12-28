@@ -1136,21 +1136,27 @@
     <div id="v2-aviso-telefono" class="v2-modal" onclick="if(event.target===this) cerrarAvisoTelefono()">
         <div class="v2-modal-caja" role="dialog" aria-label="Jugar en el teléfono">
             <div id="v2-telefono-android" hidden>
-                <h3>¡Juega gratis en tu Android!</h3>
-                <p>En el teléfono, Brisas de Gloria se juega con su aplicación. Es gratis y pesa unos 85 MB.</p>
-                <p>1. Descarga la aplicación.<br>2. Ábrela cuando termine la descarga.<br>3. Crea tu cuenta y corre.</p>
-                <p class="v2-modal-nota">Android puede mostrarte un aviso, porque todavía no estamos en las tiendas oficiales. Sigue sus indicaciones y descarga siempre desde brisasdegloria.com.</p>
+                <h3>¡Juega gratis en tu teléfono!</h3>
+                <p>Juega aquí mismo, sin instalar nada. La primera vez carga unos 66 MB: mejor con Wi-Fi.</p>
                 <div class="v2-modal-botones">
-                    <a class="v2-ver" href="/BrisasDeGloria.apk" onclick="try{gtag('event','descarga_android',{origen:'jugar_gratis'})}catch(e){}">DESCARGAR PARA ANDROID</a>
+                    <a class="v2-ver" href="/jugar_en_telefono.html" onclick="try{gtag('event','jugar_aqui_telefono',{sistema:'android'})}catch(e){}">JUGAR AQUÍ MISMO</a>
+                </div>
+                <p style="margin-top:18px">También puedes descargar la aplicación, con el juego completo. Pesa unos 85 MB.</p>
+                <p class="v2-modal-nota">Android puede mostrarte un aviso al instalarla, porque todavía no estamos en las tiendas oficiales. Descárgala siempre desde brisasdegloria.com.</p>
+                <div class="v2-modal-botones">
+                    <a class="v2-ref-video" style="text-decoration:none" href="/BrisasDeGloria.apk" onclick="try{gtag('event','descarga_android',{origen:'jugar_gratis'})}catch(e){}">DESCARGAR PARA ANDROID</a>
                     <button type="button" class="v2-ref-video" onclick="cerrarAvisoTelefono()">Volver a la página</button>
                 </div>
             </div>
             <div id="v2-telefono-iphone" hidden>
-                <h3>¡Juega gratis en tu computadora!</h3>
-                <p>Por ahora, Brisas de Gloria se juega en computadora y en teléfonos Android.</p>
-                <p>Entra desde tu computadora a <b>www.brisasdegloria.com</b> y toca JUGAR GRATIS.</p>
+                <h3>¡Juega gratis en tu teléfono!</h3>
+                <p>Juega aquí mismo, sin instalar nada. La primera vez carga unos 66 MB: mejor con Wi-Fi.</p>
                 <div class="v2-modal-botones">
-                    <button type="button" class="v2-ver" style="border:none;font-family:inherit;cursor:pointer" onclick="copiarTexto(ENLACE_JUEGO, 'v2-copiar-enlace', 'ENLACE COPIADO', 'COPIAR ENLACE')"><span id="v2-copiar-enlace">COPIAR ENLACE</span></button>
+                    <a class="v2-ver" href="/jugar_en_telefono.html" onclick="try{gtag('event','jugar_aqui_telefono',{sistema:'iphone'})}catch(e){}">JUGAR AQUÍ MISMO</a>
+                </div>
+                <p style="margin-top:18px">En la computadora se ve más grande: entra a <b>www.brisasdegloria.com</b> y toca JUGAR GRATIS.</p>
+                <div class="v2-modal-botones">
+                    <button type="button" class="v2-ref-video" onclick="copiarTexto(ENLACE_JUEGO, 'v2-copiar-enlace', 'ENLACE COPIADO', 'COPIAR ENLACE')"><span id="v2-copiar-enlace">COPIAR ENLACE</span></button>
                     <button type="button" class="v2-ref-video" onclick="cerrarAvisoTelefono()">Volver a la página</button>
                 </div>
             </div>
