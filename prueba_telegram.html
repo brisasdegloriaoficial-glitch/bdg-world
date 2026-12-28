@@ -74,7 +74,8 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
   G.getActiveUniform=function(p,i){var f=fichas.get(p);return activo.call(this,p,f?f[i]:i);};
 })();
 // El servidor gratis se duerme: se despierta desde ya, mientras carga, para que el avance llegue a tiempo.
-try{fetch('https://bdg-todosvstodos.onrender.com/',{mode:'no-cors'}).catch(function(){});}catch(e){}
+(function(){function toca(){if(!document.hidden)try{fetch('https://bdg-todosvstodos.onrender.com/',{mode:'no-cors'}).catch(function(){});}catch(e){}}
+  toca();setInterval(toca,600000);})(); // cada 10 minutos, para que no se duerma mientras juegan
 // Sonido (28-dic-2026): el juego y la música van por el mismo carril. Si un cuadro tarda, el sistema
 // viejo del navegador repite el último pedacito y la música se oye pegada. Aquí se lleva una fila de
 // música adelantada que suena aparte: aguanta el doble y, si se llegara a vaciar, baja suave sin repetir.
