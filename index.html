@@ -12,15 +12,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brisas de Gloria</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="192x192" href="/Icono_Google_BDG.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="canonical" href="https://www.brisasdegloria.com/">
     <script defer src="/_vercel/insights/script.js"></script>
     <meta name="description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de liga y compite por grandes premios. Beta abierta en web, Android y PC.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Brisas de Gloria">
     <meta property="og:title" content="Brisas de Gloria">
     <meta property="og:description" content="Videojuego 3D donde tu habilidad gana. Juega gratis, sube de liga y compite por grandes premios. Beta abierta en web, Android y PC.">
-    <meta property="og:image" content="https://bdg-world.vercel.app/Hero_Poster.jpg">
-    <meta property="og:url" content="https://bdg-world.vercel.app/">
+    <meta property="og:image" content="https://www.brisasdegloria.com/Hero_Poster.jpg">
+    <meta property="og:url" content="https://www.brisasdegloria.com/">
     <meta name="twitter:card" content="summary_large_image">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600&display=swap');
@@ -766,7 +769,27 @@
         }
         // La música solo comienza cuando el visitante pulsa su botón: nunca por un toque accidental.
 
+        // 27-dic-2026 - EN EL TELEFONO la version web se queda congelada mientras carga.
+        // Android: JUGAR GRATIS lleva a la aplicacion. iPhone y iPad: aviso para jugar en
+        // Android o en computadora. Para probar la web en un telefono: /?web=1
+        function tipoDeTelefono() {
+            try { if (new URLSearchParams(location.search).get('web') === '1') { return ''; } } catch (e) {}
+            var ua = navigator.userAgent || '';
+            if (/Android/i.test(ua)) { return 'android'; }
+            if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) { return 'iphone'; }
+            return '';
+        }
+        function abrirAvisoTelefono(tipo) {
+            document.getElementById('v2-telefono-android').hidden = tipo !== 'android';
+            document.getElementById('v2-telefono-iphone').hidden = tipo !== 'iphone';
+            document.getElementById('v2-aviso-telefono').classList.add('abierto');
+            try { gtag('event', 'jugar_desde_telefono', { sistema: tipo }); } catch (e) {}
+        }
+        function cerrarAvisoTelefono() { document.getElementById('v2-aviso-telefono').classList.remove('abierto'); }
+
         function mostrarJuego() {
+            var telefono = tipoDeTelefono();
+            if (telefono) { abrirAvisoTelefono(telefono); return; }
             pausarMusica();
             var contenedor = document.getElementById('contenedor-juego');
             var iframe = document.getElementById('iframe-juego');
@@ -809,7 +832,7 @@
 
         // COMPARTIR: en el telefono abre el menu de compartir (WhatsApp, Telegram...);
         // donde no existe ese menu, copia el enlace del juego.
-        var ENLACE_JUEGO = 'https://bdg-world.vercel.app/';
+        var ENLACE_JUEGO = 'https://www.brisasdegloria.com/';
         function avisarEnBoton(idTexto, mensaje, original) {
             var t = document.getElementById(idTexto);
             t.textContent = mensaje;
@@ -1101,15 +1124,40 @@
             <h3>¡Gracias por descargar Brisas de Gloria!</h3>
             <p>Brisas de Gloria todavía no está en las tiendas oficiales, por eso tu teléfono o tu computadora pueden mostrarte un aviso de seguridad. Es lo normal con las aplicaciones nuevas.</p>
             <p class="v2-modal-nota">Sigue las indicaciones de Google, Android y Windows, y descarga Brisas de Gloria solo desde brisasdegloria.com o nuestros canales oficiales.</p>
-            <p>¿Prefieres no instalar nada? Juega gratis ahora mismo en el navegador.</p>
+            <p class="v2-solo-computadora">¿Prefieres no instalar nada? Juega gratis ahora mismo en el navegador.</p>
             <div class="v2-modal-botones">
                 <a id="v2-aviso-seguir" class="v2-ver" href="#">CONTINUAR CON LA DESCARGA</a>
-                <button type="button" class="v2-ref-video" onclick="cerrarAvisoDescarga();mostrarJuego()">JUGAR EN EL NAVEGADOR</button>
+                <button type="button" class="v2-ref-video v2-solo-computadora" onclick="cerrarAvisoDescarga();mostrarJuego()">JUGAR EN EL NAVEGADOR</button>
                 <button type="button" class="v2-ref-video" onclick="cerrarAvisoDescarga()">Cancelar</button>
             </div>
         </div>
     </div>
+    <!-- JUGAR GRATIS desde el teléfono (27-dic-2026) -->
+    <div id="v2-aviso-telefono" class="v2-modal" onclick="if(event.target===this) cerrarAvisoTelefono()">
+        <div class="v2-modal-caja" role="dialog" aria-label="Jugar en el teléfono">
+            <div id="v2-telefono-android" hidden>
+                <h3>¡Juega gratis en tu Android!</h3>
+                <p>En el teléfono, Brisas de Gloria se juega con su aplicación. Es gratis y pesa unos 85 MB.</p>
+                <p>1. Descarga la aplicación.<br>2. Ábrela cuando termine la descarga.<br>3. Crea tu cuenta y corre.</p>
+                <p class="v2-modal-nota">Android puede mostrarte un aviso, porque todavía no estamos en las tiendas oficiales. Sigue sus indicaciones y descarga siempre desde brisasdegloria.com.</p>
+                <div class="v2-modal-botones">
+                    <a class="v2-ver" href="/BrisasDeGloria.apk" onclick="try{gtag('event','descarga_android',{origen:'jugar_gratis'})}catch(e){}">DESCARGAR PARA ANDROID</a>
+                    <button type="button" class="v2-ref-video" onclick="cerrarAvisoTelefono()">Volver a la página</button>
+                </div>
+            </div>
+            <div id="v2-telefono-iphone" hidden>
+                <h3>¡Juega gratis en tu computadora!</h3>
+                <p>Por ahora, Brisas de Gloria se juega en computadora y en teléfonos Android.</p>
+                <p>Entra desde tu computadora a <b>www.brisasdegloria.com</b> y toca JUGAR GRATIS.</p>
+                <div class="v2-modal-botones">
+                    <button type="button" class="v2-ver" style="border:none;font-family:inherit;cursor:pointer" onclick="copiarTexto(ENLACE_JUEGO, 'v2-copiar-enlace', 'ENLACE COPIADO', 'COPIAR ENLACE')"><span id="v2-copiar-enlace">COPIAR ENLACE</span></button>
+                    <button type="button" class="v2-ref-video" onclick="cerrarAvisoTelefono()">Volver a la página</button>
+                </div>
+            </div>
+        </div>
+    </div>
 <script>
+    if (tipoDeTelefono()) { document.querySelectorAll('.v2-solo-computadora').forEach(function (e) { e.style.display = 'none'; }); }
     function avisoDescarga(enlace) {
         document.getElementById('v2-aviso-seguir').href = enlace.href;
         document.getElementById('v2-aviso-descarga').classList.add('abierto');
