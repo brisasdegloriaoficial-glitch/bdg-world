@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Brisas de Gloria</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d060b">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J8PNZQ5K3D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J8PNZQ5K3D');</script>
+<script>if(/tgWebApp/.test(location.hash))document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>')</script>
+<style>
+html,body{margin:0;height:100%;background:#1d060b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#ffe9a8}
+#canvas{display:block;margin:0;outline:none;color:#fff;touch-action:none}
+.capa{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-sizing:border-box;padding:16px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;background:#1d060b url(/Hero_Poster.jpg) 30% 0/cover no-repeat}
+.capa::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,6,11,.15) 0%,rgba(29,6,11,.55) 45%,#1d060b 92%)}
+.capa>*{position:relative}
+.capa[hidden],.v[hidden]{display:none!important}
+h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spacing:1px;font-size:clamp(24px,7vw,40px);line-height:1.1;color:#f0c868;text-shadow:0 2px 6px #000}
+#paso{margin:0 0 12px;font-size:16px;min-height:1.3em;text-shadow:0 1px 4px #000}
+.barra{width:min(420px,84vw);height:14px;border-radius:9px;border:2px solid #d4af37;background:#160809;overflow:hidden}
+#lleno{height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .35s linear;background:linear-gradient(180deg,#fff1b8,#d4af37 45%,#8a5a18)}
+.vivo{position:relative;width:min(420px,84vw);height:4px;margin-top:9px;overflow:hidden;border-radius:3px;background:rgba(212,175,55,.18)}
+.vivo i{position:absolute;inset:0;width:30%;border-radius:3px;background:#ffd84a;will-change:transform;animation:va 1.5s linear infinite}
+@keyframes va{from{transform:translateX(-110%)}to{transform:translateX(440%)}}
+.nota{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.4;color:#ead9b0;text-shadow:0 1px 4px #000}
+.boton{appearance:none;border:2px solid #ffe9a8;border-radius:40px;padding:15px 46px;font:800 21px Cinzel,Georgia,serif;color:#2b0a10;background:linear-gradient(180deg,#f8dc94,#c89632);box-shadow:0 0 22px rgba(255,216,74,.45);text-decoration:none;display:inline-block}
+.salir{display:inline-block;margin-top:14px;padding:9px 18px;font-size:14px;color:#ffe9a8;border:1px solid rgba(212,175,55,.6);border-radius:20px;text-decoration:none;background:rgba(29,6,11,.6)}
+#gira{z-index:9;justify-content:center;background:#1d060b}
+#gira svg{width:96px;height:96px;will-change:transform;animation:gi 2.4s ease-in-out infinite}
+@keyframes gi{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media (orientation:landscape){.capa{padding-bottom:16px}h1{font-size:30px;margin-bottom:6px}.nota{margin-top:8px}.salir{margin-top:9px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+
+<div class="capa" id="carga">
+  <h1>BRISAS DE GLORIA</h1>
+  <div class="v" id="cargando">
+    <p id="paso"></p>
+    <div class="barra" role="progressbar" aria-label="Carga del juego"><div id="lleno"></div></div>
+    <div class="vivo"><i></i></div>
+    <p class="nota" id="nota"></p>
+  </div>
+  <div class="v" id="listo" hidden><button class="boton" id="empezar" type="button"></button></div>
+  <div class="v" id="fallo" hidden><p class="nota" id="fallo-texto" style="margin-bottom:14px"></p></div>
+</div>
+
+<div class="capa" id="gira" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#ffd84a" stroke-width="1.4" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.8h2"/></svg>
+  <p id="gira-texto" style="font-size:18px"></p>
+</div>
+
+<script>
+// La pantalla se dibuja con nitidez media: se ve bien y no fuerza al teléfono.
+(function(){var real=window.devicePixelRatio||1,tope=1.5;try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(real,tope);}});}catch(e){}})();
+// El motor le pregunta a la tarjeta gráfica por cada dato de cada efecto, uno por uno,
+// casi medio millón de veces al abrir. Los datos que van en bloque no hacen falta: se saltan.
+(function(){
+  if(!window.WebGL2RenderingContext)return;
+  var G=WebGL2RenderingContext.prototype,param=G.getProgramParameter,activo=G.getActiveUniform,enlaza=G.linkProgram,fichas=new WeakMap();
+  G.linkProgram=function(p){fichas.delete(p);return enlaza.call(this,p);};
+  function sueltos(gl,p){
+    var f=fichas.get(p);
+    if(!f){var n=param.call(gl,p,35718)||0,todos=[],i;for(i=0;i<n;i++)todos.push(i);
+      f=todos;try{var b=n&&gl.getActiveUniforms(p,todos,gl.UNIFORM_BLOCK_INDEX);if(b)f=todos.filter(function(i){return b[i]===-1;});}catch(e){}
+      fichas.set(p,f);}
+    return f;
+  }
+  G.getProgramParameter=function(p,q){return q===35718&&p?sueltos(this,p).length:param.call(this,p,q);};
+  G.getActiveUniform=function(p,i){var f=fichas.get(p);return activo.call(this,p,f?f[i]:i);};
+})();
+// Sonido (27-dic-2026): el motor pide una reserva de sonido muy corta (46 milésimas) y, si el
+// aparato va cargado, la música se corta. Con una reserva más larga suena seguida.
+(function(){
+  var P=(window.BaseAudioContext||window.AudioContext||window.webkitAudioContext||{}).prototype,crea=P&&P.createScriptProcessor;
+  if(crea)P.createScriptProcessor=function(n,e,s){return crea.call(this,Math.max(n||0,8192),e,s);};
+})();
+</script>
+<script src="BrisasDeGloria.js"></script>
+<script>
+(function(){
+  var ES=/^es/i.test(navigator.language||'es');
+  var T=ES?{baja:'Descargando el juego',abre:'Abriendo el juego…',carga:'Preparando la pista',arma:'Sacando los caballos a la pista…',nota:'La primera vez tarda un poco. Deja esta pantalla abierta.',empezar:'EMPEZAR',gira:'Gira tu teléfono para correr. Si no gira, activa el giro automático.',falla:'Este teléfono no pudo abrir el juego en el navegador. Prueba en otro teléfono o en la computadora.',fallaI:'Este teléfono no pudo abrir el juego en el navegador. Prueba en otro teléfono o en la computadora.'}
+    :{baja:'Downloading the game',abre:'Opening the game…',carga:'Preparing the track',arma:'Bringing the horses to the track…',nota:'The first time takes a while. Keep this screen open.',empezar:'START',gira:'Turn your phone sideways to ride. If it does not turn, switch on auto-rotate.',falla:'This phone could not open the game in the browser. Try another phone or a computer.',fallaI:'This phone could not open the game in the browser. Try another phone or a computer.'};
+  // Dentro de Telegram: pantalla completa, sin que un gesto hacia abajo cierre el juego.
+  var TG=window.Telegram&&window.Telegram.WebApp; if(!TG||!TG.initData)TG=null;
+  function tg(v,f){try{if(TG&&TG.isVersionAtLeast(v))f();}catch(e){}}
+  tg('6.0',function(){TG.ready();TG.expand();});
+  tg('6.1',function(){TG.setHeaderColor('#1d060b');TG.setBackgroundColor('#1d060b');});
+  tg('6.2',function(){TG.enableClosingConfirmation();});
+  tg('7.7',function(){TG.disableVerticalSwipes();});
+  var $=function(i){return document.getElementById(i);};
+  var t0=performance.now(),empezado=false,yaListo=false,yaFallo=false,ultimo=0;
+  $('empezar').textContent=T.empezar;$('gira-texto').textContent=T.gira;$('nota').textContent=T.nota;
+  function cuenta(n,d){try{gtag('event',n,d||{});}catch(e){}}
+  function barra(p){ultimo=Math.max(ultimo,p);$('lleno').style.transform='scaleX('+ultimo/100+')';}
+  function paso(t){$('paso').textContent=t;}
+  function falla(m){
+    if(empezado||yaFallo)return;yaFallo=true;console.error('[BDG-Telefono] '+m);
+    var iphone=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+    $('fallo-texto').textContent=iphone?T.fallaI:T.falla;
+    $('cargando').hidden=true;$('listo').hidden=true;$('fallo').hidden=false;cuenta('telegram_fallo',{motivo:String(m).slice(0,90)});
+  }
+  // El juego avisa por aquí en qué va.
+  window.bdgAvance=function(fase,n){
+    if(fase==='cargando'){paso(T.carga+' '+n+' %');barra(62+n*0.28);}
+    else if(fase==='armando'){paso(T.arma);barra(94);}
+    else if(fase==='error'){falla('no cargo la pista');}
+    else if(fase==='listo'&&!yaListo&&!yaFallo){yaListo=true;barra(100);$('cargando').hidden=true;$('listo').hidden=false;
+      var s=Math.round((performance.now()-t0)/1000);console.log('[BDG-Telefono] listo en '+s+' s');cuenta('telegram_listo',{segundos:s});}
+  };
+  window.addEventListener('error',function(e){if(e.message)falla(e.message);});
+  window.addEventListener('unhandledrejection',function(e){var m=String(e.reason&&e.reason.message||e.reason);if(/memory|wasm|unreachable/i.test(m))falla(m);});
+  function revisaGiro(){if(empezado&&window.matchMedia('(orientation: landscape)').matches)tg('8.0',function(){TG.lockOrientation();});$('gira').hidden=!(empezado&&window.matchMedia('(orientation: portrait)').matches);}
+  window.addEventListener('resize',revisaGiro);
+  $('empezar').addEventListener('click',function(){
+    empezado=true;cuenta('telegram_empezar');
+    var d=document.documentElement,pide=d.requestFullscreen||d.webkitRequestFullscreen,p;
+    if(TG)tg('8.0',function(){TG.requestFullscreen();});
+    else try{p=pide&&pide.call(d,{navigationUI:'hide'});}catch(e){}
+    Promise.resolve(p).catch(function(){}).then(function(){try{return screen.orientation.lock('landscape');}catch(e){}}).catch(function(){}).then(function(){setTimeout(revisaGiro,500);});
+    $('carga').hidden=true;$('canvas').focus();
+  });
+  paso(T.baja);
+  if(!window.Engine||!Engine.isWebGLAvailable(2)){falla('sin WebGL 2');return;}
+  new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:'prueba_telegram.pck',experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
+    fileSizes:{'prueba_telegram.pck':51062192,'BrisasDeGloria.wasm':13790961},
+    onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
+  }).startGame().catch(function(e){falla(e&&e.message||e);});
+})();
+</script>
+</body>
+</html>
