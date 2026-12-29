@@ -181,7 +181,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
     if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc')&&!(movil&&gl.getExtension('WEBGL_compressed_texture_etc')))PAQUETE='prueba_telegram_pc.pck';
     var suelta=gl&&gl.getExtension('WEBGL_lose_context');if(suelta)suelta.loseContext();}catch(e){}
   new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:PAQUETE,experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
-    fileSizes:{'prueba_telegram.pck':59988192,'prueba_telegram_pc.pck':56414400,'BrisasDeGloria.wasm':13790961},
+    fileSizes:{'prueba_telegram.pck':59997888,'prueba_telegram_pc.pck':56424096,'BrisasDeGloria.wasm':13790961},
     onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
   }).startGame().catch(function(e){falla(e&&e.message||e);});
 })();
