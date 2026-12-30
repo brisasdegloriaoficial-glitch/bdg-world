@@ -425,6 +425,12 @@
         .v2-modal-caja h3 { font-family:'Cinzel',serif; color:var(--v2-encabezado-color); margin:0 0 12px; font-size:20px; }
         .v2-modal-caja p { font-size:14px; line-height:1.5; margin:0 0 10px; }
         .v2-modal-nota { color:var(--v2-dorado-claro); }
+        .v2-codigo-invitado { border:1px dashed var(--v2-dorado); border-radius:12px; padding:10px 14px; margin:0 0 12px; text-align:center; background:#1a0509; }
+        .v2-codigo-invitado[hidden] { display:none; }
+        .v2-codigo-invitado span, .v2-codigo-invitado small { display:block; font-size:12px; line-height:1.4; }
+        .v2-codigo-fila { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin:6px 0; }
+        .v2-codigo-texto { font-size:20px; color:#ffd955; user-select:all; word-break:break-all; }
+        .v2-codigo-copiar { background:#d4af37; color:#3a0a14; border:0; border-radius:10px; padding:7px 14px; font-weight:700; font-size:12px; cursor:pointer; }
         .v2-modal-botones { display:flex; gap:10px; align-items:center; justify-content:center; margin-top:14px; flex-wrap:wrap; }
         .v2-modal-botones .v2-ver { margin:0; text-decoration:none; padding:8px 20px; }
         /* Cómo jugar: que no se corte el texto en pantallas angostas */
@@ -1124,6 +1130,12 @@
             <h3>¡Gracias por descargar Brisas de Gloria!</h3>
             <p>Brisas de Gloria todavía no está en las tiendas oficiales, por eso tu teléfono o tu computadora pueden mostrarte un aviso de seguridad. Es lo normal con las aplicaciones nuevas.</p>
             <p class="v2-modal-nota">Sigue las indicaciones de Google, Android y Windows, y descarga Brisas de Gloria solo desde brisasdegloria.com o nuestros canales oficiales.</p>
+            <!-- 30-dic (z52): codigo de quien lo invito. Solo sale si la persona llego por un enlace ?ref= -->
+            <div class="v2-codigo-invitado" hidden>
+                <span>Your invitation code &middot; Tu código de invitación</span>
+                <div class="v2-codigo-fila"><b class="v2-codigo-texto"></b><button type="button" class="v2-codigo-copiar" onclick="copiarCodigoInvitado(this)">COPY &middot; COPIAR</button></div>
+                <small>Type it when you create your account in the game.<br>Escríbelo al crear tu cuenta en el juego.</small>
+            </div>
             <p class="v2-solo-computadora">¿Prefieres no instalar nada? Juega gratis ahora mismo en el navegador.</p>
             <div class="v2-modal-botones">
                 <a id="v2-aviso-seguir" class="v2-ver" href="#">CONTINUAR CON LA DESCARGA</a>
@@ -1143,6 +1155,12 @@
                 </div>
                 <p style="margin-top:18px">También puedes descargar la aplicación, con el juego completo. Pesa unos 95 MB.</p>
                 <p class="v2-modal-nota">Android puede mostrarte un aviso al instalarla, porque todavía no estamos en las tiendas oficiales. Descárgala siempre desde brisasdegloria.com.</p>
+                <!-- 30-dic (z52): codigo de quien lo invito. Solo sale si la persona llego por un enlace ?ref= -->
+                <div class="v2-codigo-invitado" hidden>
+                    <span>Your invitation code &middot; Tu código de invitación</span>
+                    <div class="v2-codigo-fila"><b class="v2-codigo-texto"></b><button type="button" class="v2-codigo-copiar" onclick="copiarCodigoInvitado(this)">COPY &middot; COPIAR</button></div>
+                    <small>Type it when you create your account in the game.<br>Escríbelo al crear tu cuenta en el juego.</small>
+                </div>
                 <div class="v2-modal-botones">
                     <a class="v2-ref-video" style="text-decoration:none" href="/BrisasDeGloria.apk?v=30dic" download="BrisasDeGloria_30dic.apk" onclick="try{gtag('event','descarga_android',{origen:'jugar_gratis'})}catch(e){}">DESCARGAR PARA ANDROID</a>
                     <button type="button" class="v2-ref-video" onclick="cerrarAvisoTelefono()">Volver a la página</button>
@@ -1164,7 +1182,23 @@
     </div>
 <script>
     if (tipoDeTelefono()) { document.querySelectorAll('.v2-solo-computadora').forEach(function (e) { e.style.display = 'none'; }); }
+    // 30-dic (z52): muestra el codigo de invitacion en los avisos de descarga
+    function mostrarCodigoInvitado() {
+        var codigo = window.bdgCodigoReferido ? window.bdgCodigoReferido() : '';
+        document.querySelectorAll('.v2-codigo-invitado').forEach(function (caja) {
+            caja.hidden = !codigo;
+            caja.querySelector('.v2-codigo-texto').textContent = codigo;
+        });
+    }
+    function copiarCodigoInvitado(boton) {
+        var antes = 'COPY · COPIAR', codigo = boton.parentNode.querySelector('.v2-codigo-texto');
+        function listo() { boton.textContent = 'COPIED · COPIADO'; setTimeout(function () { boton.textContent = antes; }, 2500); }
+        function aMano() { var r = document.createRange(); r.selectNodeContents(codigo); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand('copy')) listo(); } catch (e) {} }
+        try { navigator.clipboard.writeText(codigo.textContent).then(listo, aMano); } catch (e) { aMano(); }
+    }
+    mostrarCodigoInvitado();
     function avisoDescarga(enlace) {
+        mostrarCodigoInvitado();
         var seguir = document.getElementById('v2-aviso-seguir');
         seguir.href = enlace.href;
         // Android se guarda con nombre nuevo, para que no se confunda con una descarga vieja
