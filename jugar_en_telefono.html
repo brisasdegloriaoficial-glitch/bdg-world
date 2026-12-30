@@ -184,7 +184,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
     if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc'))PAQUETE='BrisasDeGloria.pck';
     var suelta=gl&&gl.getExtension('WEBGL_lose_context');if(suelta)suelta.loseContext();}catch(e){}
   new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:PAQUETE,experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
-    fileSizes:{'BrisasDeGloria_Telefono.pck':62857328,'BrisasDeGloria.pck':57949008,'BrisasDeGloria.wasm':13790961},
+    fileSizes:{'BrisasDeGloria_Telefono.pck':62859136,'BrisasDeGloria.pck':57950816,'BrisasDeGloria.wasm':13790961},
     onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
   }).startGame().catch(function(e){falla(e&&e.message||e);});
 })();
