@@ -610,7 +610,7 @@
                     <div class="menu-grupo">
                         <h4>Juega</h4>
                         <button type="button" onclick="mostrarJuego()">Jugar gratis</button>
-                        <a href="/BrisasDeGloria.apk" onclick="return avisoDescarga(this)">Descargar para Android</a>
+                        <a href="/BrisasDeGloria.apk?v=30dic" download="BrisasDeGloria_30dic.apk" onclick="return avisoDescarga(this)">Descargar para Android</a>
                         <a href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe" onclick="return avisoDescarga(this)">Descargar para Windows</a>
                     </div>
                     <div class="menu-grupo">
@@ -650,7 +650,7 @@
             <h1 class="v2-titulo-oro">BRISASDEGLORIA.COM</h1>
             <p class="v2-frase">Videojuego 3D de habilidad<br>Compite por grandes premios</p>
             <button id="boton-jugar" class="v2-boton-jugar" type="button" onclick="mostrarJuego()">JUGAR GRATIS</button>
-            <div class="v2-descargas">Descargar: <a href="/BrisasDeGloria.apk" onclick="return avisoDescarga(this)"><svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23a11.4 11.4 0 0 0-9.76 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Android</a> – <a href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe" onclick="return avisoDescarga(this)">Windows <svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A4EF" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12h8v7.7l-8-1.1zM11 12h11v9.3l-11-1.5z"/></svg></a></div>
+            <div class="v2-descargas">Descargar: <a href="/BrisasDeGloria.apk?v=30dic" download="BrisasDeGloria_30dic.apk" onclick="return avisoDescarga(this)"><svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23a11.4 11.4 0 0 0-9.76 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Android</a> – <a href="https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe" onclick="return avisoDescarga(this)">Windows <svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A4EF" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12h8v7.7l-8-1.1zM11 12h11v9.3l-11-1.5z"/></svg></a></div>
             <p class="v2-sin-wifi">Con el juego descargado y tu cuenta registrada, también corres sin Wi-Fi.</p>
         </div>
         <div class="v2-portada-pie">
@@ -1144,7 +1144,7 @@
                 <p style="margin-top:18px">También puedes descargar la aplicación, con el juego completo. Pesa unos 85 MB.</p>
                 <p class="v2-modal-nota">Android puede mostrarte un aviso al instalarla, porque todavía no estamos en las tiendas oficiales. Descárgala siempre desde brisasdegloria.com.</p>
                 <div class="v2-modal-botones">
-                    <a class="v2-ref-video" style="text-decoration:none" href="/BrisasDeGloria.apk" onclick="try{gtag('event','descarga_android',{origen:'jugar_gratis'})}catch(e){}">DESCARGAR PARA ANDROID</a>
+                    <a class="v2-ref-video" style="text-decoration:none" href="/BrisasDeGloria.apk?v=30dic" download="BrisasDeGloria_30dic.apk" onclick="try{gtag('event','descarga_android',{origen:'jugar_gratis'})}catch(e){}">DESCARGAR PARA ANDROID</a>
                     <button type="button" class="v2-ref-video" onclick="cerrarAvisoTelefono()">Volver a la página</button>
                 </div>
             </div>
@@ -1165,7 +1165,10 @@
 <script>
     if (tipoDeTelefono()) { document.querySelectorAll('.v2-solo-computadora').forEach(function (e) { e.style.display = 'none'; }); }
     function avisoDescarga(enlace) {
-        document.getElementById('v2-aviso-seguir').href = enlace.href;
+        var seguir = document.getElementById('v2-aviso-seguir');
+        seguir.href = enlace.href;
+        // Android se guarda con nombre nuevo, para que no se confunda con una descarga vieja
+        if (enlace.download) { seguir.download = enlace.download; } else { seguir.removeAttribute('download'); }
         document.getElementById('v2-aviso-descarga').classList.add('abierto');
         return false;
     }
