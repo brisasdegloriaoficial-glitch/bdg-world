@@ -1,256 +1,182 @@
 <!DOCTYPE html>
-<html xmlns='http://www.w3.org/1999/xhtml' lang='' xml:lang=''>
+<html lang="es">
 <head>
-	<meta charset='utf-8' />
-	<meta name='viewport' content='width=device-width, user-scalable=no' />
-	<title>Proyecto_El.Galope.final</title>
-	<style type='text/css'>
-
-		body {
-			touch-action: none;
-			margin: 0;
-			border: 0 none;
-			padding: 0;
-			text-align: center;
-			background-color: black;
-		}
-
-		#canvas {
-			display: block;
-			margin: 0;
-			color: white;
-		}
-
-		#canvas:focus {
-			outline: none;
-		}
-
-		.godot {
-			font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-			color: #e0e0e0;
-			background-color: #3b3943;
-			background-image: linear-gradient(to bottom, #403e48, #35333c);
-			border: 1px solid #45434e;
-			box-shadow: 0 0 1px 1px #2f2d35;
-		}
-
-
-		/* Status display
-		 * ============== */
-
-		#status {
-			position: absolute;
-			left: 0;
-			top: 0;
-			right: 0;
-			bottom: 0;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			/* don't consume click events - make children visible explicitly */
-			visibility: hidden;
-		}
-
-		#status-progress {
-			width: 366px;
-			height: 7px;
-			background-color: #38363A;
-			border: 1px solid #444246;
-			padding: 1px;
-			box-shadow: 0 0 2px 1px #1B1C22;
-			border-radius: 2px;
-			visibility: visible;
-		}
-
-		@media only screen and (orientation:portrait) {
-			#status-progress {
-				width: 61.8%;
-			}
-		}
-
-		#status-progress-inner {
-			height: 100%;
-			width: 0;
-			box-sizing: border-box;
-			transition: width 0.5s linear;
-			background-color: #202020;
-			border: 1px solid #222223;
-			box-shadow: 0 0 1px 1px #27282E;
-			border-radius: 3px;
-		}
-
-		#status-indeterminate {
-			height: 42px;
-			visibility: visible;
-			position: relative;
-		}
-
-		#status-indeterminate > div {
-			width: 4.5px;
-			height: 0;
-			border-style: solid;
-			border-width: 9px 3px 0 3px;
-			border-color: #2b2b2b transparent transparent transparent;
-			transform-origin: center 21px;
-			position: absolute;
-		}
-
-		#status-indeterminate > div:nth-child(1) { transform: rotate( 22.5deg); }
-		#status-indeterminate > div:nth-child(2) { transform: rotate( 67.5deg); }
-		#status-indeterminate > div:nth-child(3) { transform: rotate(112.5deg); }
-		#status-indeterminate > div:nth-child(4) { transform: rotate(157.5deg); }
-		#status-indeterminate > div:nth-child(5) { transform: rotate(202.5deg); }
-		#status-indeterminate > div:nth-child(6) { transform: rotate(247.5deg); }
-		#status-indeterminate > div:nth-child(7) { transform: rotate(292.5deg); }
-		#status-indeterminate > div:nth-child(8) { transform: rotate(337.5deg); }
-
-		#status-notice {
-			margin: 0 100px;
-			line-height: 1.3;
-			visibility: visible;
-			padding: 4px 6px;
-			visibility: visible;
-		}
-	</style>
-<link id='-gd-engine-icon' rel='icon' type='image/png' href='BrisasDeGloria.icon.png' />
-<link rel='apple-touch-icon' href='BrisasDeGloria.apple-touch-icon.png'/>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Brisas de Gloria</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d060b">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J8PNZQ5K3D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-J8PNZQ5K3D');</script>
+<link rel="preload" as="image" href="Caballito_Blanco_Carga.webp">
+<style>
+html,body{margin:0;height:100%;background:#1d060b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#ffe9a8}
+#canvas{display:block;margin:0;outline:none;color:#fff;touch-action:none}
+.capa{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-sizing:border-box;padding:16px 20px calc(24px + env(safe-area-inset-bottom));text-align:center;background:#1d060b url(/Hero_Poster.jpg) 30% 0/cover no-repeat}
+.capa::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,6,11,.15) 0%,rgba(29,6,11,.55) 45%,#1d060b 92%)}
+.capa>*{position:relative}
+.capa[hidden],.v[hidden]{display:none!important}
+h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spacing:1px;font-size:clamp(24px,7vw,40px);line-height:1.1;color:#f0c868;text-shadow:0 2px 6px #000}
+#paso{margin:0 0 4px;font-size:16px;min-height:1.3em;text-shadow:0 1px 4px #000}
+.barra{width:min(420px,84vw);height:14px;border-radius:9px;border:2px solid #d4af37;background:#160809;overflow:hidden}
+#lleno{height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .35s linear;background:linear-gradient(180deg,#fff1b8,#d4af37 45%,#8a5a18)}
+.vivo{position:relative;width:min(420px,84vw);height:4px;margin-top:9px;overflow:hidden;border-radius:3px;background:rgba(212,175,55,.18)}
+.vivo i{position:absolute;inset:0;width:30%;border-radius:3px;background:#ffd84a;will-change:transform;animation:va 1.5s linear infinite}
+@keyframes va{from{transform:translateX(-110%)}to{transform:translateX(440%)}}
+/* Caballito blanco de crin trenzada: galopa y avanza con la barra. Todo por transform, para que no se trabe mientras el juego carga. */
+.pista{position:relative;width:min(420px,84vw);height:calc(var(--ca)*216/320);margin:0 auto -1px;--ca:clamp(120px,24vw,170px)}
+#corre{position:absolute;left:0;bottom:0;width:100%;height:100%;transform:translateX(0);transition:transform .8s linear;will-change:transform}
+.caballito{width:var(--ca);height:100%;overflow:hidden;filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))}
+.caballito img{display:block;height:100%;width:1600%;max-width:none;will-change:transform;animation:galope .5s steps(16) infinite}
+@keyframes galope{to{transform:translateX(-100%)}}
+@media (orientation:landscape){.pista{--ca:clamp(110px,17vw,170px)}}
+.nota{margin:12px 0 0;max-width:34em;font-size:14px;line-height:1.4;color:#ead9b0;text-shadow:0 1px 4px #000}
+.boton{appearance:none;border:2px solid #ffe9a8;border-radius:40px;padding:15px 46px;font:800 21px Cinzel,Georgia,serif;color:#2b0a10;background:linear-gradient(180deg,#f8dc94,#c89632);box-shadow:0 0 22px rgba(255,216,74,.45);text-decoration:none;display:inline-block}
+.salir{display:inline-block;margin-top:14px;padding:9px 18px;font-size:14px;color:#ffe9a8;border:1px solid rgba(212,175,55,.6);border-radius:20px;text-decoration:none;background:rgba(29,6,11,.6)}
+#gira{z-index:9;justify-content:center;background:#1d060b}
+#gira svg{width:96px;height:96px;will-change:transform;animation:gi 2.4s ease-in-out infinite}
+@keyframes gi{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media (orientation:landscape){.capa{padding-bottom:16px}h1{font-size:30px;margin-bottom:6px}.nota{margin-top:8px}.salir{margin-top:9px}}
+</style>
 </head>
 <body>
-	<canvas id='canvas'>
-		HTML5 canvas appears to be unsupported in the current browser.<br />
-		Please try updating or use a different browser.
-	</canvas>
-	<div id='status'>
-		<div id='status-progress' style='display: none;' oncontextmenu='event.preventDefault();'><div id ='status-progress-inner'></div></div>
-		<div id='status-indeterminate' style='display: none;' oncontextmenu='event.preventDefault();'>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-		</div>
-		<div id='status-notice' class='godot' style='display: none;'></div>
-	</div>
+<canvas id="canvas" tabindex="0"></canvas>
 
-	<script type='text/javascript'>
-// Sonido (27-dic-2026): el motor pide una reserva de sonido muy corta (46 milésimas) y, si el
-// aparato va cargado, la música se corta. Con una reserva más larga suena seguida.
+<div class="capa" id="carga">
+  <h1>BRISAS DE GLORIA</h1>
+  <div class="v" id="cargando">
+    <p id="paso"></p>
+    <div class="pista" aria-hidden="true"><div id="corre"><div class="caballito"><img src="Caballito_Blanco_Carga.webp" alt=""></div></div></div>
+    <div class="barra" role="progressbar" aria-label="Carga del juego"><div id="lleno"></div></div>
+    <div class="vivo"><i></i></div>
+    <p class="nota" id="nota"></p>
+  </div>
+  <div class="v" id="listo" hidden><button class="boton" id="empezar" type="button"></button></div>
+  <div class="v" id="fallo" hidden><p class="nota" id="fallo-texto" style="margin-bottom:14px"></p></div>
+</div>
+
+<div class="capa" id="gira" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#ffd84a" stroke-width="1.4" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.8h2"/></svg>
+  <p id="gira-texto" style="font-size:18px"></p>
+</div>
+
+<script>
+// La pantalla se dibuja con nitidez media: se ve bien y no fuerza al teléfono.
+(function(){var real=window.devicePixelRatio||1,tope=1.5;try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(real,tope);}});}catch(e){}})();
+// El motor le pregunta a la tarjeta gráfica por cada dato de cada efecto, uno por uno,
+// casi medio millón de veces al abrir. Los datos que van en bloque no hacen falta: se saltan.
+(function(){
+  if(!window.WebGL2RenderingContext)return;
+  var G=WebGL2RenderingContext.prototype,param=G.getProgramParameter,activo=G.getActiveUniform,enlaza=G.linkProgram,fichas=new WeakMap();
+  G.linkProgram=function(p){fichas.delete(p);return enlaza.call(this,p);};
+  function sueltos(gl,p){
+    var f=fichas.get(p);
+    if(!f){var n=param.call(gl,p,35718)||0,todos=[],i;for(i=0;i<n;i++)todos.push(i);
+      f=todos;try{var b=n&&gl.getActiveUniforms(p,todos,gl.UNIFORM_BLOCK_INDEX);if(b)f=todos.filter(function(i){return b[i]===-1;});}catch(e){}
+      fichas.set(p,f);}
+    return f;
+  }
+  G.getProgramParameter=function(p,q){return q===35718&&p?sueltos(this,p).length:param.call(this,p,q);};
+  G.getActiveUniform=function(p,i){var f=fichas.get(p);return activo.call(this,p,f?f[i]:i);};
+})();
+// El servidor gratis se duerme: se despierta desde ya, mientras carga, para que el avance llegue a tiempo.
+(function(){function toca(){if(!document.hidden)try{fetch('https://bdg-todosvstodos.onrender.com/',{mode:'no-cors'}).catch(function(){});}catch(e){}}
+  toca();setInterval(toca,600000);})(); // cada 10 minutos, para que no se duerma mientras juegan
+// Sonido (28-dic-2026): el juego y la música van por el mismo carril. Si un cuadro tarda, el sistema
+// viejo del navegador repite el último pedacito y la música se oye pegada. Aquí se lleva una fila de
+// música adelantada que suena aparte: aguanta el doble y, si se llegara a vaciar, baja suave sin repetir.
 (function(){
   var P=(window.BaseAudioContext||window.AudioContext||window.webkitAudioContext||{}).prototype,crea=P&&P.createScriptProcessor;
-  if(crea)P.createScriptProcessor=function(n,e,s){return crea.call(this,Math.max(n||0,8192),e,s);};
+  if(!crea)return;
+  var RESERVA=0.4,FONDO=1.6;
+  var OBRERO="registerProcessor('bdg-cola',class extends AudioWorkletProcessor{constructor(){super();this.q=[];this.p=0;this.g=0;this.u=[0,0];this.port.onmessage=e=>{const d=e.data;if(d.deja===undefined)this.q.push(d);else{this.q.length=Math.min(this.q.length,d.deja);this.q.push(0)}}}"+
+    "process(_,o){const s=o[0],n=s[0].length,c=s.length,u=this.u;for(let i=0;i<n;i++){if(this.q[0]===0){this.q.shift();this.p=0;this.g=0}const b=this.q[0];if(b){this.g=Math.min(1,this.g+.004);for(let k=0;k<c;k++){u[k]=b[this.p+(k<2?k:0)];s[k][i]=u[k]*this.g}this.p+=2;if(this.p>=b.length){this.q.shift();this.p=0}}"+
+    "else{this.g=Math.max(0,this.g-.004);for(let k=0;k<c;k++)s[k][i]=(u[k]||0)*this.g}}return true}});";
+  P.createScriptProcessor=function(n,e,s){
+    var ctx=this,viejo=function(){return crea.call(ctx,Math.max(n||0,8192),e,s);};
+    if(!ctx.audioWorklet||!window.AudioWorkletNode||!window.Blob)return viejo();
+    var TAM=2048,canales=s||2,dura=TAM/ctx.sampleRate,fin=0,nodo=null,destino=null,reloj=0,cb=null;
+    var L=[],vacio=new Float32Array(TAM),k;for(k=0;k<canales;k++)L.push(new Float32Array(TAM));
+    var ev={inputBuffer:{numberOfChannels:2,getChannelData:function(){return vacio;}},outputBuffer:{numberOfChannels:canales,length:TAM,getChannelData:function(c){return L[c];}}};
+    var cuenta=window.bdgSonido={huecos:0,segundos:0};
+    function llena(meta,tope){
+      if(!nodo||!cb||ctx.state!=='running')return;
+      var ya=ctx.currentTime;
+      if(fin<ya){if(fin){cuenta.huecos++;cuenta.segundos+=ya-fin;}fin=ya;}
+      while(fin-ya<meta&&tope-->0){
+        cb(ev);var d=new Float32Array(TAM*2),a=L[0],b=L[1]||a;
+        for(var i=0;i<TAM;i++){d[2*i]=a[i];d[2*i+1]=b[i];}
+        nodo.port.postMessage(d,[d.buffer]);fin+=dura;
+      }
+    }
+    function pulso(){llena(document.hidden?FONDO:RESERVA,40);}
+    window.bdgReserva=function(seg){llena(Math.min(seg,3),80);};
+    // Ya cargo la pista: se bota lo que sobro, para que la partida suene a tiempo.
+    window.bdgRecorta=function(){
+      if(!nodo)return;var sobra=fin-ctx.currentTime-RESERVA,n=Math.ceil(RESERVA/dura);
+      if(sobra>2*dura){nodo.port.postMessage({deja:n});fin=ctx.currentTime+n*dura;}
+    };
+    var url=URL.createObjectURL(new Blob([OBRERO],{type:'application/javascript'}));
+    ctx.audioWorklet.addModule(url).then(function(){
+      nodo=new AudioWorkletNode(ctx,'bdg-cola',{numberOfInputs:0,outputChannelCount:[Math.min(canales,2)]});
+      if(destino)nodo.connect(destino);
+      reloj=setInterval(pulso,15);
+      (function cuadro(){if(reloj){pulso();requestAnimationFrame(cuadro);}})();
+    }).catch(function(){var v=viejo();v.onaudioprocess=function(x){if(cb)respaldo(x);};if(destino)v.connect(destino);nodo=null;respaldoNodo=v;});
+    var respaldoNodo=null;
+    function respaldo(x){ // sin fila: el sistema viejo, armado de a pedacitos de 2048
+      var o=x.outputBuffer,m=o.length,c=o.numberOfChannels,i=0;
+      while(i<m){cb(ev);for(var q=0;q<c;q++)o.getChannelData(q).set(L[q]||L[0],i);i+=L[0].length;}
+    }
+    return{bufferSize:TAM,context:ctx,
+      connect:function(d){destino=d;var x=nodo||respaldoNodo;if(x)x.connect(d);return d;},
+      disconnect:function(){clearInterval(reloj);reloj=0;var x=nodo||respaldoNodo;if(x)x.disconnect();},
+      set onaudioprocess(f){cb=f;},get onaudioprocess(){return cb;}};
+  };
 })();
 </script>
-	<script type='text/javascript' src='BrisasDeGloria.js'></script>
-	<script type='text/javascript'>//<![CDATA[
-
-		const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"executable":"BrisasDeGloria","experimentalVK":true,"fileSizes":{"BrisasDeGloria.pck":57201888,"BrisasDeGloria.wasm":13790961},"focusCanvas":true,"gdnativeLibs":[]};
-		var engine = new Engine(GODOT_CONFIG);
-
-		(function() {
-			const INDETERMINATE_STATUS_STEP_MS = 100;
-			var statusProgress = document.getElementById('status-progress');
-			var statusProgressInner = document.getElementById('status-progress-inner');
-			var statusIndeterminate = document.getElementById('status-indeterminate');
-			var statusNotice = document.getElementById('status-notice');
-
-			var initializing = true;
-			var statusMode = 'hidden';
-
-			var animationCallbacks = [];
-			function animate(time) {
-				animationCallbacks.forEach(callback => callback(time));
-				requestAnimationFrame(animate);
-			}
-			requestAnimationFrame(animate);
-
-			function setStatusMode(mode) {
-
-				if (statusMode === mode || !initializing)
-					return;
-				[statusProgress, statusIndeterminate, statusNotice].forEach(elem => {
-					elem.style.display = 'none';
-				});
-				animationCallbacks = animationCallbacks.filter(function(value) {
-					return (value != animateStatusIndeterminate);
-				});
-				switch (mode) {
-					case 'progress':
-						statusProgress.style.display = 'block';
-						break;
-					case 'indeterminate':
-						statusIndeterminate.style.display = 'block';
-						animationCallbacks.push(animateStatusIndeterminate);
-						break;
-					case 'notice':
-						statusNotice.style.display = 'block';
-						break;
-					case 'hidden':
-						break;
-					default:
-						throw new Error('Invalid status mode');
-				}
-				statusMode = mode;
-			}
-
-			function animateStatusIndeterminate(ms) {
-				var i = Math.floor(ms / INDETERMINATE_STATUS_STEP_MS % 8);
-				if (statusIndeterminate.children[i].style.borderTopColor == '') {
-					Array.prototype.slice.call(statusIndeterminate.children).forEach(child => {
-						child.style.borderTopColor = '';
-					});
-					statusIndeterminate.children[i].style.borderTopColor = '#dfdfdf';
-				}
-			}
-
-			function setStatusNotice(text) {
-				while (statusNotice.lastChild) {
-					statusNotice.removeChild(statusNotice.lastChild);
-				}
-				var lines = text.split('\n');
-				lines.forEach((line) => {
-					statusNotice.appendChild(document.createTextNode(line));
-					statusNotice.appendChild(document.createElement('br'));
-				});
-			};
-
-			function displayFailureNotice(err) {
-				var msg = err.message || err;
-				console.error(msg);
-				setStatusNotice(msg);
-				setStatusMode('notice');
-				initializing = false;
-			};
-
-			if (!Engine.isWebGLAvailable()) {
-				displayFailureNotice('WebGL not available');
-			} else {
-				setStatusMode('indeterminate');
-				engine.startGame({
-					'onProgress': function (current, total) {
-						if (total > 0) {
-							statusProgressInner.style.width = current/total * 100 + '%';
-							setStatusMode('progress');
-							if (current === total) {
-								// wait for progress bar animation
-								setTimeout(() => {
-									setStatusMode('indeterminate');
-								}, 500);
-							}
-						} else {
-							setStatusMode('indeterminate');
-						}
-					},
-				}).then(() => {
-					setStatusMode('hidden');
-					initializing = false;
-				}, displayFailureNotice);
-			}
-		})();
-	//]]></script>
+<script src="BrisasDeGloria.js"></script>
+<script>
+(function(){
+  var ES=/^es/i.test(navigator.language||'es');
+  var T=ES?{baja:'Descargando el juego',abre:'Abriendo el juego…',carga:'Preparando la pista',arma:'Sacando los caballos a la pista…',nota:'La primera vez tarda un poco. Deja esta pantalla abierta.',empezar:'EMPEZAR',gira:'Gira tu teléfono para correr. Si no gira, activa el giro automático.',falla:'Este navegador no pudo abrir el juego. Prueba con Google Chrome actualizado o descarga la versión de Windows.'}
+    :{baja:'Downloading the game',abre:'Opening the game…',carga:'Preparing the track',arma:'Bringing the horses to the track…',nota:'The first time takes a while. Keep this screen open.',empezar:'START',gira:'Turn your phone sideways to ride. If it does not turn, switch on auto-rotate.',falla:'This browser could not open the game. Try an updated Google Chrome or download the Windows version.'};
+  var $=function(i){return document.getElementById(i);};
+  var t0=performance.now(),empezado=false,yaListo=false,yaFallo=false,ultimo=0;
+  $('empezar').textContent=T.empezar;$('gira-texto').textContent=T.gira;$('nota').textContent=T.nota;
+  function cuenta(n,d){try{gtag('event',n,d||{});}catch(e){}}
+  function barra(p){ultimo=Math.max(ultimo,p);$('lleno').style.transform='scaleX('+ultimo/100+')';
+    var k=document.querySelector('.caballito'),ancho=$('corre').offsetWidth-k.offsetWidth;$('corre').style.transform='translateX('+Math.round(ancho*ultimo/100)+'px)';}
+  function paso(t){$('paso').textContent=t;}
+  function falla(m){
+    if(empezado||yaFallo)return;yaFallo=true;console.error('[BDG-Telefono] '+m);
+    $('fallo-texto').textContent=T.falla;
+    $('cargando').hidden=true;$('listo').hidden=true;$('fallo').hidden=false;cuenta('computadora_web_fallo',{motivo:String(m).slice(0,90)});
+  }
+  // El juego avisa por aquí en qué va.
+  window.bdgAvance=function(fase,n){
+    if(fase==='cargando'){paso(T.carga+' '+n+' %');barra(62+n*0.28);}
+    else if(fase==='armando'){paso(T.arma);barra(94);}
+    else if(fase==='error'){falla('no cargo la pista');}
+    else if(fase==='listo'&&!yaListo&&!yaFallo){yaListo=true;barra(100);empezado=true;$('carga').hidden=true;$('canvas').focus();
+      var s=Math.round((performance.now()-t0)/1000);console.log('[BDG-Telefono] listo en '+s+' s');cuenta('computadora_web_listo',{segundos:s});}
+  };
+  window.addEventListener('error',function(e){if(e.message)falla(e.message);});
+  window.addEventListener('unhandledrejection',function(e){var m=String(e.reason&&e.reason.message||e.reason);if(/memory|wasm|unreachable/i.test(m))falla(m);});
+  paso(T.baja);
+  if(!window.Engine||!Engine.isWebGLAvailable(2)){falla('sin WebGL 2');return;}
+  // Cada equipo carga las imágenes en el formato que entiende su tarjeta gráfica.
+  var PAQUETE='BrisasDeGloria_Telefono.pck';
+  try{var gl=document.createElement('canvas').getContext('webgl2');
+    if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc'))PAQUETE='BrisasDeGloria.pck';
+    var suelta=gl&&gl.getExtension('WEBGL_lose_context');if(suelta)suelta.loseContext();}catch(e){}
+  new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:PAQUETE,experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
+    fileSizes:{'BrisasDeGloria_Telefono.pck':62857328,'BrisasDeGloria.pck':57949008,'BrisasDeGloria.wasm':13790961},
+    onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
+  }).startGame().catch(function(e){falla(e&&e.message||e);});
+})();
+</script>
 </body>
 </html>
-
