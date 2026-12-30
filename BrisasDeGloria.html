@@ -39,6 +39,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
 #gira svg{width:96px;height:96px;will-change:transform;animation:gi 2.4s ease-in-out infinite}
 @keyframes gi{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @media (orientation:landscape){.capa{padding-bottom:16px}h1{font-size:30px;margin-bottom:6px}.nota{margin-top:8px}.salir{margin-top:9px}}
+#espera{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1d060b;--ca:150px}#espera .caballito{height:calc(var(--ca)*216/320)}#espera[hidden]{display:none}#espera p{margin:0;color:#ffd955;font-size:20px}
 </style>
 </head>
 <body>
@@ -137,12 +138,27 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
   };
 })();
 </script>
+<div id="espera" hidden><div class="caballito"><img src="Caballito_Blanco_Carga.webp" alt=""></div><p id="espera-texto"></p></div>
 <script src="BrisasDeGloria.js"></script>
 <script>
 (function(){
   var ES=/^es/i.test(navigator.language||'es');
   var T=ES?{baja:'Descargando el juego',abre:'Abriendo el juego…',carga:'Preparando la pista',arma:'Sacando los caballos a la pista…',nota:'La primera vez tarda un poco. Deja esta pantalla abierta.',empezar:'EMPEZAR',gira:'Gira tu teléfono para correr. Si no gira, activa el giro automático.',falla:'Este navegador no pudo abrir el juego. Prueba con Google Chrome actualizado o descarga la versión de Windows.'}
     :{baja:'Downloading the game',abre:'Opening the game…',carga:'Preparing the track',arma:'Bringing the horses to the track…',nota:'The first time takes a while. Keep this screen open.',empezar:'START',gira:'Turn your phone sideways to ride. If it does not turn, switch on auto-rotate.',falla:'This browser could not open the game. Try an updated Google Chrome or download the Windows version.'};
+  window.bdgPrueba=function(n){cuenta(n);};
+  window.bdgEspera=function(si){$('espera-texto').textContent=ES?'Preparando la próxima carrera…':'Getting the next race ready…';$('espera').hidden=!si||!yaListo;};
+  // Por donde sigue el jugador: la aplicacion si su equipo la tiene; si no, el bot de Telegram.
+  window.bdgSigue=function(){var u=navigator.userAgent;return /Android/i.test(u)?'android':/Windows NT/i.test(u)?'windows':'telegram';};
+  window.bdgSeguir=function(){
+    var q=window.bdgSigue(),a;
+    if(q==='telegram'){window.open('https://t.me/BrisasDeGloria_bot','_blank');return;}
+    // En la computadora el juego va dentro de la pagina principal: ella muestra su aviso antes de descargar.
+    if(q==='windows'&&window.parent!==window){try{a=parent.document.querySelector('a[href$="BrisasDeGloria.exe"]');parent.cerrarJuego();parent.avisoDescarga(a);return;}catch(e){}}
+    a=document.createElement('a');
+    if(q==='windows')a.href='https://github.com/brisasdegloriaoficial-glitch/bdg-world/raw/main/BrisasDeGloria.exe';
+    else{a.href='/BrisasDeGloria.apk?v=30dic';a.download='BrisasDeGloria_30dic.apk';}
+    document.body.appendChild(a);a.click();a.remove();
+  };
   var $=function(i){return document.getElementById(i);};
   var t0=performance.now(),empezado=false,yaListo=false,yaFallo=false,ultimo=0;
   $('empezar').textContent=T.empezar;$('gira-texto').textContent=T.gira;$('nota').textContent=T.nota;
@@ -173,7 +189,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
     if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc'))PAQUETE='BrisasDeGloria.pck';
     var suelta=gl&&gl.getExtension('WEBGL_lose_context');if(suelta)suelta.loseContext();}catch(e){}
   new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:PAQUETE,experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
-    fileSizes:{'BrisasDeGloria_Telefono.pck':62861024,'BrisasDeGloria.pck':57952704,'BrisasDeGloria.wasm':13790961},
+    fileSizes:{'BrisasDeGloria_Telefono.pck':62878640,'BrisasDeGloria.pck':57970336,'BrisasDeGloria.wasm':13790961},
     onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
   }).startGame().catch(function(e){falla(e&&e.message||e);});
 })();
