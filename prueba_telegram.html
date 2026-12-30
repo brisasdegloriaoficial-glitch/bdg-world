@@ -189,11 +189,11 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
   if(!window.Engine||!Engine.isWebGLAvailable(2)){falla('sin WebGL 2');return;}
   // Cada equipo carga las imágenes en el formato que entiende su tarjeta gráfica.
   var PAQUETE='prueba_telegram.pck';
-  try{var gl=document.createElement('canvas').getContext('webgl2'),movil=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-    if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc')&&!(movil&&gl.getExtension('WEBGL_compressed_texture_etc')))PAQUETE='prueba_telegram_pc.pck';
+  try{var gl=document.createElement('canvas').getContext('webgl2');
+    if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc'))PAQUETE='prueba_telegram_pc.pck';
     var suelta=gl&&gl.getExtension('WEBGL_lose_context');if(suelta)suelta.loseContext();}catch(e){}
   new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:PAQUETE,experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
-    fileSizes:{'prueba_telegram.pck':59999552,'prueba_telegram_pc.pck':56425760,'BrisasDeGloria.wasm':13790961},
+    fileSizes:{'prueba_telegram.pck':60006560,'prueba_telegram_pc.pck':56432768,'BrisasDeGloria.wasm':13790961},
     onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
   }).startGame().catch(function(e){falla(e&&e.message||e);});
 })();
