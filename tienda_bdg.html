@@ -709,31 +709,25 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
 .n-fila .n-monto { color: #fff; font-size: 24px; text-align: center; line-height: 1; } .n-monto strong { display: block; font-size: 40px; font-weight: 800; color: var(--oro-b); }
 .n-stud .n-grande { margin-top: 16px; }
 .n-lema { grid-column: 1 / -1; position: relative; z-index: 2; margin: 18px -26px -30px; padding: 11px 20px; text-align: center; background: rgba(30,8,10,.93); border-top: 2px solid var(--linea); color: #ffd66b; font-size: 20px; }
-.n-mercado { display: grid; grid-template-columns: 1fr 200px; gap: 22px; }
-.n-cuadros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.n-cuadro { display: flex; flex-direction: column; padding: 0 14px 14px; border: 2px solid var(--linea); border-radius: 12px; background: linear-gradient(180deg, #2b1214, #4a0c16 60%, #3a0910); box-shadow: 0 6px 18px rgba(0,0,0,.5); cursor: pointer; overflow: hidden; }
-.n-cuadro:hover { box-shadow: 0 0 0 2px #ffe08a, 0 8px 22px rgba(0,0,0,.6); }
-.n-foto { margin: 0 -14px; padding: 12px 10px 0; background: radial-gradient(90% 80% at 50% 40%, #6d5a55, #231012); border-bottom: 2px solid var(--linea); } .n-foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: 50% 100%; }
-.n-cuadro h2 { margin: 10px 0 4px; text-align: center; font: 700 26px/1.1 'Fira Sans Condensed'; color: #fff; } .n-cuadro em, .n-precio em { font-style: normal; font-weight: 800; font-size: 1.35em; color: var(--oro-b); }
-.n-cuadro .n-info { flex: 1; } .n-cuadro .n-oro { width: 100%; margin-top: 12px; font-size: 24px; }
-.n-resiste { text-align: center; font-size: 17px; line-height: 1.25; } .n-resiste b { display: block; font-size: 27px; font-weight: 800; color: #8dff7a; }
-.n-resiste i { display: block; height: 11px; margin: 4px 0 6px; border-radius: 6px; background: #140405; border: 1px solid #8a5a2a; overflow: hidden; } .n-resiste u { display: block; height: 100%; background: linear-gradient(90deg, #37b24d, #8dff7a); } .n-resiste small { font-size: 15.5px; color: #f1dcc0; }
-[data-cuadro="gratis"] .n-resiste b { color: #ffb3a0; }
-.n-cuadro .n-foto { padding: 0; } .n-cuadro .n-foto img { object-fit: cover; }
-.n-retrato { width: 88%; max-height: 500px; align-self: center; justify-self: center; aspect-ratio: 8 / 9; object-fit: cover; border: 3px solid var(--linea); border-radius: 16px; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
-.n-precios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; } .n-precios button { min-height: 58px; border: 2px solid var(--linea); border-radius: 10px; background: linear-gradient(180deg, #5e0c17, #3a0910); font: 700 24px 'Fira Sans Condensed', sans-serif; color: #fff; } .n-precios em { font-style: normal; font-weight: 800; font-size: 1.25em; color: var(--oro-b); }
-.n-precios [aria-pressed="true"] { background: linear-gradient(180deg, #ffdc62, var(--oro-b) 50%, #eba50f); color: #2a0b0c; } .n-precios [aria-pressed="true"] em { color: #7d1220; }
-.n-frenos { padding: 12px 22px; margin-bottom: 14px; text-align: center; } .n-frenos h2 { font: 700 27px 'Fira Sans Condensed', sans-serif; color: #8dff7a; } .n-frenos ul { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; } .n-frenos li { padding: 6px; border-radius: 8px; background: #140405; border: 1px solid #7a4a2a; font-size: 16px; line-height: 1.15; display: flex; flex-direction: column; justify-content: space-between; } .n-frenos li b { font-size: 21px; color: #ffd66b; } .n-frenos p { margin-top: 8px; font-size: 18px; color: #f1dcc0; }
-.n-caballos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; } .n-caballos button { padding: 0 0 10px; overflow: hidden; border: 2px solid var(--linea); border-radius: 12px; background: linear-gradient(180deg, #4a0c16, #2b0a0e); color: #fff; font: 600 18px 'Fira Sans Condensed', sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
-.n-caballos button:hover { box-shadow: 0 0 0 2px #ffe08a, 0 6px 16px rgba(0,0,0,.6); } .n-caballos img { display: block; width: 100%; aspect-ratio: 8 / 9; object-fit: cover; margin-bottom: 7px; background: #231012; } .n-caballos b { display: block; font-size: 21px; } .n-caballos span { color: #f1dcc0; } .n-caballos i { display: block; margin: 7px 12px 0; padding: 7px; border-radius: 7px; background: linear-gradient(180deg, #ffdc62, var(--oro-b) 50%, #eba50f); color: #2a0b0c; font-style: normal; font-weight: 700; font-size: 19px; }
+.n-placa.n-con-lema::after { content: "Elige tu caballo ideal"; display: block; margin-top: 2px; font: italic 700 .52em/1.2 'Fira Sans Condensed', sans-serif; letter-spacing: 0; color: #ffd66b; }
+.n-mercado { display: grid; grid-template-columns: 1fr 230px; gap: 18px; align-items: center; }
+.n-cuadros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.n-cuadro { padding: 0 9px 11px; border: 2px solid var(--linea); border-radius: 12px; background: linear-gradient(180deg, #2b1214, #1f0c0c); box-shadow: 0 6px 18px rgba(0,0,0,.55); overflow: hidden; }
+.n-cuadro h2 { margin: 0 -9px; padding: 9px 4px; text-align: center; font: 700 28px/1.1 'Fira Sans Condensed'; color: #fff; background: linear-gradient(180deg, #7d1220, #4d0a14); border-bottom: 1px solid var(--linea); } .n-cuadro em, .n-precio em { font-style: normal; font-weight: 800; }  .n-precio em { font-size: 1.35em; color: var(--oro-b); }
+.n-resiste { margin: 8px 2px; font-size: 18px; } .n-resiste span { display: flex; justify-content: space-between; align-items: baseline; } .n-resiste b { font-size: 20px; font-weight: 800; color: #8dff7a; } [data-cuadro="gratis"] .n-resiste b { color: #ffb3a0; }
+.n-resiste i { display: block; height: 10px; margin-top: 3px; border-radius: 6px; background: #140405; border: 1px solid #8a5a2a; overflow: hidden; } .n-resiste u { display: block; height: 100%; background: linear-gradient(90deg, #37b24d, #8dff7a); }
+.n-matriz { display: grid; gap: 6px; margin-bottom: 9px; } .n-matriz button { display: flex; align-items: center; gap: 9px; padding: 0 6px 0 0; overflow: hidden; text-align: left; border: 1px solid #8a5a2a; border-radius: 8px; background: #2a1410; color: #fff; font: 700 19px/1.1 'Fira Sans Condensed', sans-serif; }
+.n-matriz button:hover { border-color: #ffe08a; background: #4a1d14; } .n-cabeza { display: block; flex: none; width: 86px; aspect-ratio: 200 / 165; background: url(/BDG_Cabezas_Razas_Colores.jpg) 0 0 / 400% 500%; }
+.n-cuadro > .n-oro { width: 100%; font-size: 25px; }
+.n-retrato { width: 88%; max-height: 500px; align-self: center; justify-self: center; aspect-ratio: 8 / 9; object-fit: cover; object-position: 50% 0; border: 3px solid var(--linea); border-radius: 16px; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
 #compra_datos h2 small { display: block; font-size: 21px; font-weight: 600; color: #f1dcc0; }
-.n-lado { align-self: center; padding: 20px 8px; text-align: center; border-radius: 12px; background: rgba(48,10,15,.9); } .n-lado img { height: 58px; margin: 0 14px; } .n-lado p { margin: 10px 0 14px; font: 700 27px/1.2 'Noto Serif', serif; color: #ffd66b; } .n-lado .cabeza { height: 50px; }
+.n-lado { padding: 14px; border: 2px solid var(--linea); border-radius: 14px; background: #3a0408; box-shadow: 0 6px 18px rgba(0,0,0,.55); } .n-lado img { display: block; width: 100%; } .n-lado ul { list-style: none; margin: 10px 0 14px; } .n-lado li { position: relative; padding: 5px 0 5px 30px; font-size: 19px; line-height: 1.2; font-weight: 600; } .n-lado li::before { content: "✔"; position: absolute; left: 0; color: var(--oro-b); font-size: 22px; } .n-lado .n-oro { width: 100%; font-size: 20px; }
 .n-dos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; padding: 22px 0; align-self: center; }
 .n-dos > div { padding: 0 24px; } #compra_paso { border-left: 2px solid var(--linea); display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
 #compra_datos h2 { font: 700 30px 'Fira Sans Condensed'; } .n-precio { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; font-size: 32px; } .n-precio img { width: 46px; }
 #compra_datos ul { list-style: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(217,163,58,.5); font-size: 22px; line-height: 1.55; } #compra_datos li::before { content: "✔"; margin-right: 10px; color: var(--oro-b); }
-.n-razas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .n-razas button { padding: 4px 2px 5px; border-radius: 9px; border: 2px solid #7a4a2a; background: #1c0709; font-size: 14.5px; line-height: 1.05; }
-.n-razas img { display: block; width: 100%; max-width: 76px; margin: 0 auto 3px; } .n-razas span { display: block; min-height: 2.1em; display: grid; place-items: center; } .n-razas [aria-pressed="true"] { border-color: var(--oro-b); background: #6b1019; color: #ffd66b; }
+.n-razas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; } .n-razas button { padding: 0 0 5px; overflow: hidden; border-radius: 9px; border: 2px solid #7a4a2a; background: #1c0709; color: #fff; font: 600 15px/1.05 'Fira Sans Condensed', sans-serif; } .n-razas .n-cabeza { width: 100%; margin-bottom: 4px; } .n-razas b { display: grid; place-items: center; min-height: 2.1em; } .n-razas [aria-pressed="true"] { border-color: var(--oro-b); background: #6b1019; color: #ffd66b; }
+.n-colores { display: flex; gap: 12px; margin-top: 12px; } .n-colores button { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #8a5a2a; } .n-colores [aria-pressed="true"] { box-shadow: 0 0 0 3px #1e080a, 0 0 0 6px var(--oro-b); }
 #compra_paso h3 { font: 700 28px/1.2 'Fira Sans Condensed'; } #compra_paso p { font-size: 20px; } #compra_paso small { font-size: 16px; color: #f1dcc0; } #compra_paso > .n-oro, #compra_paso > .n-vino { width: 100%; min-height: 56px; font-size: 25px; }
 #compra_paso .n-listo { font-size: 44px; font-weight: 800; color: var(--verde-listo); } .n-mal { color: #ffb3a0; }
 #pantalla_entrada { font-family: inherit; } #pantalla_entrada h3 { font: 700 22px 'Fira Sans Condensed'; color: #ffd66b; } #pantalla_entrada p, #pantalla_entrada label { font-size: 16px; color: #f1dcc0; } #pantalla_entrada .enlace { margin: 12px 14px 0 0; font: 600 16px 'Fira Sans Condensed'; color: #ffd66b; }
@@ -752,11 +746,16 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
 .n-ancho .ms-perso > summary b { font: 700 19px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .punto-mk { background: #2a0c12; font-size: 16px; } #recuadro_enlace_referido { font-family: 'Fira Sans Condensed', sans-serif !important; }
 #pantalla_entrada .boton-oro { margin-top: 14px; min-height: 50px; border: 1px solid #ffe08a; border-radius: 8px; background: linear-gradient(180deg, #ffdc62, var(--oro-b) 50%, #eba50f); font: 700 22px 'Fira Sans Condensed', sans-serif; letter-spacing: 0; color: #2a0b0c; }
 .n-enlace { padding: 4px 6px; color: #ffe9b0; text-decoration: underline; text-underline-offset: 3px; font: 600 1em 'Fira Sans Condensed', sans-serif; } .n-frenos .n-enlace { margin-top: 8px; font-size: 18px; } .n-centro { display: block; margin: 20px auto 0; font-size: 19px; }
-.n-resiste small { display: block; font-size: 19px; font-weight: 700; color: #ffd66b; }
 .n-explica > p { max-width: 820px; margin: 0 auto; text-align: center; font-size: 20px; line-height: 1.4; } .n-quita { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 14px; }
 .n-quita div { padding: 12px 6px; text-align: center; border-radius: 10px; background: #140405; border: 1px solid #7a4a2a; } .n-quita img, .n-quita svg { display: block; width: 78px; height: 78px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; } .n-quita b { display: grid; place-items: center; min-height: 2.3em; font-size: 20px; line-height: 1.1; color: #ffd66b; } .n-quita span { font-size: 16px; color: #f1dcc0; }
 .n-tabla { width: 100%; max-width: 640px; margin: 0 auto 16px; border-collapse: collapse; font-size: 21px; text-align: center; } .n-tabla th, .n-tabla td { width: 33%; padding: 9px; border-bottom: 1px solid rgba(217,163,58,.5); } .n-tabla th { color: #f1dcc0; font-size: 18px; } .n-tabla em { font-style: normal; font-weight: 800; color: var(--oro-b); } .n-tabla b { color: #8dff7a; }
-@media (max-width: 1080px) { .n-nav { font-size: 18px; } .n-nav > a { padding: 10px; } .n-mercado { grid-template-columns: 1fr; } .n-lado { display: none; } }
+#gloria-boton { padding: 5px !important; } #gloria-boton span { display: none; }   /* en la tienda va solo la cara de Gloria, para no tapar los botones */
+@media (max-width: 1080px) { .n-nav { font-size: 18px; } .n-nav > a { padding: 10px; } .n-mercado { grid-template-columns: 1fr 170px; gap: 10px; } .n-cuadros { gap: 8px; } .n-cabeza { width: 58px; } .n-matriz button { font-size: 16px; gap: 6px; } .n-cuadro { padding: 0 6px 8px; } .n-cuadro h2 { margin: 0 -6px; font-size: 22px; } .n-resiste { font-size: 15px; } .n-resiste b { font-size: 16px; } .n-cuadro > .n-oro { font-size: 20px; padding: 7px; } .n-lado { padding: 10px; } .n-lado li { font-size: 15.5px; padding-left: 24px; } .n-lado .n-oro { font-size: 17px; } }
+@media (min-width: 821px) and (max-width: 1080px) {   /* teléfono acostado */
+  .n-barra { padding: 4px 14px; } .n-logo { font-size: 19px; } .n-logo img { height: 38px; } .n-nav { font-size: 16px; } .n-nav > a { white-space: nowrap; padding: 7px; } .n-nav > a svg, .n-nav > a img { display: none; } .n-nav .n-oro { padding: 7px 14px; font-size: 17px; }
+  .n-dos { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding: 12px 0; } .n-dos > div { padding: 0 12px; } .n-razas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } .n-razas button { font-size: 12.5px; } .n-colores { gap: 9px; } .n-colores button { width: 34px; height: 34px; } #compra_datos ul { font-size: 17px; } #compra_paso h3 { font-size: 22px; }
+  .n-placa { font-size: 23px; padding: 4px 30px 6px; margin-bottom: 10px; } .n-escena { padding-left: 14px; padding-right: 14px; } .n-mercado { grid-template-columns: 1fr 150px; } .n-cabeza { width: 48px; } .n-matriz { gap: 4px; } .n-matriz button { font-size: 15px; gap: 5px; padding-right: 2px; } .n-resiste { margin: 5px 0; font-size: 13.5px; } .n-resiste b { font-size: 14px; } .n-lado .n-oro { font-size: 16px; padding: 7px; }
+}
 @media (max-width: 820px) {
   .n-barra { padding: 7px 14px; flex-wrap: wrap; } .n-logo { font-size: 21px; } .n-logo img { height: 44px; } .n-logo small { font-size: 14px; }
   .n-menu { display: grid; gap: 6px; padding: 10px 6px; } .n-menu i { width: 32px; height: 4px; border-radius: 2px; background: var(--oro-b); }
@@ -764,16 +763,13 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
   .n-escena { padding: 0 12px 24px; } .n-placa { width: calc(100% + 24px); max-width: none; margin: 0 -12px 14px; border-radius: 0; border-width: 0 0 2px; font-size: 27px; padding: 8px; }
   .n-stud { grid-template-columns: 1fr; } .n-stud .n-caballo { max-height: 210px; margin-bottom: -4px; } .n-panel { padding: 12px 14px; } .n-fila { font-size: 23px; padding: 11px 4px; gap: 14px; } .n-fila > .cabeza, .n-fila > svg { width: 42px; height: 38px; } .n-monto strong { font-size: 32px; } .n-grande { min-height: 60px; font-size: 24px; }
   .n-lema { margin: 14px -12px -24px; font-size: 17px; }
-  .n-cuadros { grid-template-columns: 1fr; gap: 10px; } .n-cuadro { display: grid; grid-template-columns: 96px 1fr 104px; align-items: center; gap: 10px; padding: 0 10px 0 0; } .n-foto { margin: 0; padding: 6px 2px 0; height: 100%; display: flex; align-items: flex-end; border-bottom: 0; border-right: 2px solid var(--linea); }
-  .n-cuadro .n-info { padding: 8px 0; } .n-cuadro h2 { margin: 0 0 2px; font-size: 21px; } .n-resiste { font-size: 14.5px; } .n-resiste b { font-size: 20px; } .n-resiste i { height: 8px; margin: 2px 0 3px; } .n-resiste small { font-size: 14px; } .n-cuadro .n-oro { margin: 0; padding: 6px; font-size: 20px; }
+  .n-mercado { grid-template-columns: 1fr; } .n-cuadros { grid-template-columns: 1fr 1fr; } .n-cabeza { width: 60px; } .n-lado { display: grid; grid-template-columns: 105px 1fr; gap: 4px 12px; align-items: center; } .n-lado ul { margin: 0; } .n-lado .n-oro { grid-column: 1 / -1; }
   .n-compra { grid-template-columns: 1fr; } .n-compra .n-caballo { display: none; } .n-dos { grid-template-columns: 1fr; padding: 14px 0; } .n-dos > div { padding: 0 14px; } #compra_paso { border-left: 0; border-top: 2px solid var(--linea); margin-top: 12px; padding-top: 14px; gap: 9px; }
   #compra_datos h2 { font-size: 24px; float: left; line-height: 1.1; } #compra_datos h2 small { font-size: 18px; } .n-precio { float: right; margin: 0; font-size: 25px; } .n-precio img { width: 32px; } #compra_datos ul { clear: both; font-size: 19px; margin-top: 8px; padding-top: 6px; } #compra_paso h3 { font-size: 24px; } #compra_paso > .n-oro, #compra_paso > .n-vino { min-height: 50px; font-size: 22px; }
   .n-equipos { grid-template-columns: 1fr 1fr; gap: 9px; }
-  .n-cuadro { padding-right: 10px; } .n-cuadro .n-foto img { height: 100%; aspect-ratio: auto; }
   .n-stud .n-retrato, .n-compra .n-retrato { width: 62%; max-width: 230px; max-height: 210px; margin-bottom: 12px; }
-  .n-precios { gap: 6px; } .n-precios button { min-height: 50px; font-size: 16px; line-height: 1; padding: 2px; } .n-precios em { display: block; } .n-frenos { padding: 10px; } .n-frenos h2 { font-size: 22px; } .n-frenos ul { grid-template-columns: repeat(3, 1fr); gap: 6px; } .n-frenos li { font-size: 14.5px; padding: 5px 3px; } .n-frenos li b { font-size: 18px; } .n-frenos p { font-size: 16px; }
-  .n-quita { grid-template-columns: 1fr 1fr; gap: 8px; } .n-explica > p { font-size: 18px; } .n-tabla { font-size: 19px; } .n-resiste small { font-size: 16px; }
-  .n-caballos { grid-template-columns: 1fr 1fr; gap: 10px; } .n-caballos b { font-size: 19px; } .n-pie { padding-bottom: 80px; }
+  .n-quita { grid-template-columns: 1fr 1fr; gap: 8px; } .n-explica > p { font-size: 18px; } .n-tabla { font-size: 19px; }
+  .n-colores { clear: both; } .n-razas { clear: both; padding-top: 8px; } .n-pie { padding-bottom: 80px; }
 }
 </style>
 </head>
@@ -810,15 +806,9 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
     <!-- ===== MARKETPLACE ===== -->
     <section class="pantalla n-mercado" data-pantalla="marketplace">
         <div class="n-cuadros" id="vt_grilla"></div>
-        <div class="n-lado"><img src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><img src="/BDG_MiStud_Laurel_Derecho.png" alt=""><p>Tu habilidad marca la diferencia</p><img class="cabeza" src="/BDG_Cabeza_Caballo_Dorada.png" alt=""></div>
-        <p class="n-lema">Todas las razas, en todos los colores y en todos los precios. <button type="button" class="n-enlace" data-ir="los_frenos">¿Qué son los frenos?</button></p>
-    </section>
-
-    <!-- ===== VITRINA: todas las razas en todos los colores, en el precio escogido ===== -->
-    <section class="pantalla n-vitrina oculto" data-pantalla="vitrina">
-        <div class="n-precios" id="vitrina_precios" role="group" aria-label="Precio"></div>
-        <div class="n-panel n-frenos" id="vitrina_frenos"></div>
-        <div class="n-caballos" id="vitrina_caballos"></div>
+        <div class="n-lado"><img src="/BDG_Emblema_Herradura_Laurel.jpg" alt="">
+            <ul><li>Todos los caballos corren en todas las pistas</li><li>Cada raza, en todos los colores</li><li>Cuanto más cuesta, mayor resistencia a los frenos</li></ul>
+            <button type="button" class="n-oro" data-ir="los_frenos">¿Qué son los frenos?</button></div>
     </section>
 
     <!-- ===== COMPRA DE CABALLO: todo se hace aquí ===== -->
@@ -1505,14 +1495,13 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     // ----- VALORES AJUSTABLES: orden de los precios, colores que se venden y lista de frenos -----
     const VT_ORDEN = ["gratis", "plata", "platino", "diamante"];
     const COLORES_VITRINA = ["alazán", "castaño", "negro", "tordillo", "blanco"];
-    const LISTA_FRENOS = ["Ventolera", "Charcos", "Lluvia y nieve", "Noche", "Arena y pista nevada", "Calor"];
     const FOTO_RAZA = { "Americano": "Americano", "Árabe": "Arabe", "Cuarto de Milla": "Cuarto_de_Milla", "Inglés": "Real_Britanico" };
     const sinAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     function fotoCaballo(raza, color) {
         const r = FOTO_RAZA[raza] || FOTO_RAZA["Americano"], c = COLORES_VITRINA.includes(color) ? color : "castaño";
         return "/BDG_Caballo_" + r + "_" + sinAcento(c[0].toUpperCase() + c.slice(1)) + ".jpg";
     }
-    const TITULOS = { mi_stud: "MI STUD", marketplace: "MARKETPLACE", vitrina: "VITRINA", compra: "COMPRA DE CABALLO", recargar: "RECARGAR GLORIA", mis_caballos: "MIS CABALLOS", mi_equipo: "MI EQUIPO",
+    const TITULOS = { mi_stud: "MI STUD", marketplace: "MARKETPLACE", compra: "COMPRA DE CABALLO", recargar: "RECARGAR GLORIA", mis_caballos: "MIS CABALLOS", mi_equipo: "MI EQUIPO",
         codigo: "TENGO UN CÓDIGO", invita: "INVITA Y GANA", como_funciona: "CÓMO FUNCIONA", los_frenos: "LOS FRENOS", edicion_fundadora: "EDICIÓN FUNDADORA" };
     const RESISTE = (frena) => 100 - frena;  // lo que resiste es lo contrario de lo que lo frenan
     // Potencias: nombre, pieza del equipo y para qué sirve.
@@ -1551,24 +1540,23 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     function ir(cual, sinHistorial) {
         if (!TITULOS[cual]) cual = "marketplace";
         if (cual === "compra" && !compra.tipo) cual = "marketplace";
-        if (cual === "vitrina" && !vitrinaDe) cual = "marketplace";
         if (["mis_caballos", "mi_equipo"].includes(cual) && !jugador) { if (sesionLista) pedirEntrada(cual); cual = "mi_stud"; }
         if (pantalla === "compra" && cual !== "compra") guardarEntrada();
-        if (pantalla !== cual && ["mi_stud", "marketplace", "vitrina", "mi_equipo", "como_funciona"].includes(pantalla)) anterior = pantalla;
+        if (pantalla !== cual && ["mi_stud", "marketplace", "mi_equipo", "como_funciona"].includes(pantalla)) anterior = pantalla;
         pantalla = cual;
         document.querySelectorAll("[data-pantalla]").forEach((e) => e.classList.toggle("oculto", e.dataset.pantalla !== cual));
-        document.querySelectorAll(".n-nav [data-ir]").forEach((e) => e.classList.toggle("activo", e.dataset.ir === (["compra", "vitrina"].includes(cual) ? "marketplace" : ["mis_caballos", "mi_equipo"].includes(cual) ? "mi_stud" : cual)));
-        $("titulo_pantalla").textContent = cual === "vitrina" ? (TIPOS_CABALLO[vitrinaDe].gratis ? "CABALLO GRATIS" : "CABALLOS DE " + TIPOS_CABALLO[vitrinaDe].precio + " GLORIA") : TITULOS[cual];
+        document.querySelectorAll(".n-nav [data-ir]").forEach((e) => e.classList.toggle("activo", e.dataset.ir === (cual === "compra" ? "marketplace" : ["mis_caballos", "mi_equipo"].includes(cual) ? "mi_stud" : cual)));
+        $("titulo_pantalla").textContent = TITULOS[cual];
+        $("titulo_pantalla").classList.toggle("n-con-lema", cual === "marketplace");
         $("zona_guardar").classList.toggle("oculto", !["mis_caballos", "mi_equipo"].includes(cual));
         $("boton_volver").classList.toggle("oculto", ["mi_stud", "marketplace", "compra"].includes(cual));
-        document.body.classList.toggle("en-vitrina", cual === "vitrina");
         $("menu").classList.remove("abierto"); $("boton_menu").setAttribute("aria-expanded", "false");
         if (!sinHistorial) history.pushState(null, "", "#" + cual);
         scrollTo(0, 0);
     }
     function pantallaDelEnlace() {           // también sirven los enlaces de antes
         const h = decodeURIComponent(location.hash.slice(1));
-        return ({ seccion_stud: "mi_stud", vitrina: vitrinaDe ? "vitrina" : "marketplace", "edicion-fundadora": "edicion_fundadora", explorar: "marketplace" })[h] || (TITULOS[h] ? h : "marketplace");
+        return ({ seccion_stud: "mi_stud", vitrina: "marketplace", "edicion-fundadora": "edicion_fundadora", explorar: "marketplace" })[h] || (TITULOS[h] ? h : "marketplace");
     }
     let sesionLista = false;
     addEventListener("popstate", () => ir(pantallaDelEnlace(), true));
@@ -1576,47 +1564,29 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         const b = ev.target.closest("[data-ir]");
         if (b) { ev.preventDefault(); ir(b.dataset.ir); }
     });
-    $("boton_volver").addEventListener("click", () => ir(pantalla === "vitrina" ? "marketplace" : ["mis_caballos", "mi_equipo"].includes(pantalla) ? "mi_stud" : compra.tipo && pantalla === "recargar" ? "compra" : anterior));
+    $("boton_volver").addEventListener("click", () => ir(["mis_caballos", "mi_equipo"].includes(pantalla) ? "mi_stud" : compra.tipo && pantalla === "recargar" ? "compra" : anterior));
     $("boton_menu").addEventListener("click", () => $("boton_menu").setAttribute("aria-expanded", $("menu").classList.toggle("abierto")));
 
     // ---------- Marketplace ----------
     function barraResiste(f) {
         const r = RESISTE(f[0]);
-        return '<div class="n-resiste"><span>Resistencia</span><b>' + r + ' %</b><i><u style="width:' + r + '%"></u></i>' + (r === 100 ? "<small>Todoterreno</small>" : "") + "</div>";
+        return '<div class="n-resiste"><span>Resistencia <b>' + (r === 100 ? "Todoterreno" : r + " %") + '</b></span><i><u style="width:' + r + '%"></u></i>' + "</div>";
     }
     const nombrePrecio = (tp) => tp.gratis ? "Gratis" : "<em>" + tp.precio + "</em> Gloria";
-    $("vt_grilla").innerHTML = VT_ORDEN.map((tipo) => {
+    // Cuatro precios × cuatro razas. El color se cruza: ninguna raza ni ningún precio queda amarrado a un color.
+    const cabeza = (raza, color) => '<span class="n-cabeza" style="background-position:' + (RAZAS_A_LA_VENTA.findIndex((r) => r.valor === raza) / 3 * 100) + "% " + (COLORES_VITRINA.indexOf(color) / 4 * 100) + '%"></span>';
+    $("vt_grilla").innerHTML = VT_ORDEN.map((tipo, p) => {
         const tp = TIPOS_CABALLO[tipo];
-        return '<article class="n-cuadro" data-cuadro="' + tipo + '"><div class="n-foto"><img src="/BDG_Miniatura_Vitrina.jpg" alt=""></div>' +
-            '<div class="n-info"><h2>' + nombrePrecio(tp) + "</h2>" + barraResiste(tp.frenos) + "</div>" +
-            '<button type="button" class="n-oro">Ver caballos</button></article>';
+        return '<article class="n-cuadro" data-cuadro="' + tipo + '"><h2>' + nombrePrecio(tp) + "</h2>" + barraResiste(tp.frenos) +
+            '<div class="n-matriz">' + RAZAS_A_LA_VENTA.map((r, k) => { const color = COLORES_VITRINA[(p + k * 2) % COLORES_VITRINA.length];
+                return '<button type="button" data-raza="' + r.valor + '" data-color="' + color + '">' + cabeza(r.valor, color) + "<b>" + nombreRaza(r.valor) + "</b></button>"; }).join("") + "</div>" +
+            '<button type="button" class="n-oro">' + (tp.gratis ? "Obtener" : "Comprar") + "</button></article>";
     }).join("");
     $("vt_grilla").addEventListener("click", (ev) => {
-        const b = ev.target.closest("[data-cuadro]");
-        if (b) abrirVitrina(b.dataset.cuadro);
-    });
-
-    // ---------- Vitrina: todas las razas en todos los colores ----------
-    // se turnan raza y color, para que ninguna raza quede amarrada a un color ni salga primero siempre
-    const EN_VITRINA = [];
-    COLORES_VITRINA.forEach((_, i) => RAZAS_A_LA_VENTA.forEach((r, k) => EN_VITRINA.push({ raza: r.valor, color: COLORES_VITRINA[(i + k * 2) % COLORES_VITRINA.length] })));
-    let vitrinaDe = "";
-    function abrirVitrina(tipo) {
-        vitrinaDe = tipo;
-        const tp = TIPOS_CABALLO[tipo], r = RESISTE(tp.frenos[0]);
-        $("vitrina_precios").innerHTML = VT_ORDEN.map((t) => '<button type="button" data-precio="' + t + '" aria-pressed="' + (t === tipo) + '">' + nombrePrecio(TIPOS_CABALLO[t]) + "</button>").join("");
-        $("vitrina_frenos").innerHTML = "<h2>Resistencia" + (r === 100 ? ": Todoterreno" : "") + "</h2><ul>" +
-            LISTA_FRENOS.map((f) => "<li><span>" + f + "</span><b>" + r + " %</b></li>").join("") + '</ul><button type="button" class="n-enlace" data-ir="los_frenos">¿Qué son los frenos?</button>';
-        const lista = vtRazaPedida ? EN_VITRINA.filter((c) => c.raza === vtRazaPedida.valor).concat(EN_VITRINA.filter((c) => c.raza !== vtRazaPedida.valor)) : EN_VITRINA;
-        $("vitrina_caballos").innerHTML = lista.map((c) => '<button type="button" data-raza="' + c.raza + '" data-color="' + c.color + '"><img loading="lazy" src="' + fotoCaballo(c.raza, c.color) + '" alt="">' +
-            "<b>" + nombreRaza(c.raza) + "</b><span>" + c.color + "</span><i>" + (tp.gratis ? "Obtener" : "Comprar") + "</i></button>").join("");
-        if (pantalla === "vitrina") { const y = scrollY; ir("vitrina", true); scrollTo(0, y); } else ir("vitrina");
-    }
-    $("vitrina_precios").addEventListener("click", (ev) => { const b = ev.target.closest("[data-precio]"); if (b) abrirVitrina(b.dataset.precio); });
-    $("vitrina_caballos").addEventListener("click", (ev) => {
-        const b = ev.target.closest("[data-raza]");
-        if (!b) return;
-        compra = { tipo: vitrinaDe, raza: b.dataset.raza, color: b.dataset.color, paso: "confirmar", texto: "" };
+        const cuadro = ev.target.closest("[data-cuadro]");
+        if (!cuadro || !ev.target.closest("button")) return;
+        const b = ev.target.closest("[data-raza]") || cuadro.querySelector(vtRazaPedida ? '[data-raza="' + vtRazaPedida.valor + '"]' : "[data-raza]");
+        compra = { tipo: cuadro.dataset.cuadro, raza: b.dataset.raza, color: b.dataset.color, paso: "confirmar", texto: "" };
         pintarCompra(); ir("compra");
         if (jugador) cargarSaldo().then(pintarCompra);
     });
@@ -1631,7 +1601,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if ($("compra_paso").contains($("pantalla_entrada"))) guardarEntrada();
         $("compra_caballo").src = fotoCaballo(c.raza, c.color); $("compra_caballo").alt = raza + " " + c.color;
         $("compra_datos").innerHTML = "<h2>" + raza + "<small>" + c.color + '</small></h2><p class="n-precio">' + (tp.gratis ? "Gratis" : '<img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><em>' + tp.precio + "</em> Gloria") + "</p>" +
-            "<ul><li>Corre en todas las distancias y pistas</li><li>" + "Resistencia: " + (tp.frenos[0] ? RESISTE(tp.frenos[0]) + " %" : "Todoterreno") + "</li></ul>";
+            (["espera", "listo"].includes(c.paso) ? "" : '<div class="n-razas">' + RAZAS_A_LA_VENTA.map((r) => '<button type="button" data-raza="' + r.valor + '" aria-pressed="' + (r.valor === c.raza) + '">' + cabeza(r.valor, c.color) + "<b>" + nombreRaza(r.valor) + "</b></button>").join("") + "</div>" +
+            '<div class="n-colores">' + COLORES_VITRINA.map((k) => '<button type="button" data-color="' + k + '" aria-pressed="' + (k === c.color) + '" aria-label="' + k + '" style="background:' + PELAJES[k] + '"></button>').join("") + "</div>") +
+            "<ul><li>Corre en todas las pistas</li><li>" + "Resistencia: " + (tp.frenos[0] ? RESISTE(tp.frenos[0]) + " %" : "Todoterreno") + "</li></ul>";
         const b = (que, texto, clase) => '<button type="button" class="' + (clase || "n-oro") + '" data-hacer="' + que + '">' + texto + "</button>";
         const falta = vtSaldo === null ? 0 : Math.ceil((tp.precio - vtSaldo) * 100) / 100;
         $("compra_paso").innerHTML = c.paso === "entrar" ? "" :
@@ -1669,12 +1641,19 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                 : e.message || "No se pudo completar. Intenta de nuevo.");
         }
     }
+    $("compra_datos").addEventListener("click", (ev) => {     // cambiar la raza o el color aquí mismo
+        const b = ev.target.closest("button");
+        if (!b || ["espera", "listo"].includes(compra.paso)) return;
+        if (b.dataset.raza) compra.raza = b.dataset.raza;
+        if (b.dataset.color) compra.color = b.dataset.color;
+        pintarCompra();
+    });
     $("compra_paso").addEventListener("click", (ev) => {
         const h = ev.target.closest("button[data-hacer]");
         if (!h) return;
         const que = h.dataset.hacer;
         if (que === "si") { if (jugador) vtComprar(); else vtIr("entrar"); }
-        if (que === "cancelar") { compra = { tipo: "" }; ir(vitrinaDe ? "vitrina" : "marketplace"); }
+        if (que === "cancelar") { compra = { tipo: "" }; ir("marketplace"); }
         if (que === "stud") { compra = { tipo: "" }; ir("mis_caballos"); }
         if (que === "recargar") { $("monto_recarga").value = Math.max(1, Math.ceil(TIPOS_CABALLO[compra.tipo].precio - (vtSaldo || 0))); ir("recargar"); }
     });
