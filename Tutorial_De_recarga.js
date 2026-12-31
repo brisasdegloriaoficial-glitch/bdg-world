@@ -74,7 +74,7 @@ const AJUSTES_TUTORIAL = {
     // dónde va el aviso (si el sitio no existe en esa página, se salta)
     const lugares = [
         [".botones-portada", "antes"],      // página principal
-        [".pagina > .titulo", "despues"],   // Marketplace
+        [".n-tutorial", "despues"],   // Marketplace y Mi Stud: pantalla Recargar
         ["#seccion_fortuna .palabra-recarga", "antes"] // Mi Stud
     ];
     lugares.forEach(([selector, donde]) => {

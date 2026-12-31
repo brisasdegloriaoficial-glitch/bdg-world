@@ -25,10 +25,10 @@
   La vitrina acepta ?raza= para llegar filtrada desde la página principal.
 -->
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500;600;700;800&family=Noto+Serif:wght@500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Montserrat:wght@500;600;700;800&family=Noto+Serif:wght@600;700;800&family=Fira+Sans+Condensed:wght@600;700;800&display=swap');
 
     :root {
-        --noche: #0b0f19; --tarjeta: #111827; --borde: #273048;
+        --noche: #1d070b; --tarjeta: #2b0d13; --borde: #6b3a2a;
         --dorado: #c5a059; --dorado-claro: #f3e5ab; --bronce: #785a28;
         --cobre: #b87333; --plata: #b9c2cc; --oro: #d4af37;
         --texto: #e2e8f0; --suave: #94a3b8;
@@ -38,7 +38,7 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
     .oculto { display: none !important; }
-    .pagina { max-width: 460px; margin: 0 auto; padding-bottom: 28px; background: radial-gradient(130% 40% at 50% 20%, #17213b 0%, var(--noche) 70%); min-height: 100vh; }
+    .pagina { max-width: 460px; margin: 0 auto; padding-bottom: 28px; background: radial-gradient(130% 40% at 50% 20%, #3d0f18 0%, var(--noche) 70%); min-height: 100vh; }
     .foil { background: linear-gradient(180deg, #fff6d2 0%, #f0d68f 30%, #c5a059 58%, #8f6d2b 82%, #e9cd84 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .marco { border: 1.5px solid #c5a059; box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 14px rgba(212,175,55,.35), inset 0 0 18px rgba(212,175,55,.12); }
     :focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
@@ -46,17 +46,17 @@
     /* ---------- cabecera ---------- */
     .cabecera { position: relative; height: 118px; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
     .cabecera > img.fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-    .cabecera::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,15,25,.75) 0%, rgba(11,15,25,.35) 50%, rgba(11,15,25,.75) 100%), linear-gradient(180deg, rgba(11,15,25,0) 55%, var(--noche) 100%); }
+    .cabecera::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(29,7,11,.75) 0%, rgba(29,7,11,.35) 50%, rgba(29,7,11,.75) 100%), linear-gradient(180deg, rgba(29,7,11,0) 55%, var(--noche) 100%); }
     .cabecera > :not(.fondo) { position: relative; z-index: 1; }
     .logo img { display: block; height: 70px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.6); }
     .saldos { display: flex; flex-direction: column; gap: 7px; }
-    .saldo { height: 34px; min-width: 128px; display: flex; align-items: center; gap: 7px; padding: 0 4px 0 3px; border-radius: 999px; background: rgba(11,15,25,.85); border: 1.5px solid #8f6d2b; box-shadow: 0 0 10px rgba(212,175,55,.25); }
+    .saldo { height: 34px; min-width: 128px; display: flex; align-items: center; gap: 7px; padding: 0 4px 0 3px; border-radius: 999px; background: rgba(29,7,11,.85); border: 1.5px solid #8f6d2b; box-shadow: 0 0 10px rgba(212,175,55,.25); }
     .saldo img { width: 28px; height: 28px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
     .saldo b { flex: 1; text-align: right; font-weight: 800; font-size: 14px; color: #fff; }
     .saldo .mas { width: 25px; height: 25px; border-radius: 7px; display: grid; place-items: center; background: linear-gradient(180deg, #fff1bd, #c5a059 60%, #8f6d2b); color: #1a1205; font-weight: 800; font-size: 18px; line-height: 1; border: 1px solid #5a4010; }
 
     /* ---------- título ---------- */
-    .titulo { position: relative; margin: 4px 10px 0; height: 62px; display: flex; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(180deg, #151d33, #0d1322); border-top: 1.5px solid #c5a059; border-bottom: 1.5px solid #c5a059; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+    .titulo { position: relative; margin: 4px 10px 0; height: 62px; display: flex; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(180deg, #4a0e1b, #2a0c12); border-top: 1.5px solid #c5a059; border-bottom: 1.5px solid #c5a059; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
     .titulo h1 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 31px; letter-spacing: 2px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.8)); }
     .titulo .bolsa { width: 34px; height: 34px; }
     .titulo .separa { width: 1.5px; height: 34px; background: linear-gradient(180deg, transparent, #c5a059, transparent); }
@@ -72,7 +72,7 @@
         radial-gradient(circle at 88% 6%, rgba(255,236,170,.5) 0, rgba(255,236,170,0) 13%),
         radial-gradient(circle at 50% 2%, rgba(255,236,170,.35) 0, rgba(255,236,170,0) 18%),
         radial-gradient(ellipse 90% 40% at 50% 100%, rgba(212,175,55,.35), rgba(212,175,55,0) 70%),
-        linear-gradient(180deg, rgba(20,32,70,.55), rgba(11,15,25,.2) 50%, rgba(11,15,25,.65)); }
+        linear-gradient(180deg, rgba(20,32,70,.55), rgba(29,7,11,.2) 50%, rgba(29,7,11,.65)); }
     .destacada .chispas { position: absolute; inset: 0; background-image: radial-gradient(circle, #ffd76a 0 1.2px, transparent 1.6px), radial-gradient(circle, #ffe9a8 0 1px, transparent 1.4px);
         background-size: 53px 41px, 37px 59px; background-position: 7px 11px, 23px 3px; opacity: .45;
         -webkit-mask-image: linear-gradient(180deg, transparent 40%, #000 100%); mask-image: linear-gradient(180deg, transparent 40%, #000 100%); }
@@ -83,8 +83,8 @@
     .destacada h2 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 32px; line-height: 1.05; filter: drop-shadow(0 3px 4px rgba(0,0,0,.85)); }
     .destacada .sub { margin-top: 5px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 14px; color: #fff; text-shadow: 0 1px 4px #000; }
     .razas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 14px; }
-    .raza { position: relative; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(197,160,89,.45); background: #0d1322; text-align: center; }
-    .raza .foto { height: 116px; background-size: cover; background-repeat: no-repeat; background-color: #0d1322; }
+    .raza { position: relative; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(197,160,89,.45); background: #2a0c12; text-align: center; }
+    .raza .foto { height: 116px; background-size: cover; background-repeat: no-repeat; background-color: #2a0c12; }
     .raza .rotulo { padding: 6px 2px; min-height: 54px; display: flex; flex-direction: column; justify-content: center; font-weight: 800; font-size: 10.5px; line-height: 1.15; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); border-top: 1px solid rgba(255,255,255,.25); }
     .raza .rotulo small { font-weight: 600; font-size: 9.5px; opacity: .9; margin-top: 2px; }
     .r-azul .rotulo { background: linear-gradient(180deg, #2f62c9, #173a86); }
@@ -100,20 +100,20 @@
     .comprar small { position: relative; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: .5px; padding: 3px 7px; border-radius: 6px; background: #1a1205; color: var(--dorado-claro); }
     .comprar:disabled { filter: grayscale(.6) brightness(.8); cursor: wait; }
     .tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .tipo { padding: 7px 4px; border-radius: 9px; border: 1.5px solid rgba(197,160,89,.45); background: #0d1322; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .tipo { padding: 7px 4px; border-radius: 9px; border: 1.5px solid rgba(197,160,89,.45); background: #2a0c12; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer; }
     .tipo small { display: block; font-weight: 700; font-size: 10.5px; color: var(--dorado-claro); }
     .tipo.incognita { opacity: .55; cursor: not-allowed; border-style: dashed; }
     .tipo.gratis { border-color: #3ddc84; color: #b9ffd6; }
     .tipo.gratis small { color: #3ddc84; }
     .tipo.activo { border-color: #ffe9a8; box-shadow: 0 0 0 2px rgba(255,233,168,.35), 0 0 12px rgba(255,214,106,.6); }
     .pestanas { display: flex; gap: 6px; margin-top: 12px; justify-content: center; }
-    .pestana { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #8f6d2b; background: #0b0f19; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .pestana { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #8f6d2b; background: #1d070b; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer; }
     .pestana.activa { background: linear-gradient(180deg, #fff1bd, #c5a059); color: #1a1205; }
     .segmentos { margin-top: 10px; display: grid; gap: 7px; text-align: left; }
     .segmento b { display: block; font-size: 11.5px; color: var(--dorado-claro); margin-bottom: 3px; }
     .segmento b small { color: #cbd5e1; font-weight: 600; }
     .chips { display: flex; flex-wrap: wrap; gap: 5px; }
-    .chip { padding: 5px 10px; border-radius: 999px; border: 1.3px solid #3a4560; background: #0d1322; color: #e5e7eb; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .chip { padding: 5px 10px; border-radius: 999px; border: 1.3px solid #3a4560; background: #2a0c12; color: #e5e7eb; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .chip.si { border-color: #ffe9a8; background: linear-gradient(180deg, #fff1bd, #c5a059); color: #1a1205; }
     .chip.fijo { cursor: default; opacity: .9; }
     .pago { margin-top: 9px; font-size: 10.5px; color: #cbd5e1; line-height: 1.5; }
@@ -134,10 +134,10 @@
     .acceso-stud b { display: block; font-family: 'Cinzel', serif; font-weight: 800; font-size: 27px; letter-spacing: 2px; background: linear-gradient(180deg, #fff6d2 0%, #f0d68f 35%, #d4af37 65%, #fff1bd 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 6px rgba(255,214,106,.75)); }
     .acceso-stud small { color: #e5e7eb; font-size: 12px; font-weight: 600; }
     .acceso-stud .flecha { color: var(--dorado-claro); font-size: 30px; font-weight: 800; }
-    .stud { margin-top: 14px; padding: 16px 14px 18px; border-radius: 16px; background: linear-gradient(180deg, #121a2e, #0b1020); text-align: center; }
+    .stud { margin-top: 14px; padding: 16px 14px 18px; border-radius: 16px; background: linear-gradient(180deg, #360f17, #220a0f); text-align: center; }
     .stud h2 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 26px; letter-spacing: 1px; }
     .stud .sub { margin: 12px 0 6px; font-family: 'Cinzel', serif; font-weight: 600; font-size: 14px; color: #fff; }
-    .stud input.nombre-stud { width: 80%; max-width: 360px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--dorado); background: #0d1322; color: #fff; font-size: 16px; font-weight: 700; text-align: center; }
+    .stud input.nombre-stud { width: 80%; max-width: 360px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--dorado); background: #2a0c12; color: #fff; font-size: 16px; font-weight: 700; text-align: center; }
     .stud .vista-stud { display: flex; justify-content: center; margin: 6px 0; }
     .stud .colores { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px auto 2px; max-width: 420px; }
     .stud .colores b { flex-basis: 100%; font-size: 11.5px; color: var(--dorado-claro); }
@@ -145,7 +145,7 @@
     .stud .color.si { border-color: #ffe9a8; box-shadow: 0 0 0 2px rgba(255,233,168,.5), 0 0 10px rgba(255,214,106,.7); }
     .stud .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
     .stud-caballos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; text-align: left; }
-    .ficha-caballo { border-radius: 12px; border: 1.5px solid rgba(197,160,89,.55); background: #0d1322; padding: 10px; font-size: 11.5px; color: #e5e7eb; line-height: 1.55; }
+    .ficha-caballo { border-radius: 12px; border: 1.5px solid rgba(197,160,89,.55); background: #2a0c12; padding: 10px; font-size: 11.5px; color: #e5e7eb; line-height: 1.55; }
     .ficha-caballo b.cod { display: block; font-family: 'Cinzel', serif; font-size: 15px; color: var(--dorado-claro); }
     .ficha-caballo .mantilla { height: 7px; border-radius: 4px; margin: 4px 0 6px; }
     .ficha-caballo span { color: var(--dorado-claro); font-weight: 700; }
@@ -154,18 +154,18 @@
     .ficha-caballo .pelajes { justify-content: flex-start; gap: 5px; margin: 4px 0 2px; }
     .ficha-caballo .pelaje { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #3a4560; cursor: pointer; }
     .ficha-caballo .pelaje.si { border-color: #ffe9a8; box-shadow: 0 0 0 2px rgba(255,233,168,.5); }
-    .ficha-caballo input.nombre-caballo { width: 100%; margin: 5px 0 2px; padding: 6px 8px; border-radius: 8px; border: 1.3px solid var(--dorado); background: #111827; color: #fff; font-size: 12px; font-weight: 700; }
+    .ficha-caballo input.nombre-caballo { width: 100%; margin: 5px 0 2px; padding: 6px 8px; border-radius: 8px; border: 1.3px solid var(--dorado); background: #2b0d13; color: #fff; font-size: 12px; font-weight: 700; }
     .ficha-caballo small { color: #9aa4b5; }
     .ficha-caballo .una-vez { color: #fca5a5; font-weight: 700; }
     .ficha-caballo i.pelaje { display: inline-block; cursor: default; }
     .ficha-caballo .nombre-pelaje { color: #fff; font-weight: 700; display: inline-block; }
     .ficha-caballo .nombre-pelaje::first-letter { text-transform: uppercase; }
     .stud-equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ranura { border-radius: 12px; border: 1.5px dashed #3a4560; background: #0d1322; padding: 6px 4px 8px; font-size: 11px; color: #cbd5e1; }
+    .ranura { border-radius: 12px; border: 1.5px dashed #3a4560; background: #2a0c12; padding: 6px 4px 8px; font-size: 11px; color: #cbd5e1; }
     .ranura.lleno { border-style: solid; border-color: var(--dorado); }
     .ranura .dibujo { opacity: .35; }
     .ranura.lleno .dibujo { opacity: 1; }
-    .ranura select { width: 92%; margin-top: 4px; padding: 4px; border-radius: 7px; background: #111827; color: #fff; border: 1px solid #3a4560; font-size: 11px; }
+    .ranura select { width: 92%; margin-top: 4px; padding: 4px; border-radius: 7px; background: #2b0d13; color: #fff; border: 1px solid #3a4560; font-size: 11px; }
     .stud .vacio { font-size: 12.5px; color: #cbd5e1; padding: 8px; }
     .aviso.bien { color: #6ee7b7; }
 
@@ -189,9 +189,9 @@
 
     /* ---------- categorías ---------- */
     .categorias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 0 12px; }
-    .categoria { display: block; border-radius: 10px; overflow: hidden; background: #0d1322; text-align: left; }
+    .categoria { display: block; border-radius: 10px; overflow: hidden; background: #2a0c12; text-align: left; }
     .categoria img { display: block; width: 100%; height: auto; }
-    .categoria .nombre { height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 6px; background: linear-gradient(180deg, #121a2e, #0a0f1b); border-top: 1px solid rgba(197,160,89,.5); }
+    .categoria .nombre { height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 6px; background: linear-gradient(180deg, #360f17, #0a0f1b); border-top: 1px solid rgba(197,160,89,.5); }
     .categoria .nombre b { flex: 1; text-align: center; font-family: 'Cinzel', serif; font-weight: 800; font-size: 10.5px; line-height: 1.1; color: #fff; }
     .categoria .nombre svg { flex: none; }
     .categoria.activa { box-shadow: 0 0 0 1px #000, 0 0 0 3px #ffe9a8, 0 0 18px rgba(255,214,106,.7); }
@@ -199,7 +199,7 @@
     /* ---------- banner de monedas ---------- */
     .fortuna { position: relative; margin: 18px 12px 0; border-radius: 14px; overflow: hidden; display: flex; align-items: center; min-height: 128px; }
     .fortuna .escena { position: absolute; inset: 0; background: url(/Hero_Poster.jpg) center 70% / cover; filter: brightness(.28) saturate(1.3) sepia(.35); }
-    .fortuna .luz { position: absolute; inset: 0; background: radial-gradient(circle at 18% 60%, rgba(255,205,90,.45), rgba(255,205,90,0) 38%), linear-gradient(90deg, rgba(11,15,25,0), rgba(11,15,25,.35)); }
+    .fortuna .luz { position: absolute; inset: 0; background: radial-gradient(circle at 18% 60%, rgba(255,205,90,.45), rgba(255,205,90,0) 38%), linear-gradient(90deg, rgba(29,7,11,0), rgba(29,7,11,.35)); }
     .fortuna .cofre { position: relative; width: 116px; height: 116px; flex: none; margin-left: 2px; }
     .fortuna .cofre svg { position: absolute; left: 6px; top: 16px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
     .fortuna .cofre img { position: absolute; filter: drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
@@ -207,7 +207,7 @@
     .fortuna h4 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 17px; line-height: 1.1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.8)); }
     .fortuna p { margin-top: 5px; font-size: 11.5px; line-height: 1.4; color: #fff; text-shadow: 0 1px 3px #000; }
     .recarga { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .recarga input { width: 110px; height: 36px; border-radius: 9px; border: 1.5px solid #8f6d2b; background: #0b0f19; color: #fff; font-weight: 800; font-size: 15px; padding: 0 9px; }
+    .recarga input { width: 110px; height: 36px; border-radius: 9px; border: 1.5px solid #8f6d2b; background: #1d070b; color: #fff; font-weight: 800; font-size: 15px; padding: 0 9px; }
     .recarga .unidad { font-weight: 800; color: var(--dorado-claro); font-size: 13px; }
     .recarga .aviso { flex-basis: 100%; }
     .fortuna p.cambio { font-size: 10.5px; color: var(--dorado-claro); margin-top: 3px; font-weight: 700; }
@@ -294,11 +294,11 @@
     .presenta { margin: 0 12px; }
     .presenta .lema { text-align: center; font-family: 'Cinzel', serif; font-weight: 800; font-size: 15px; line-height: 1.45; letter-spacing: .5px; margin: 0 6px 12px; }
     .presenta .lema small { display: block; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; color: var(--suave); letter-spacing: 0; margin-top: 4px; }
-    .punto-mk { background: linear-gradient(180deg, #141c30, #0e1424); border: 1px solid #2f3a57; border-left: 3px solid var(--dorado); border-radius: 12px; padding: 12px 13px; margin-bottom: 9px; }
+    .punto-mk { background: linear-gradient(180deg, #141c30, #2a0c12); border: 1px solid #2f3a57; border-left: 3px solid var(--dorado); border-radius: 12px; padding: 12px 13px; margin-bottom: 9px; }
     .punto-mk h4 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--dorado-claro); margin-bottom: 5px; }
     .punto-mk h4 span { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1bd, #c5a059 60%, #8f6d2b); color: #1a1205; font-size: 13px; }
     .punto-mk p { font-size: 13px; line-height: 1.5; color: var(--texto); }
-    .punto-mk .nota { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: rgba(11,15,25,.7); font-size: 11.5px; line-height: 1.5; color: var(--suave); }
+    .punto-mk .nota { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: rgba(29,7,11,.7); font-size: 11.5px; line-height: 1.5; color: var(--suave); }
     .punto-mk .nota b { color: var(--dorado-claro); font-weight: 700; }
     .punto-mk details.explica { margin-top: 7px; }
     .punto-mk details.explica summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--dorado-claro); padding: 4px 10px; border: 1px solid var(--dorado); border-radius: 999px; }
@@ -351,13 +351,13 @@
     }
 
     /* ---------- oferta de lanzamiento y monedas (19-nov) ---------- */
-    .promo-lanzamiento { margin: 4px auto 12px; max-width: 440px; padding: 10px 16px; border-radius: 10px; text-align: center; background: linear-gradient(180deg, rgba(20,26,42,.92), rgba(11,15,25,.92)); border: 1.5px solid #c5a059; box-shadow: 0 0 14px rgba(212,175,55,.35), inset 0 0 14px rgba(212,175,55,.12); }
+    .promo-lanzamiento { margin: 4px auto 12px; max-width: 440px; padding: 10px 16px; border-radius: 10px; text-align: center; background: linear-gradient(180deg, rgba(20,26,42,.92), rgba(29,7,11,.92)); border: 1.5px solid #c5a059; box-shadow: 0 0 14px rgba(212,175,55,.35), inset 0 0 14px rgba(212,175,55,.12); }
     .promo-lanzamiento b { display: block; font-family: 'Cinzel', serif; font-weight: 800; font-size: 17px; letter-spacing: .5px; background: linear-gradient(180deg, #fff6d2 0%, #f0d68f 35%, #c5a059 70%, #e9cd84 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .promo-lanzamiento span { display: block; margin-top: 3px; font-size: 12.5px; color: #e2e8f0; }
     .vias-monedas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: 8px; }
     .vias-monedas span { font-size: 13px; color: #fff; text-shadow: 0 1px 3px #000; }
     .vias-monedas span b { color: #ffe9a8; font-weight: 800; }
-    .vias-monedas span:not(.o) { padding: 6px 12px; border-radius: 8px; background: rgba(11,15,25,.65); border: 1px solid rgba(240,214,143,.7); }
+    .vias-monedas span:not(.o) { padding: 6px 12px; border-radius: 8px; background: rgba(29,7,11,.65); border: 1px solid rgba(240,214,143,.7); }
     .vias-monedas .o { font-family: 'Cinzel', serif; color: var(--dorado-claro); font-weight: 800; }
     @media (min-width: 760px) { .promo-lanzamiento b { font-size: 20px; } .promo-lanzamiento span { font-size: 14px; } .vias-monedas span { font-size: 15px; } }
 
@@ -375,9 +375,9 @@
     /* ===== cofre de arriba (fortuna2) ===== */
     .fortuna2 { position: relative; margin: 6px 0 16px; border-radius: 14px; overflow: hidden; }
     .fortuna2 .escena { position: absolute; inset: 0; background: url(/Hero_Poster.jpg) center 70% / cover; filter: brightness(.34) saturate(1.25); }
-    .fortuna2 .luz { position: absolute; inset: 0; background: radial-gradient(circle at 25% 45%, rgba(255,205,90,.30), rgba(255,205,90,0) 40%), linear-gradient(180deg, rgba(11,15,25,.55), rgba(11,15,25,.2) 40%, rgba(11,15,25,.85)); }
+    .fortuna2 .luz { position: absolute; inset: 0; background: radial-gradient(circle at 25% 45%, rgba(255,205,90,.30), rgba(255,205,90,0) 40%), linear-gradient(180deg, rgba(29,7,11,.55), rgba(29,7,11,.2) 40%, rgba(29,7,11,.85)); }
     .emblema-fortuna { display: block; width: 110px; margin: -16px auto 2px; mix-blend-mode: lighten; }
-    .fortuna2 { border: 2px solid #d4af37; box-shadow: 0 0 18px rgba(212,175,55,.35), inset 0 0 0 4px rgba(11,15,25,.9), inset 0 0 0 5px rgba(212,175,55,.6); }
+    .fortuna2 { border: 2px solid #d4af37; box-shadow: 0 0 18px rgba(212,175,55,.35), inset 0 0 0 4px rgba(29,7,11,.9), inset 0 0 0 5px rgba(212,175,55,.6); }
     .fortuna2 .contenido { position: relative; padding: 16px 12px 16px; text-align: center; }
     .fortuna2 .titulo-fortuna { font-family: 'Cinzel', serif; font-weight: 800; font-size: 21px; line-height: 1.15; filter: drop-shadow(0 2px 2px rgba(0,0,0,.8)); }
     .divisor-fortuna { display: flex; align-items: center; gap: 8px; margin: 8px 20px 4px; }
@@ -388,11 +388,11 @@
     .fortuna2 .cofre { position: relative; width: 50%; aspect-ratio: 1; flex: none; }
     .fortuna2 .cofre img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.7)); }
     .opciones-monedas { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .opcion-moneda { display: flex; align-items: center; gap: 8px; padding: 8px 8px; border-radius: 14px; background: rgba(11,15,25,.85); border: 1.5px solid #d4af37; box-shadow: 0 0 10px rgba(212,175,55,.3); color: #fff; text-align: left; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; line-height: 1.2; cursor: pointer; }
+    .opcion-moneda { display: flex; align-items: center; gap: 8px; padding: 8px 8px; border-radius: 14px; background: rgba(29,7,11,.85); border: 1.5px solid #d4af37; box-shadow: 0 0 10px rgba(212,175,55,.3); color: #fff; text-align: left; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; line-height: 1.2; cursor: pointer; }
     .opcion-moneda img { width: 36px; height: 36px; flex: none; }
     .opcion-moneda span { flex: 1; }
     .opcion-moneda b { color: #d4af37; font-size: 22px; }
-    .saldo2 { display: flex; align-items: center; gap: 10px; margin-top: 10px; height: 46px; padding: 0 6px; border-radius: 999px; background: rgba(11,15,25,.88); border: 1.5px solid #d4af37; }
+    .saldo2 { display: flex; align-items: center; gap: 10px; margin-top: 10px; height: 46px; padding: 0 6px; border-radius: 999px; background: rgba(29,7,11,.88); border: 1.5px solid #d4af37; }
     .saldo2 img { width: 36px; height: 36px; }
     .saldo2 .nombre { font-family: 'Cinzel', serif; font-weight: 800; font-size: 17px; color: #fff; padding-left: 10px; border-left: 1.5px solid #d4af37; }
     .saldo2 b { flex: 1; text-align: right; font-weight: 800; font-size: 17px; color: #fff; }
@@ -405,7 +405,7 @@
     .fortuna2 .recarga .boton { padding: 9px 18px; border-radius: 10px; border: 1.5px solid #5a4010; background: linear-gradient(180deg, #fff6cf 0%, #f2d77f 40%, #d4af37 65%, #a7801c 100%); color: #1a1205; font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
     @media (min-width: 760px) { .fortuna2 .contenido { max-width: 520px; margin: 0 auto; } }
     /* ===== Mi Stud con adornos (diseño ChatGPT 26-nov) ===== */
-    .stud { background: linear-gradient(180deg, rgba(11,15,25,.92), rgba(11,15,25,.97)), url(/Hero_Poster.jpg) center bottom / cover; border: 2px solid #d4af37; box-shadow: 0 0 18px rgba(212,175,55,.3), inset 0 0 0 4px rgba(11,15,25,.9), inset 0 0 0 5px rgba(212,175,55,.45); }
+    .stud { background: linear-gradient(180deg, rgba(29,7,11,.92), rgba(29,7,11,.97)), url(/Hero_Poster.jpg) center bottom / cover; border: 2px solid #d4af37; box-shadow: 0 0 18px rgba(212,175,55,.3), inset 0 0 0 4px rgba(29,7,11,.9), inset 0 0 0 5px rgba(212,175,55,.45); }
     .titulo-mistud { display: flex; align-items: center; gap: 10px; }
     .titulo-mistud i { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(212,175,55,0), #d4af37); }
     .titulo-mistud i:last-child { background: linear-gradient(90deg, #d4af37, rgba(212,175,55,0)); }
@@ -416,64 +416,64 @@
     .encabezado-stud > i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212,175,55,0), #d4af37); }
     .encabezado-stud > i:last-child { background: linear-gradient(90deg, #d4af37, rgba(212,175,55,0)); }
     .encabezado-stud .laurel { width: 22px; height: auto; }
-    .encabezado-stud span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 16px; border-radius: 999px; border: 1.5px solid #d4af37; background: linear-gradient(180deg, #151c2e, #0b0f19); box-shadow: 0 0 10px rgba(212,175,55,.25); font-family: 'Cinzel', serif; font-weight: 700; font-size: 15px; color: #f0d68f; white-space: nowrap; }
+    .encabezado-stud span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 16px; border-radius: 999px; border: 1.5px solid #d4af37; background: linear-gradient(180deg, #151c2e, #1d070b); box-shadow: 0 0 10px rgba(212,175,55,.25); font-family: 'Cinzel', serif; font-weight: 700; font-size: 15px; color: #f0d68f; white-space: nowrap; }
     .encabezado-stud .icono-caballo { width: 24px; height: auto; }
-    .stud input.nombre-stud { background: linear-gradient(180deg, #0b0f19, #121a2e); box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 0 8px rgba(212,175,55,.2); }
+    .stud input.nombre-stud { background: linear-gradient(180deg, #1d070b, #360f17); box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 0 8px rgba(212,175,55,.2); }
     .stud .color { width: 34px; height: 34px; border-radius: 8px; border: 2px solid #8f6d2b; box-shadow: inset 0 2px 4px rgba(255,255,255,.25), inset 0 -3px 5px rgba(0,0,0,.35); }
     .stud .color.si { border-color: #f0d68f; box-shadow: 0 0 0 2px rgba(240,214,143,.6), 0 0 12px rgba(255,214,106,.8); }
     .stud .colores { gap: 9px; }
-    .ficha-caballo { border: 1.5px solid #d4af37; background: linear-gradient(180deg, #141c30, #0b0f19); box-shadow: 0 0 10px rgba(212,175,55,.22), inset 0 1px 0 rgba(255,255,255,.06); }
-    .ranura { border-color: #8f6d2b; background: linear-gradient(180deg, #141c30, #0b0f19); }
+    .ficha-caballo { border: 1.5px solid #d4af37; background: linear-gradient(180deg, #141c30, #1d070b); box-shadow: 0 0 10px rgba(212,175,55,.22), inset 0 1px 0 rgba(255,255,255,.06); }
+    .ranura { border-color: #8f6d2b; background: linear-gradient(180deg, #141c30, #1d070b); }
     .ranura.lleno { border-color: #d4af37; box-shadow: 0 0 10px rgba(212,175,55,.3); }
     #stud_disenos > * { border-color: #d4af37 !important; }
     .stud .comprar { box-shadow: 0 0 18px rgba(255,214,106,.5); }
-    .stud .chips#stud_disenos { gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid rgba(212,175,55,.5); background: rgba(11,15,25,.6); }
-    .chip.disenio-chaquetilla { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 78px; padding: 6px 4px; border-radius: 10px; border: 1.5px solid #8f6d2b; background: linear-gradient(180deg, #1a2238, #0b0f19); color: #f0d68f; font-family: 'Cinzel', serif; font-size: 11px; }
-    .chip.disenio-chaquetilla.si { border-color: #f0d68f; background: linear-gradient(180deg, #3a2f12, #0b0f19); color: #fff1bd; box-shadow: 0 0 12px rgba(255,214,106,.7); }
+    .stud .chips#stud_disenos { gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid rgba(212,175,55,.5); background: rgba(29,7,11,.6); }
+    .chip.disenio-chaquetilla { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 78px; padding: 6px 4px; border-radius: 10px; border: 1.5px solid #8f6d2b; background: linear-gradient(180deg, #1a2238, #1d070b); color: #f0d68f; font-family: 'Cinzel', serif; font-size: 11px; }
+    .chip.disenio-chaquetilla.si { border-color: #f0d68f; background: linear-gradient(180deg, #3a2f12, #1d070b); color: #fff1bd; box-shadow: 0 0 12px rgba(255,214,106,.7); }
     .ficha-caballo img.retrato-raza { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; border: 1.5px solid #d4af37; margin-bottom: 8px; }
     .ranura img.icono-equipo { width: 64px; height: 44px; object-fit: contain; border-radius: 8px; }
-    .stud-equipo { padding: 8px; border-radius: 12px; border: 1px solid rgba(212,175,55,.5); background: rgba(11,15,25,.6); }
+    .stud-equipo { padding: 8px; border-radius: 12px; border: 1px solid rgba(212,175,55,.5); background: rgba(29,7,11,.6); }
     .ranura { font-family: 'Cinzel', serif; color: #f0d68f; }
 
     /* ===== Mi Stud: tarjetas y desplegables ===== */
     #seccion_stud { color: #f0d68f; }
-    #seccion_stud .titulo-mistud, #seccion_stud .encabezado-stud,
-    #seccion_stud .sub { font-family: 'Cinzel', serif; color: #f0d68f; }
-    #seccion_stud .vista-stud { margin: 0 auto 8px; min-height: 92px; }
-    #seccion_stud .vista-stud svg { width: 112px; height: 112px; filter: drop-shadow(0 5px 9px rgba(0,0,0,.7)); }
-    #seccion_stud #stud_disenos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; padding:10px; border:1px solid rgba(212,175,55,.5); border-radius:14px; background:rgba(11,15,25,.72); }
-    #seccion_stud .chip.disenio-chaquetilla { width:100%; min-height:104px; padding:7px 4px; border:1.5px solid #8f6d2b !important; border-radius:11px; background:linear-gradient(180deg,#172238,#0b0f19); }
-    #seccion_stud .chip.disenio-chaquetilla svg { width:68px; height:68px; }
-    #seccion_stud .chip.disenio-chaquetilla span { font-family:'Cinzel',serif; font-size:11px; color:#f0d68f; }
-    #seccion_stud .chip.disenio-chaquetilla.si { border-color:#f0d68f !important; box-shadow:0 0 0 1px #d4af37,0 0 15px rgba(212,175,55,.65); }
-    #seccion_stud .config-chaquetilla { display:none; grid-column:1/-1; padding:10px; margin-top:2px; border:1px solid #d4af37; border-radius:12px; background:linear-gradient(180deg,#151e30,#0b0f19); text-align:left; }
-    #seccion_stud .config-chaquetilla.abierta { display:block; }
-    #seccion_stud .colores-principales { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    #seccion_stud .colores { display:block; margin:4px 0 9px; text-align:center; }
-    #seccion_stud .colores b { display:block; margin-bottom:7px; color:#f0d68f; font:700 11px 'Cinzel',serif; }
-    #seccion_stud .paleta-stud { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
-    #seccion_stud .color { width:25px; height:25px; border-radius:7px; }
-    #seccion_stud .colores-discretos { margin-top:7px; border-top:1px solid rgba(212,175,55,.3); padding-top:8px; }
-    #seccion_stud .colores-discretos summary, #seccion_stud .ficha-detalle summary { cursor:pointer; color:#f0d68f; font:700 12px 'Cinzel',serif; padding:7px 10px; border:1px solid rgba(212,175,55,.7); border-radius:9px; display:inline-block; list-style:none; }
+    :is(#_,.n-ancho) .titulo-mistud, :is(#_,.n-ancho) .encabezado-stud,
+    :is(#_,.n-ancho) .sub { font-family: 'Cinzel', serif; color: #f0d68f; }
+    :is(#_,.n-ancho) .vista-stud { margin: 0 auto 8px; min-height: 92px; }
+    :is(#_,.n-ancho) .vista-stud svg { width: 112px; height: 112px; filter: drop-shadow(0 5px 9px rgba(0,0,0,.7)); }
+    :is(#_,.n-ancho) #stud_disenos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; padding:10px; border:1px solid rgba(212,175,55,.5); border-radius:14px; background:rgba(29,7,11,.72); }
+    :is(#_,.n-ancho) .chip.disenio-chaquetilla { width:100%; min-height:104px; padding:7px 4px; border:1.5px solid #8f6d2b !important; border-radius:11px; background:linear-gradient(180deg,#172238,#1d070b); }
+    :is(#_,.n-ancho) .chip.disenio-chaquetilla svg { width:68px; height:68px; }
+    :is(#_,.n-ancho) .chip.disenio-chaquetilla span { font-family:'Cinzel',serif; font-size:11px; color:#f0d68f; }
+    :is(#_,.n-ancho) .chip.disenio-chaquetilla.si { border-color:#f0d68f !important; box-shadow:0 0 0 1px #d4af37,0 0 15px rgba(212,175,55,.65); }
+    :is(#_,.n-ancho) .config-chaquetilla { display:none; grid-column:1/-1; padding:10px; margin-top:2px; border:1px solid #d4af37; border-radius:12px; background:linear-gradient(180deg,#151e30,#1d070b); text-align:left; }
+    :is(#_,.n-ancho) .config-chaquetilla.abierta { display:block; }
+    :is(#_,.n-ancho) .colores-principales { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    :is(#_,.n-ancho) .colores { display:block; margin:4px 0 9px; text-align:center; }
+    :is(#_,.n-ancho) .colores b { display:block; margin-bottom:7px; color:#f0d68f; font:700 11px 'Cinzel',serif; }
+    :is(#_,.n-ancho) .paleta-stud { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    :is(#_,.n-ancho) .color { width:25px; height:25px; border-radius:7px; }
+    :is(#_,.n-ancho) .colores-discretos { margin-top:7px; border-top:1px solid rgba(212,175,55,.3); padding-top:8px; }
+    :is(#_,.n-ancho) .colores-discretos summary, :is(#_,.n-ancho) .ficha-detalle summary { cursor:pointer; color:#f0d68f; font:700 12px 'Cinzel',serif; padding:7px 10px; border:1px solid rgba(212,175,55,.7); border-radius:9px; display:inline-block; list-style:none; }
     #seccion_stud summary::-webkit-details-marker { display:none; }
-    #seccion_stud .colores-discretos[open] summary, #seccion_stud .ficha-detalle[open] summary { background:rgba(212,175,55,.13); }
-    #seccion_stud .stud-caballos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    #seccion_stud .ficha-caballo { padding:8px; border-radius:13px; overflow:hidden; }
-    #seccion_stud .ficha-caballo img.retrato-raza { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:50% 60%; margin:0 0 7px; border-radius:9px; border:1px solid #d4af37; }
-    #seccion_stud .caballo-resumen { min-height:38px; text-align:center; }
-    #seccion_stud .caballo-resumen .cod { font-size:13px; }
-    #seccion_stud .ficha-detalle { margin-top:7px; text-align:left; font-size:10.5px; line-height:1.6; }
-    #seccion_stud .ficha-detalle summary { display:block; text-align:center; }
-    #seccion_stud .ficha-detalle .nombre-pelaje { margin-left:3px; }
-    #seccion_stud .stud-equipo { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:8px; }
-    #seccion_stud .ranura { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; min-width:0; min-height:112px; padding:8px 4px; border-style:solid; border-radius:11px; }
-    #seccion_stud .ranura img.icono-equipo { width:100%; max-width:76px; height:55px; object-fit:contain; }
-    #seccion_stud .ranura .nombre-ranura { font:700 10px 'Cinzel',serif; color:#f0d68f; }
-    #seccion_stud .ranura select { width:100%; min-width:0; font-size:10px; }
-    #seccion_stud .ranura small { font:500 9px 'Montserrat',sans-serif; line-height:1.3; color:#cbd5e1; }
+    :is(#_,.n-ancho) .colores-discretos[open] summary, :is(#_,.n-ancho) .ficha-detalle[open] summary { background:rgba(212,175,55,.13); }
+    :is(#_,.n-ancho) .stud-caballos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    :is(#_,.n-ancho) .ficha-caballo { padding:8px; border-radius:13px; overflow:hidden; }
+    :is(#_,.n-ancho) .ficha-caballo img.retrato-raza { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:50% 60%; margin:0 0 7px; border-radius:9px; border:1px solid #d4af37; }
+    :is(#_,.n-ancho) .caballo-resumen { min-height:38px; text-align:center; }
+    :is(#_,.n-ancho) .caballo-resumen .cod { font-size:13px; }
+    :is(#_,.n-ancho) .ficha-detalle { margin-top:7px; text-align:left; font-size:10.5px; line-height:1.6; }
+    :is(#_,.n-ancho) .ficha-detalle summary { display:block; text-align:center; }
+    :is(#_,.n-ancho) .ficha-detalle .nombre-pelaje { margin-left:3px; }
+    :is(#_,.n-ancho) .stud-equipo { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:8px; }
+    :is(#_,.n-ancho) .ranura { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; min-width:0; min-height:112px; padding:8px 4px; border-style:solid; border-radius:11px; }
+    :is(#_,.n-ancho) .ranura img.icono-equipo { width:100%; max-width:76px; height:55px; object-fit:contain; }
+    :is(#_,.n-ancho) .ranura .nombre-ranura { font:700 10px 'Cinzel',serif; color:#f0d68f; }
+    :is(#_,.n-ancho) .ranura select { width:100%; min-width:0; font-size:10px; }
+    :is(#_,.n-ancho) .ranura small { font:500 9px 'Montserrat',sans-serif; line-height:1.3; color:#cbd5e1; }
     @media(min-width:600px) {
-      #seccion_stud .stud-caballos { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      #seccion_stud .chip.disenio-chaquetilla { min-height:116px; }
+      :is(#_,.n-ancho) .stud-caballos { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      :is(#_,.n-ancho) .chip.disenio-chaquetilla { min-height:116px; }
     }
 
     /* ===== VITRINA DE CABALLOS (13-dic-2026) — VALORES AJUSTABLES: colores y tamaños aquí ===== */
@@ -484,22 +484,22 @@
     .vt-intro .vt-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .vt-intro .vt-dos button { padding: 10px 6px; border-radius: 10px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 12.5px; letter-spacing: .5px; }
     .vt-oro { border: 1.5px solid #5a4010; background: linear-gradient(180deg, #fff6cf 0%, #f2d77f 40%, #d4af37 65%, #a7801c 100%); color: #1a1205; }
-    .vt-linea { border: 1.5px solid #c5a059; background: #0d1322; color: var(--dorado-claro); }
+    .vt-linea { border: 1.5px solid #c5a059; background: #2a0c12; color: var(--dorado-claro); }
     .vt-filtros { margin: 10px 12px 0; display: grid; gap: 6px; }
     .vt-filtros .fila { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .vt-filtros .fila::-webkit-scrollbar { display: none; }
     .vt-filtros b { flex: none; align-self: center; font-size: 10.5px; color: var(--dorado-claro); min-width: 62px; }
     .vt-filtros .chip { flex: none; padding: 4px 9px; font-size: 11px; }
     .vt-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 10px 12px 0; }
-    .vt-card { position: relative; display: flex; flex-direction: column; border-radius: 13px; overflow: hidden; background: #0d1322; border: 1.5px solid var(--vt-color, #c5a059); box-shadow: 0 0 10px rgba(0,0,0,.5); transition: box-shadow .2s; }
+    .vt-card { position: relative; display: flex; flex-direction: column; border-radius: 13px; overflow: hidden; background: #2a0c12; border: 1.5px solid var(--vt-color, #c5a059); box-shadow: 0 0 10px rgba(0,0,0,.5); transition: box-shadow .2s; }
     .vt-card:hover { box-shadow: 0 0 0 1px rgba(255,233,168,.4), 0 0 16px rgba(255,214,106,.45); }
     .vt-t-cobre { --vt-color: var(--vt-basica); } .vt-t-plata { --vt-color: var(--vt-intermedia); } .vt-t-oro { --vt-color: var(--vt-amplia); }
     .vt-t-platino { --vt-color: var(--vt-avanzada); } .vt-t-diamante { --vt-color: var(--vt-excepcional); }
-    .vt-foto { position: relative; aspect-ratio: var(--vt-forma-foto); background: #0d1322; overflow: hidden; }
+    .vt-foto { position: relative; aspect-ratio: var(--vt-forma-foto); background: #2a0c12; overflow: hidden; }
     .vt-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-    .vt-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, #0d1322, rgba(13,22,34,0)); pointer-events: none; }
-    .vt-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; color: #0b0f19; background: var(--vt-color); }
-    .vt-precio { position: absolute; right: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 8px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 15px; color: #fff; background: rgba(11,15,25,.85); border: 1px solid #8f6d2b; }
+    .vt-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, #2a0c12, rgba(29,7,11,0)); pointer-events: none; }
+    .vt-badge { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; letter-spacing: .4px; color: #1d070b; background: var(--vt-color); }
+    .vt-precio { position: absolute; right: 6px; top: 6px; z-index: 1; padding: 2px 7px; border-radius: 8px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 15px; color: #fff; background: rgba(29,7,11,.85); border: 1px solid #8f6d2b; }
     .vt-precio small { font-family: 'Montserrat', sans-serif; font-size: 8.5px; color: var(--dorado-claro); }
     .vt-cuerpo { flex: 1; display: flex; flex-direction: column; padding: 7px 8px 8px; }
     .vt-cuerpo h4 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 14px; color: #fff; line-height: 1.1; }
@@ -518,11 +518,11 @@
     .vt-botones .vt-gratis { border: 1.5px solid #3ddc84; color: #b9ffd6; background: rgba(61,220,132,.1); font-size: 10.5px; }
     .vt-mas { display: block; width: calc(100% - 24px); margin: 12px auto 0; padding: 11px; border-radius: 10px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
     .vt-vacio { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--suave); padding: 16px 0; }
-    .vt-potencias { margin: 14px 12px 0; padding: 14px 12px; border-radius: 14px; background: linear-gradient(180deg, #121a2e, #0b1020); scroll-margin-top: 12px; }
+    .vt-potencias { margin: 14px 12px 0; padding: 14px 12px; border-radius: 14px; background: linear-gradient(180deg, #360f17, #220a0f); scroll-margin-top: 12px; }
     .vt-potencias h3 { font-family: 'Cinzel', serif; font-weight: 800; font-size: 19px; text-align: center; }
     .vt-potencias > p { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #e5e7eb; text-align: center; }
     .vt-pot-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
-    .vt-pot-item { display: flex; gap: 7px; align-items: center; padding: 7px; border-radius: 10px; border: 1px solid rgba(197,160,89,.45); background: #0d1322; }
+    .vt-pot-item { display: flex; gap: 7px; align-items: center; padding: 7px; border-radius: 10px; border: 1px solid rgba(197,160,89,.45); background: #2a0c12; }
     .vt-pot-item svg { flex: none; width: 40px; height: 40px; }
     .vt-pot-item b { display: block; font-size: 12px; color: #fff; }
     .vt-pot-item i { display: block; font-style: normal; font-size: 9.5px; color: var(--dorado-claro); font-weight: 700; }
@@ -542,7 +542,7 @@
     .vt-pot-nota { margin-top: 3px; font-size: 8.5px; color: var(--suave); text-align: center; }
     .vt-pot-item img { flex: none; width: 58px; height: auto; border-radius: 8px; }
     .vt-tres { display: grid; gap: 6px; margin-top: 10px; }
-    .vt-tres div { padding: 7px 9px; border-radius: 9px; background: rgba(11,15,25,.7); border-left: 3px solid var(--dorado); font-size: 11.5px; line-height: 1.45; color: #e5e7eb; text-align: left; }
+    .vt-tres div { padding: 7px 9px; border-radius: 9px; background: rgba(29,7,11,.7); border-left: 3px solid var(--dorado); font-size: 11.5px; line-height: 1.45; color: #e5e7eb; text-align: left; }
     .vt-tres b { color: var(--dorado-claro); }
     @media (min-width: 760px) {
         .vt-intro, .vt-potencias { margin-left: 24px; margin-right: 24px; }
@@ -554,57 +554,57 @@
     }
     /* ===== Mi Stud como tu establo (13-dic-2026) — VALORES AJUSTABLES aquí ===== */
     :root { --ms-madera: #3b2817; --ms-madera-osc: #2a1b0f; --ms-borde: #8f6d2b; --ms-alto-porton: 230px; }
-    #seccion_stud .ms-porton { position: relative; height: var(--ms-alto-porton); margin: 0 -14px 0; overflow: hidden; border-top: 1.5px solid #c5a059; border-bottom: 2px solid #c5a059; }
-    #seccion_stud .ms-fondo { position: absolute; inset: 0; background: url(/BDG_Marketplace_Fondo_Vitrina_Caballeriza_Noche_Faroles.png) center 45% / cover; filter: brightness(.55); }
-    #seccion_stud .ms-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,25,.15), rgba(11,15,25,.1) 45%, #0b0f19 100%); }
-    #seccion_stud .ms-cont { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 16px; }
-    #seccion_stud .ms-chaq svg { width: 66px; height: 66px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.8)); }
-    #seccion_stud .ms-letrero { margin-top: 6px; max-width: 92%; padding: 8px 20px; border-radius: 8px; background: linear-gradient(180deg, #3a2a18, #1d140b); border: 2px solid #c5a059; box-shadow: 0 6px 18px rgba(0,0,0,.6), inset 0 0 12px rgba(212,175,55,.25); text-align: center; }
-    #seccion_stud .ms-letrero small { display: block; font: 700 9px 'Montserrat', sans-serif; letter-spacing: 3px; color: #c5a059; }
-    #seccion_stud .ms-letrero b { display: block; font: 800 22px 'Cinzel', serif; letter-spacing: 1px; overflow-wrap: anywhere; }
-    #seccion_stud .ms-saldos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    #seccion_stud .ms-saldos .saldo2 { margin-top: 0; height: 42px; padding: 0 5px; gap: 6px; }
-    #seccion_stud .ms-saldos .saldo2 img { width: 30px; height: 30px; }
-    #seccion_stud .ms-saldos .saldo2 .nombre { font-size: 12px; padding-left: 6px; }
-    #seccion_stud .ms-saldos .saldo2 b { font-size: 15px; }
-    #seccion_stud .ms-saldos .saldo2 .mas { width: 28px; height: 28px; font-size: 18px; }
-    #seccion_stud #panel_recarga { justify-content: center; margin-top: 10px; }
-    #seccion_stud #panel_recarga .boton { padding: 9px 18px; border-radius: 10px; border: 1.5px solid #5a4010; background: linear-gradient(180deg, #fff6cf 0%, #f2d77f 40%, #d4af37 65%, #a7801c 100%); color: #1a1205; font: 800 13px 'Cinzel', serif; }
-    #seccion_stud .ms-cambio { margin-top: 6px; font: 700 11px 'Cinzel', serif; color: #f0d68f; }
-    #seccion_stud .ms-tit { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; }
-    #seccion_stud .ms-tit h3 { font: 800 17px 'Cinzel', serif; white-space: nowrap; }
-    #seccion_stud .ms-tit i { flex: 1; height: 1.5px; background: linear-gradient(90deg, #c5a059, transparent); }
-    #seccion_stud .ms-cuadras .ms-cuadra { padding: 0; border-radius: 12px 12px 8px 8px; background: linear-gradient(180deg, #4a321c, var(--ms-madera-osc)); border: 2px solid var(--ms-borde); box-shadow: 0 6px 14px rgba(0,0,0,.55); text-align: left; }
-    #seccion_stud .ms-arco { height: 13px; background: repeating-linear-gradient(90deg, #5c3f22 0 10px, #4a321c 10px 20px); border-bottom: 2px solid var(--ms-borde); }
-    #seccion_stud .ms-cuadra img.retrato-raza { margin: 0; border: 0; border-bottom: 2px solid var(--ms-borde); border-radius: 0; aspect-ratio: 1 / 1; }
-    #seccion_stud .ms-placa { position: relative; width: 86%; margin: -14px auto 0; padding: 5px 4px; border-radius: 5px; text-align: center; background: linear-gradient(180deg, #fff1bd, #c5a059 60%, #8f6d2b); color: #1a1205; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
-    #seccion_stud .ms-placa b { display: block; font: 800 12.5px 'Cinzel', serif; overflow-wrap: anywhere; }
-    #seccion_stud .ms-placa small { display: block; font: 700 9px 'Montserrat', sans-serif; color: #2a1b0f; }
-    #seccion_stud .ms-linea { padding: 6px 8px 0; font: 600 10px 'Montserrat', sans-serif; color: #f3e5ab; text-align: center; }
-    #seccion_stud .ms-cuadra .ficha-detalle { margin: 6px 8px 9px; }
-    #seccion_stud .ms-libre { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 74px; padding: 10px; border-radius: 12px; border: 2px dashed var(--ms-borde); background: linear-gradient(180deg, #22180e, #140e08); color: #c5a059; font: 700 11.5px 'Montserrat', sans-serif; text-align: left; text-decoration: none; }
-    #seccion_stud .ms-libre b { font-size: 30px; line-height: 1; }
-    #seccion_stud .ms-pared { padding: 12px 10px; border-radius: 12px; background: repeating-linear-gradient(90deg, var(--ms-madera) 0 34px, #33220f 34px 36px); border: 2px solid var(--ms-borde); }
-    #seccion_stud .ms-pared .ranura { min-height: 0; padding: 0 2px 4px; border: 0 !important; background: none !important; box-shadow: none !important; }
-    #seccion_stud .ms-clavo { width: 9px; height: 9px; border-radius: 50%; margin: 0 auto 3px; background: radial-gradient(circle at 35% 30%, #fff1bd, #8f6d2b); }
-    #seccion_stud .ms-pared .ranura img.icono-equipo { width: 100%; max-width: 92px; height: auto; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.6); }
-    #seccion_stud .ms-pared .ranura:not(.lleno) img.icono-equipo { filter: grayscale(1) brightness(.6); }
-    #seccion_stud .ms-pared .ranura .nombre-ranura { color: #fff; font-size: 10.5px; }
-    #seccion_stud .ms-pared .ranura small { color: #f3e5ab; }
-    #seccion_stud .ms-perso { margin-top: 14px; border-radius: 10px; border: 1.5px solid #c5a059; background: #0d1322; text-align: center; }
-    #seccion_stud .ms-perso > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px; text-align: left; }
-    #seccion_stud .ms-perso > summary::-webkit-details-marker { display: none; }
-    #seccion_stud .ms-perso > summary b { flex: 1; font: 700 12px 'Montserrat', sans-serif; color: #f3e5ab; }
-    #seccion_stud .ms-perso > summary em { font-style: normal; color: #f3e5ab; font-size: 18px; transition: transform .2s; }
-    #seccion_stud .ms-perso[open] > summary em { transform: rotate(90deg); }
-    #seccion_stud .ms-pal { display: flex; gap: 4px; }
-    #seccion_stud .ms-pal i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,.3); }
-    #seccion_stud .ms-perso[open] { padding: 0 10px 12px; }
-    #seccion_stud .ms-perso[open] > summary { padding: 11px 0; }
-    @media (min-width: 760px) { #seccion_stud .ms-cuadras { grid-template-columns: repeat(4, minmax(0, 1fr)); } #seccion_stud .stud-equipo.ms-pared { grid-template-columns: repeat(6, minmax(0, 1fr)); } :root { --ms-alto-porton: 280px; } }
+    :is(#_,.n-ancho) .ms-porton { position: relative; height: var(--ms-alto-porton); margin: 0 -14px 0; overflow: hidden; border-top: 1.5px solid #c5a059; border-bottom: 2px solid #c5a059; }
+    :is(#_,.n-ancho) .ms-fondo { position: absolute; inset: 0; background: url(/BDG_Marketplace_Fondo_Vitrina_Caballeriza_Noche_Faroles.png) center 45% / cover; filter: brightness(.55); }
+    :is(#_,.n-ancho) .ms-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,7,11,.15), rgba(29,7,11,.1) 45%, #1d070b 100%); }
+    :is(#_,.n-ancho) .ms-cont { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 16px; }
+    :is(#_,.n-ancho) .ms-chaq svg { width: 66px; height: 66px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.8)); }
+    :is(#_,.n-ancho) .ms-letrero { margin-top: 6px; max-width: 92%; padding: 8px 20px; border-radius: 8px; background: linear-gradient(180deg, #3a2a18, #1d140b); border: 2px solid #c5a059; box-shadow: 0 6px 18px rgba(0,0,0,.6), inset 0 0 12px rgba(212,175,55,.25); text-align: center; }
+    :is(#_,.n-ancho) .ms-letrero small { display: block; font: 700 9px 'Montserrat', sans-serif; letter-spacing: 3px; color: #c5a059; }
+    :is(#_,.n-ancho) .ms-letrero b { display: block; font: 800 22px 'Cinzel', serif; letter-spacing: 1px; overflow-wrap: anywhere; }
+    :is(#_,.n-ancho) .ms-saldos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    :is(#_,.n-ancho) .ms-saldos .saldo2 { margin-top: 0; height: 42px; padding: 0 5px; gap: 6px; }
+    :is(#_,.n-ancho) .ms-saldos .saldo2 img { width: 30px; height: 30px; }
+    :is(#_,.n-ancho) .ms-saldos .saldo2 .nombre { font-size: 12px; padding-left: 6px; }
+    :is(#_,.n-ancho) .ms-saldos .saldo2 b { font-size: 15px; }
+    :is(#_,.n-ancho) .ms-saldos .saldo2 .mas { width: 28px; height: 28px; font-size: 18px; }
+    :is(#_,.n-ancho) #panel_recarga { justify-content: center; margin-top: 10px; }
+    :is(#_,.n-ancho) #panel_recarga .boton { padding: 9px 18px; border-radius: 10px; border: 1.5px solid #5a4010; background: linear-gradient(180deg, #fff6cf 0%, #f2d77f 40%, #d4af37 65%, #a7801c 100%); color: #1a1205; font: 800 13px 'Cinzel', serif; }
+    :is(#_,.n-ancho) .ms-cambio { margin-top: 6px; font: 700 11px 'Cinzel', serif; color: #f0d68f; }
+    :is(#_,.n-ancho) .ms-tit { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; }
+    :is(#_,.n-ancho) .ms-tit h3 { font: 800 17px 'Cinzel', serif; white-space: nowrap; }
+    :is(#_,.n-ancho) .ms-tit i { flex: 1; height: 1.5px; background: linear-gradient(90deg, #c5a059, transparent); }
+    :is(#_,.n-ancho) .ms-cuadras .ms-cuadra { padding: 0; border-radius: 12px 12px 8px 8px; background: linear-gradient(180deg, #4a321c, var(--ms-madera-osc)); border: 2px solid var(--ms-borde); box-shadow: 0 6px 14px rgba(0,0,0,.55); text-align: left; }
+    :is(#_,.n-ancho) .ms-arco { height: 13px; background: repeating-linear-gradient(90deg, #5c3f22 0 10px, #4a321c 10px 20px); border-bottom: 2px solid var(--ms-borde); }
+    :is(#_,.n-ancho) .ms-cuadra img.retrato-raza { margin: 0; border: 0; border-bottom: 2px solid var(--ms-borde); border-radius: 0; aspect-ratio: 1 / 1; }
+    :is(#_,.n-ancho) .ms-placa { position: relative; width: 86%; margin: -14px auto 0; padding: 5px 4px; border-radius: 5px; text-align: center; background: linear-gradient(180deg, #fff1bd, #c5a059 60%, #8f6d2b); color: #1a1205; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+    :is(#_,.n-ancho) .ms-placa b { display: block; font: 800 12.5px 'Cinzel', serif; overflow-wrap: anywhere; }
+    :is(#_,.n-ancho) .ms-placa small { display: block; font: 700 9px 'Montserrat', sans-serif; color: #2a1b0f; }
+    :is(#_,.n-ancho) .ms-linea { padding: 6px 8px 0; font: 600 10px 'Montserrat', sans-serif; color: #f3e5ab; text-align: center; }
+    :is(#_,.n-ancho) .ms-cuadra .ficha-detalle { margin: 6px 8px 9px; }
+    :is(#_,.n-ancho) .ms-libre { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 74px; padding: 10px; border-radius: 12px; border: 2px dashed var(--ms-borde); background: linear-gradient(180deg, #22180e, #140e08); color: #c5a059; font: 700 11.5px 'Montserrat', sans-serif; text-align: left; text-decoration: none; }
+    :is(#_,.n-ancho) .ms-libre b { font-size: 30px; line-height: 1; }
+    :is(#_,.n-ancho) .ms-pared { padding: 12px 10px; border-radius: 12px; background: repeating-linear-gradient(90deg, var(--ms-madera) 0 34px, #33220f 34px 36px); border: 2px solid var(--ms-borde); }
+    :is(#_,.n-ancho) .ms-pared .ranura { min-height: 0; padding: 0 2px 4px; border: 0 !important; background: none !important; box-shadow: none !important; }
+    :is(#_,.n-ancho) .ms-clavo { width: 9px; height: 9px; border-radius: 50%; margin: 0 auto 3px; background: radial-gradient(circle at 35% 30%, #fff1bd, #8f6d2b); }
+    :is(#_,.n-ancho) .ms-pared .ranura img.icono-equipo { width: 100%; max-width: 92px; height: auto; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.6); }
+    :is(#_,.n-ancho) .ms-pared .ranura:not(.lleno) img.icono-equipo { filter: grayscale(1) brightness(.6); }
+    :is(#_,.n-ancho) .ms-pared .ranura .nombre-ranura { color: #fff; font-size: 10.5px; }
+    :is(#_,.n-ancho) .ms-pared .ranura small { color: #f3e5ab; }
+    :is(#_,.n-ancho) .ms-perso { margin-top: 14px; border-radius: 10px; border: 1.5px solid #c5a059; background: #2a0c12; text-align: center; }
+    :is(#_,.n-ancho) .ms-perso > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px; text-align: left; }
+    :is(#_,.n-ancho) .ms-perso > summary::-webkit-details-marker { display: none; }
+    :is(#_,.n-ancho) .ms-perso > summary b { flex: 1; font: 700 12px 'Montserrat', sans-serif; color: #f3e5ab; }
+    :is(#_,.n-ancho) .ms-perso > summary em { font-style: normal; color: #f3e5ab; font-size: 18px; transition: transform .2s; }
+    :is(#_,.n-ancho) .ms-perso[open] > summary em { transform: rotate(90deg); }
+    :is(#_,.n-ancho) .ms-pal { display: flex; gap: 4px; }
+    :is(#_,.n-ancho) .ms-pal i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,.3); }
+    :is(#_,.n-ancho) .ms-perso[open] { padding: 0 10px 12px; }
+    :is(#_,.n-ancho) .ms-perso[open] > summary { padding: 11px 0; }
+    @media (min-width: 760px) { :is(#_,.n-ancho) .ms-cuadras { grid-template-columns: repeat(4, minmax(0, 1fr)); } :is(#_,.n-ancho) .stud-equipo.ms-pared { grid-template-columns: repeat(6, minmax(0, 1fr)); } :root { --ms-alto-porton: 280px; } }
     /* "Cómo funciona" recogido: la tienda arriba, el reglamento a un clic */
     .como-det { margin: 0 12px; }
-    .como-det > summary { cursor: pointer; list-style: none; display: block; text-align: center; padding: 11px; border-radius: 10px; border: 1.5px solid #c5a059; background: #0d1322; color: var(--dorado-claro); font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
+    .como-det > summary { cursor: pointer; list-style: none; display: block; text-align: center; padding: 11px; border-radius: 10px; border: 1.5px solid #c5a059; background: #2a0c12; color: var(--dorado-claro); font-family: 'Cinzel', serif; font-weight: 800; font-size: 13px; }
     .como-det > summary::-webkit-details-marker { display: none; }
     .como-det[open] > summary { margin-bottom: 12px; }
     .como-det .presenta { margin: 0; }
@@ -622,7 +622,7 @@
     .vt-cuerpo { padding: 10px 12px 12px; }
     .vt-cuerpo h4 { font-size: 18px; text-align: center; }
     .vt-razas { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
-    .vt-razas button { width: var(--vt-raza-tam); height: var(--vt-raza-tam); padding: 0; border-radius: 50%; border: 2px solid #3a4258; background: #0b0f19 60% 45% / 210%; }
+    .vt-razas button { width: var(--vt-raza-tam); height: var(--vt-raza-tam); padding: 0; border-radius: 50%; border: 2px solid #3a4258; background: #1d070b 60% 45% / 210%; }
     .vt-razas button.si { border-color: #ffd65a; box-shadow: 0 0 9px rgba(255,214,90,.7); }
     .vt-razas button:disabled { opacity: .5; }
     .vt-frenos { margin-top: 10px; text-align: center; font-size: 13px; color: #e5e7eb; }
@@ -637,13 +637,13 @@
     .vt-listo small { display: block; margin-top: 3px; font: 600 14px/1.45 'Montserrat', sans-serif; color: #fff; }
     .vt-mal { text-align: center; font-size: 13px; line-height: 1.4; font-weight: 700; color: #fca5a5; }
     .vt-monto { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; color: #f3e5ab; }
-    .vt-monto input { width: 74px; padding: 8px; border-radius: 8px; border: 1.5px solid #c5a059; background: #0b0f19; color: #fff; font-size: 16px; text-align: center; }
+    .vt-monto input { width: 74px; padding: 8px; border-radius: 8px; border: 1.5px solid #c5a059; background: #1d070b; color: #fff; font-size: 16px; text-align: center; }
     .vt-entrada #pantalla_entrada { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; max-width: none; }
     .vt-entrada #pantalla_entrada h3 { font-size: 15px; } .vt-entrada #pantalla_entrada p { font-size: 12px; }
     .vt-entrada #pantalla_entrada label { margin-top: 8px; } .vt-entrada #pantalla_entrada .enlace { margin-top: 8px; margin-right: 10px; }
-    #pantalla_entrada.ventanita { position: fixed; z-index: 9000; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 400px); max-height: 92vh; overflow: auto; margin: 0; background: #0d1322; box-shadow: 0 0 0 100vmax rgba(0,0,0,.72); }
+    #pantalla_entrada.ventanita { position: fixed; z-index: 9000; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 400px); max-height: 92vh; overflow: auto; margin: 0; background: #2a0c12; box-shadow: 0 0 0 100vmax rgba(0,0,0,.72); }
     #barra_saldo { font-size: 14px; color: #f3e5ab; } #barra_saldo b { color: #ffd65a; }
-    .equipo-no { width: 100%; margin-top: 5px; padding: 7px; border-radius: 9px; border: 1.5px solid #c5a059; background: #0d1322; color: #f3e5ab; font-weight: 800; }
+    .equipo-no { width: 100%; margin-top: 5px; padding: 7px; border-radius: 9px; border: 1.5px solid #c5a059; background: #2a0c12; color: #f3e5ab; font-weight: 800; }
     @media (min-width: 600px) { .vt-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } .vt-foto { aspect-ratio: 1 / 1; } }
 </style>
@@ -675,122 +675,208 @@
     .referido-stud .invita_fila_titulo { font-size:18px; }
     .referido-stud .invita_subtitulo { font-size:14px; }
 </style>
+
+<style>
+/* ===== DISEÑO DE TRES PANTALLAS (31-dic-2026, imagen de ChatGPT) — VALORES AJUSTABLES aquí ===== */
+:root { --vino: #5a0e18; --vino-osc: #3a0910; --cafe: #240a0c; --oro-b: #ffc629; --oro-osc: #c98a10; --linea: #d9a33a; --crema: #fff3dc; --verde-listo: #39FF14; }
+body { background: #1a0608; font-family: 'Fira Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 600; color: var(--crema); min-height: 100vh; display: flex; flex-direction: column; }
+.n-barra { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 26px; background: linear-gradient(180deg, var(--vino), var(--vino-osc)); border-bottom: 2px solid var(--linea); }
+.n-logo { display: flex; align-items: center; gap: 10px; font: 800 27px/1 'Noto Serif', serif; color: #f5c65a; } .n-logo img { height: 56px; }
+.n-logo small { display: block; font-size: 17px; margin-top: 3px; }
+.n-nav { display: flex; align-items: center; gap: 6px; font-size: 21px; }
+.n-nav > a { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 6px; } .n-nav > a:hover { background: rgba(255,255,255,.08); }
+.n-nav svg { width: 26px; height: 26px; fill: currentColor; } .n-nav .cabeza { height: 27px; filter: brightness(0) invert(.95); }
+.n-nav > a.activo { background: linear-gradient(180deg, #ffd95a, var(--oro-b) 55%, #e9a713); color: #2a0b0c; } .n-nav > a.activo .cabeza { filter: brightness(0) opacity(.85); }
+.n-cuenta { display: flex; align-items: center; gap: 14px; margin-left: 14px; padding-left: 20px; border-left: 2px solid #8a5a2a; }
+.n-saldo { text-align: center; line-height: 1; font-size: 17px; } .n-saldo b { display: block; font-size: 29px; font-weight: 800; color: var(--oro-b); }
+.n-menu { display: none; }
+.n-oro, .n-vino { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 8px 20px; border-radius: 8px; font: 700 21px 'Fira Sans Condensed', sans-serif; border: 1px solid #ffe08a; background: linear-gradient(180deg, #ffdc62, var(--oro-b) 50%, #eba50f); color: #2a0b0c; box-shadow: 0 2px 5px rgba(0,0,0,.5); }
+.n-oro:hover { filter: brightness(1.07); } .n-oro:disabled { opacity: .6; }
+.n-vino { border-color: var(--linea); background: linear-gradient(180deg, #8c1524, #5e0c17); color: #fff; }
+.n-hueco { background: none; color: var(--oro-b); border-color: var(--oro-b); }
+.n-grande { width: 100%; min-height: 68px; font-size: 27px; } .n-grande svg { width: 46px; height: 46px; fill: #ffcf3f; }
+.n-escena { position: relative; flex: 1; padding: 0 26px 30px; background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(26,6,8,.55)), url(/BDG_Fondo_Hipodromo_De_Dia.jpg) 50% 40% / cover; }
+.n-placa { position: relative; z-index: 2; width: max-content; max-width: 94%; margin: 0 auto 22px; padding: 9px 74px 13px; border: 2px solid var(--linea); border-top: 0; border-radius: 0 0 18px 18px; background: linear-gradient(180deg, #7d1220, #4d0a14); font: 700 38px/1.15 'Noto Serif', serif; color: #fff; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+.pantalla { max-width: 1240px; margin: 0 auto; }
+.n-panel { background: linear-gradient(180deg, rgba(48,14,17,.97), rgba(30,8,10,.97)); border: 2px solid var(--linea); border-radius: 14px; padding: 18px 26px; box-shadow: 0 8px 26px rgba(0,0,0,.5); }
+.n-stud, .n-compra { display: grid; grid-template-columns: 45% 55%; align-items: end; }
+.n-caballo { width: 100%; max-height: 520px; object-fit: contain; object-position: 50% 100%; margin-bottom: -30px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.45)); }
+.n-stud .n-panel { align-self: center; }
+.n-fila { width: 100%; display: flex; align-items: center; gap: 22px; padding: 16px 8px; font-size: 28px; text-align: left; border-bottom: 1px solid rgba(217,163,58,.5); }
+button.n-fila:hover { background: rgba(255,198,41,.1); }
+.n-fila > .cabeza, .n-fila > svg { width: 54px; height: 48px; object-fit: contain; fill: #f3bd4c; flex: none; } .n-fila b { flex: 1; font-weight: 700; }
+.n-fila i { font: 700 44px/.7 'Fira Sans Condensed'; color: var(--oro-b); } .n-fila > span { color: var(--oro-b); font-size: 30px; }
+.n-fila .n-monto { color: #fff; font-size: 24px; text-align: center; line-height: 1; } .n-monto strong { display: block; font-size: 40px; font-weight: 800; color: var(--oro-b); }
+.n-stud .n-grande { margin-top: 16px; }
+.n-lema { grid-column: 1 / -1; position: relative; z-index: 2; margin: 18px -26px -30px; padding: 11px 20px; text-align: center; background: rgba(30,8,10,.93); border-top: 2px solid var(--linea); color: #ffd66b; font-size: 20px; }
+.n-mercado { display: grid; grid-template-columns: 1fr 200px; gap: 22px; }
+.n-cuadros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.n-cuadro { display: flex; flex-direction: column; padding: 0 14px 14px; border: 2px solid var(--linea); border-radius: 12px; background: linear-gradient(180deg, #2b1214, #4a0c16 60%, #3a0910); box-shadow: 0 6px 18px rgba(0,0,0,.5); cursor: pointer; overflow: hidden; }
+.n-cuadro:hover { box-shadow: 0 0 0 2px #ffe08a, 0 8px 22px rgba(0,0,0,.6); }
+.n-foto { margin: 0 -14px; padding: 12px 10px 0; background: radial-gradient(90% 80% at 50% 40%, #6d5a55, #231012); border-bottom: 2px solid var(--linea); } .n-foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: 50% 100%; }
+.n-cuadro h2 { margin: 10px 0 4px; text-align: center; font: 700 26px/1.1 'Fira Sans Condensed'; color: #fff; } .n-cuadro em, .n-precio em { font-style: normal; font-weight: 800; font-size: 1.35em; color: var(--oro-b); }
+.n-cuadro .n-info { flex: 1; } .n-cuadro .n-oro { width: 100%; margin-top: 12px; font-size: 24px; }
+.n-resiste { text-align: center; font-size: 17px; line-height: 1.25; } .n-resiste b { display: block; font-size: 27px; font-weight: 800; color: #8dff7a; }
+.n-resiste i { display: block; height: 11px; margin: 4px 0 6px; border-radius: 6px; background: #140405; border: 1px solid #8a5a2a; overflow: hidden; } .n-resiste u { display: block; height: 100%; background: linear-gradient(90deg, #37b24d, #8dff7a); } .n-resiste small { font-size: 15.5px; color: #f1dcc0; }
+[data-cuadro="gratis"] .n-resiste b { color: #ffb3a0; }
+.n-lado { align-self: center; padding: 20px 8px; text-align: center; border-radius: 12px; background: rgba(48,10,15,.9); } .n-lado img { height: 58px; margin: 0 14px; } .n-lado p { margin: 10px 0 14px; font: 700 27px/1.2 'Noto Serif', serif; color: #ffd66b; } .n-lado .cabeza { height: 50px; }
+.n-dos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; padding: 22px 0; align-self: center; }
+.n-dos > div { padding: 0 24px; } #compra_paso { border-left: 2px solid var(--linea); display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+#compra_datos h2 { font: 700 30px 'Fira Sans Condensed'; } .n-precio { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; font-size: 32px; } .n-precio img { width: 46px; }
+#compra_datos ul { list-style: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(217,163,58,.5); font-size: 22px; line-height: 1.55; } #compra_datos li::before { content: "✔"; margin-right: 10px; color: var(--oro-b); }
+.n-razas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .n-razas button { padding: 4px 2px 5px; border-radius: 9px; border: 2px solid #7a4a2a; background: #1c0709; font-size: 14.5px; line-height: 1.05; }
+.n-razas img { display: block; width: 100%; max-width: 76px; margin: 0 auto 3px; } .n-razas span { display: block; min-height: 2.1em; display: grid; place-items: center; } .n-razas [aria-pressed="true"] { border-color: var(--oro-b); background: #6b1019; color: #ffd66b; }
+#compra_paso h3 { font: 700 28px/1.2 'Fira Sans Condensed'; } #compra_paso p { font-size: 20px; } #compra_paso small { font-size: 16px; color: #f1dcc0; } #compra_paso > .n-oro, #compra_paso > .n-vino { width: 100%; min-height: 56px; font-size: 25px; }
+#compra_paso .n-listo { font-size: 44px; font-weight: 800; color: var(--verde-listo); } .n-mal { color: #ffb3a0; }
+#pantalla_entrada { font-family: inherit; } #pantalla_entrada h3 { font: 700 22px 'Fira Sans Condensed'; color: #ffd66b; } #pantalla_entrada p, #pantalla_entrada label { font-size: 16px; color: #f1dcc0; } #pantalla_entrada .enlace { margin: 12px 14px 0 0; font: 600 16px 'Fira Sans Condensed'; color: #ffd66b; }
+#compra_paso #pantalla_entrada { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; } #compra_paso #pantalla_entrada > p { display: none; }
+#pantalla_entrada.ventanita { background: linear-gradient(180deg, #5a0e18, #2a0a0d); border: 2px solid var(--linea); padding: 22px; }
+.n-hoja .n-panel { margin: 0 auto; } .n-solo { max-width: 520px; } .n-ancho { max-width: 1100px; } .n-solo > * + * { margin-top: 14px; }
+.n-dato { text-align: center; font-size: 26px; color: #ffd66b; } .n-monto-recarga { display: block; text-align: center; font-size: 22px; } .n-monto-recarga input { display: block; width: 170px; margin: 10px auto 0; padding: 10px; text-align: center; font: 800 36px 'Fira Sans Condensed'; color: var(--oro-b); background: #140405; border: 2px solid var(--linea); border-radius: 10px; }
+.n-chico { text-align: center; font-size: 17px; color: #f1dcc0; } .n-sub { margin: 22px 0 10px; font: 700 26px 'Fira Sans Condensed'; color: #ffd66b; text-align: center; } .n-ancho > .n-sub:first-child { margin-top: 0; }
+.n-equipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; } .n-equipos article { display: flex; flex-direction: column; gap: 7px; padding: 12px; text-align: center; border: 2px solid var(--linea); border-radius: 12px; background: #3a0910; } .n-equipos h3 { font-size: 21px; } .n-equipos p { flex: 1; font-size: 16px; line-height: 1.35; color: #f1dcc0; }
+.n-guardar { max-width: 420px; margin: 18px auto 0; } .n-guardar .aviso { text-align: center; font-size: 17px; text-shadow: 0 1px 3px #000; }
+.n-volver { display: block; margin: 18px auto 0; padding: 10px 22px; border-radius: 8px; background: rgba(30,8,10,.9); border: 1px solid var(--linea); color: #ffd66b; font-size: 20px; }
+.n-pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; padding: 14px 20px 20px; background: #1a0608; border-top: 2px solid var(--linea); font-size: 17px; color: #e9cfa6; } .n-pie a, .n-pie button { padding: 7px 2px; } .n-pie :hover { color: #ffd66b; }
+.ms-cuadras { font-size: 16px; } .aviso { font-size: 16px; } #aviso_flotante { font-size: 18px; pointer-events: none; background: linear-gradient(180deg, #7d1220, #4d0a14); border: 2px solid var(--linea); color: #ffe9b0; }
+.n-ancho .ms-cuadra { font-size: 16px; } .n-ancho .ms-placa b { font: 800 17px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .ms-placa small { font: 700 14px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .ms-linea { font: 600 15px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .ms-libre { font: 700 19px 'Fira Sans Condensed', sans-serif !important; }
+.n-ancho .ranura { text-align: center; } .n-ancho .nombre-ranura { display: block; font: 700 17px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .ranura small { font: 600 14px/1.25 'Fira Sans Condensed', sans-serif !important; }
+.n-ancho .ms-perso > summary b { font: 700 19px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .punto-mk { background: #2a0c12; font-size: 16px; } #recuadro_enlace_referido { font-family: 'Fira Sans Condensed', sans-serif !important; }
+#pantalla_entrada .boton-oro { margin-top: 14px; min-height: 50px; border: 1px solid #ffe08a; border-radius: 8px; background: linear-gradient(180deg, #ffdc62, var(--oro-b) 50%, #eba50f); font: 700 22px 'Fira Sans Condensed', sans-serif; letter-spacing: 0; color: #2a0b0c; }
+@media (max-width: 1080px) { .n-nav { font-size: 18px; } .n-nav > a { padding: 10px; } .n-mercado { grid-template-columns: 1fr; } .n-lado { display: none; } }
+@media (max-width: 820px) {
+  .n-barra { padding: 7px 14px; flex-wrap: wrap; } .n-logo { font-size: 21px; } .n-logo img { height: 44px; } .n-logo small { font-size: 14px; }
+  .n-menu { display: grid; gap: 6px; padding: 10px 6px; } .n-menu i { width: 32px; height: 4px; border-radius: 2px; background: var(--oro-b); }
+  .n-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; font-size: 22px; padding: 8px 0; } .n-nav.abierto { display: flex; } .n-cuenta { margin: 6px 0 0; padding: 10px 0 0; border-left: 0; border-top: 1px solid #8a5a2a; justify-content: space-around; }
+  .n-escena { padding: 0 12px 24px; } .n-placa { width: calc(100% + 24px); max-width: none; margin: 0 -12px 14px; border-radius: 0; border-width: 0 0 2px; font-size: 27px; padding: 8px; }
+  .n-stud { grid-template-columns: 1fr; } .n-stud .n-caballo { max-height: 210px; margin-bottom: -4px; } .n-panel { padding: 12px 14px; } .n-fila { font-size: 23px; padding: 11px 4px; gap: 14px; } .n-fila > .cabeza, .n-fila > svg { width: 42px; height: 38px; } .n-monto strong { font-size: 32px; } .n-grande { min-height: 60px; font-size: 24px; }
+  .n-lema { margin: 14px -12px -24px; font-size: 17px; }
+  .n-cuadros { grid-template-columns: 1fr; gap: 10px; } .n-cuadro { display: grid; grid-template-columns: 96px 1fr 104px; align-items: center; gap: 10px; padding: 0 10px 0 0; } .n-foto { margin: 0; padding: 6px 2px 0; height: 100%; display: flex; align-items: flex-end; border-bottom: 0; border-right: 2px solid var(--linea); }
+  .n-cuadro .n-info { padding: 8px 0; } .n-cuadro h2 { margin: 0 0 2px; font-size: 21px; } .n-resiste { font-size: 14.5px; } .n-resiste b { font-size: 20px; } .n-resiste i { height: 8px; margin: 2px 0 3px; } .n-resiste small { font-size: 14px; } .n-cuadro .n-oro { margin: 0; padding: 6px; font-size: 20px; }
+  .n-compra { grid-template-columns: 1fr; } .n-compra .n-caballo { display: none; } .n-dos { grid-template-columns: 1fr; padding: 14px 0; } .n-dos > div { padding: 0 14px; } #compra_paso { border-left: 0; border-top: 2px solid var(--linea); margin-top: 12px; padding-top: 14px; gap: 9px; }
+  #compra_datos h2 { font-size: 26px; display: inline; } .n-precio { float: right; margin: 0; font-size: 25px; } .n-precio img { width: 32px; } .n-razas { clear: both; padding-top: 10px; } #compra_datos ul { font-size: 19px; margin-top: 8px; padding-top: 6px; } #compra_paso h3 { font-size: 24px; } #compra_paso > .n-oro, #compra_paso > .n-vino { min-height: 50px; font-size: 22px; }
+  .n-equipos { grid-template-columns: 1fr 1fr; gap: 9px; } .n-pie { padding-bottom: 80px; }
+}
+</style>
 </head>
 <body>
-<nav class="barra-mk">
-    <a href="/">Inicio</a>
-    <a href="#vitrina" class="activo">Caballos</a>
-    <a href="#explorar">Artículos</a>
-    <a href="#como_funciona">Cómo funciona</a>
-    <a href="/whitepaper.html">Whitepaper</a>
-    <a href="#edicion-fundadora">Edición Fundadora</a>
-    <a href="#seccion_stud">Mi Stud</a>
-</nav>
-<div class="pagina">
+<header class="n-barra">
+    <a class="n-logo" href="/"><img src="/BDG_Cabeza_Caballo_Dorada.png" alt=""><span>BRISAS<small>DE GLORIA</small></span></a>
+    <button class="n-menu" id="boton_menu" type="button" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="n-nav" id="menu">
+        <a href="/"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Inicio</a>
+        <a href="#mi_stud" data-ir="mi_stud"><img class="cabeza" src="/BDG_Cabeza_Caballo_Dorada.png" alt="">Mi Stud</a>
+        <a href="#marketplace" data-ir="marketplace"><svg viewBox="0 0 24 24"><path d="M2 3h3l1 3h16l-3 9H8L5 5H2zm6 14a2 2 0 1 0 .1 0zm9 0a2 2 0 1 0 .1 0z"/></svg>Marketplace</a>
+        <span class="n-cuenta"><span class="n-saldo oculto" id="barra_saldo"></span>
+        <button class="n-oro" type="button" data-ir="recargar">Recargar</button>
+        <button class="n-oro n-hueco" type="button" id="boton_entrar_arriba">Entrar</button></span>
+    </nav>
+</header>
 
-    
+<main class="n-escena">
+    <h1 class="n-placa" id="titulo_pantalla">MARKETPLACE</h1>
 
-    <div class="titulo">
-        <svg class="bolsa" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g-bolsa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1bd"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#8f6d2b"/></linearGradient></defs>
-            <path d="M16 18 V14 C16 6 32 6 32 14 V18" fill="none" stroke="url(#g-bolsa)" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M8 17 H40 L37.5 43 H10.5 Z" fill="url(#g-bolsa)" stroke="#5a4010" stroke-width="1"/>
-            <circle cx="17" cy="23" r="1.8" fill="#5a4010"/><circle cx="31" cy="23" r="1.8" fill="#5a4010"/></svg>
-        <span class="separa"></span>
-        <h1 class="foil">MARKETPLACE</h1>
-    </div>
-
-    <span class="rombo"></span>
-    <div id="barra_jugador" class="sesion oculto"><span id="barra_saldo">Sesión iniciada</span><button id="boton_salir" type="button">Salir</button></div>
-
-    <!-- ===== CABALLOS (31-dic-2026): cada caballo se ve, se escoge y se compra en su mismo cuadro ===== -->
-    <section id="vitrina" style="scroll-margin-top:52px">
-        <div class="vt-intro marco">
-            <h2 class="foil">Escoge tu caballo</h2>
-            <p>Todos corren en todas las distancias, pistas y climas. Mientras más categoría tiene, menos lo frenan la lluvia, los charcos, la nieve, la ventolera, el calor, la noche y la arena.</p>
+    <!-- ===== MI STUD ===== -->
+    <section class="pantalla n-stud oculto" data-pantalla="mi_stud">
+        <img class="n-caballo" id="stud_caballo" src="/BDG_Marketplace_Raza_Americano_Alazan_Retrato_Cabeza_Pecho.png" alt="">
+        <div class="n-panel">
+            <button class="n-fila" type="button" data-ir="mis_caballos"><img class="cabeza" src="/BDG_Cabeza_Caballo_Dorada.png" alt=""><b>Mis Caballos</b><span id="stud_cuantos"></span><i>›</i></button>
+            <button class="n-fila" type="button" data-ir="mi_equipo"><svg viewBox="0 0 48 48"><path d="M5 27C5 14 14 6 25 6s18 8 18 19l3 4H5z"/><path d="M12 31c2 7 8 11 15 11l1-3c-6 0-10-3-12-8z"/></svg><b>Mi Equipo</b><i>›</i></button>
+            <div class="n-fila"><svg viewBox="0 0 48 48"><g stroke="#5a1a10" stroke-width="1.6"><ellipse cx="17" cy="40" rx="13" ry="5"/><ellipse cx="17" cy="33" rx="13" ry="5"/><ellipse cx="17" cy="26" rx="13" ry="5"/><ellipse cx="17" cy="19" rx="13" ry="5"/><ellipse cx="33" cy="40" rx="12" ry="5"/><ellipse cx="33" cy="33" rx="12" ry="5"/></g></svg><b>Saldo</b><span class="n-monto"><strong id="saldo_gloria">0</strong> Gloria</span></div>
+            <button class="n-oro n-grande" type="button" data-ir="recargar"><svg viewBox="0 0 48 48"><g stroke="#5a1a10" stroke-width="1.6"><ellipse cx="17" cy="40" rx="13" ry="5"/><ellipse cx="17" cy="33" rx="13" ry="5"/><ellipse cx="17" cy="26" rx="13" ry="5"/><ellipse cx="17" cy="19" rx="13" ry="5"/><ellipse cx="33" cy="40" rx="12" ry="5"/><ellipse cx="33" cy="33" rx="12" ry="5"/></g></svg>Recargar Gloria</button>
+            <button class="n-oro n-grande oculto" type="button" id="boton_entrar_stud">Entrar a mi Stud</button>
         </div>
-        <div class="vt-grilla" id="vt_grilla"></div>
+        <p class="n-lema">¡Potencia tu Stud y compite por grandes premios!</p>
     </section>
 
-    <!-- ===== POTENCIAS: la dualidad (caballo + potencias que tú le sumas) ===== -->
-    <section class="vt-potencias marco" id="vt_potencias">
-        <h3 class="foil">Cada skin quita un freno</h3>
-        <p>Los skins no hacen más rápido a tu caballo: le quitan frenos. Si la carrera no trae ese freno, todos compiten iguales.</p>
-        <div class="vt-tres">
-            <div><b>Se ganan jugando:</b> al llegar entre los primeros y al subir de liga.</div>
-            <div><b>O los adquieres:</b> en el Equipo de carrera, para adelantar camino.</div>
-            <div><b>A quién le sirven:</b> al caballo gratis y al Intermedia. El Avanzada ya trae ese alivio, y el Todoterreno no siente frenos.</div>
+    <!-- ===== MARKETPLACE ===== -->
+    <section class="pantalla n-mercado" data-pantalla="marketplace">
+        <div class="n-cuadros" id="vt_grilla"></div>
+        <div class="n-lado"><img src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><img src="/BDG_MiStud_Laurel_Derecho.png" alt=""><p>Tu habilidad marca la diferencia</p><img class="cabeza" src="/BDG_Cabeza_Caballo_Dorada.png" alt=""></div>
+        <p class="n-lema">Las cuatro razas están en todos los precios: la escoges al comprar.</p>
+    </section>
+
+    <!-- ===== COMPRA DE CABALLO: todo se hace aquí ===== -->
+    <section class="pantalla n-compra oculto" data-pantalla="compra">
+        <img class="n-caballo" id="compra_caballo" src="" alt="">
+        <div class="n-panel n-dos">
+            <div id="compra_datos"></div>
+            <div id="compra_paso" aria-live="polite"></div>
         </div>
+    </section>
+
+    <!-- ===== RECARGAR ===== -->
+    <section class="pantalla n-hoja oculto" data-pantalla="recargar">
+        <div class="n-panel n-solo">
+            <p class="n-dato">1 Gloria = $1</p>
+            <label class="n-monto-recarga">¿Cuánta Gloria quieres?<input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" value="10"></label>
+            <button class="n-oro n-grande" type="button" id="boton_recargar"><svg viewBox="0 0 48 48"><g stroke="#5a1a10" stroke-width="1.6"><ellipse cx="17" cy="40" rx="13" ry="5"/><ellipse cx="17" cy="33" rx="13" ry="5"/><ellipse cx="17" cy="26" rx="13" ry="5"/><ellipse cx="17" cy="19" rx="13" ry="5"/><ellipse cx="33" cy="40" rx="12" ry="5"/><ellipse cx="33" cy="33" rx="12" ry="5"/></g></svg>Recargar</button>
+            <div id="aviso_recarga" class="aviso"></div>
+            <div class="n-tutorial"></div>
+            <p class="n-chico">Las recargas son definitivas.</p>
+        </div>
+    </section>
+
+    <!-- ===== MIS CABALLOS ===== -->
+    <section class="pantalla n-hoja oculto" data-pantalla="mis_caballos"><div class="n-panel n-ancho">
+        <div class="stud-caballos ms-cuadras" id="stud_caballos"></div>
+        <details class="ms-perso" id="ms_perso">
+                <summary><span class="ms-pal" id="ms_pal"></span><b>Colores, chaquetilla y nombre del stud</b><em>›</em></summary>
+                <p class="vacio">Tu stud ya viene listo para correr. Si quieres, cambia aquí el nombre, los colores y la chaquetilla.</p>
+                <p class="sub encabezado-stud"><i></i><span>Nombre de tu stud</span><i></i></p>
+                <input class="nombre-stud" id="stud_nombre" maxlength="24" placeholder="Ej.: Stud Los Robles">
+                <p class="sub encabezado-stud"><i></i><span>Tus colores</span><i></i></p>
+                <div class="vista-stud" id="vista_stud"></div>
+                <p class="vacio">Tus colores son únicos: ningún otro stud puede tener la misma combinación. Si no escoges, te damos unos al azar que no tiene más nadie.</p>
+                <p class="sub encabezado-stud"><i></i><span>Diseño de la chaquetilla</span><i></i></p>
+                <div class="chips" id="stud_disenos"></div>
+                <div id="stud_colores" class="oculto"></div>
+            </details>
+    </div></section>
+
+    <!-- ===== MI EQUIPO ===== -->
+    <section class="pantalla n-hoja oculto" data-pantalla="mi_equipo"><div class="n-panel n-ancho">
+        <h2 class="n-sub">Lo que tengo puesto</h2>
+        <div class="stud-equipo ms-pared" id="stud_equipo"></div>
+        <h2 class="n-sub">Comprar un equipo completo</h2>
+        <p class="n-chico">Cada pieza le quita un freno a tu caballo. También lo ganas gratis al subir de liga. Le sirve al caballo gratis y al de 10.</p>
+        <div class="n-equipos" id="equipos_venta"></div>
+        <h2 class="n-sub">¿Qué quita cada pieza?</h2>
         <div class="vt-pot-lista" id="vt_pot_lista"></div>
-        <button type="button" class="vt-mas vt-oro" id="vt_ver_equipo">VER EL EQUIPO DE CARRERA</button>
-    </section>
+    </div></section>
 
-    <!-- ===== Edición Fundadora ===== -->
-            <section id="edicion-fundadora" class="fundadora">
-                <img class="fundadora-escena" src="/fondo_edicion_fundadora.jpg" alt="Jinete y tribunas de Brisas de Gloria" loading="lazy">
-                <div class="fundadora-velo">
-                    <div class="fundadora-ante">EDICIÓN FUNDADORA</div>
-                    <h2>400 CABALLOS FUNDADORES</h2>
-                    <p class="fundadora-lema">Sé uno de los primeros en formar parte de la historia de Brisas de Gloria.</p>
-                    <p class="fundadora-texto">Los Fundadores podrán obtener un <b>Caballo Fundador</b> con <b>sello permanente</b>, reconocimiento especial dentro del juego y una asignación de BDG según las condiciones de la edición.</p>
-                    <form id="form_edicion_fundadora" class="fundadora-form">
-                        <input id="correo_fundadora" type="email" required placeholder="Correo electrónico" autocomplete="email">
-                        <select id="pais_fundadora" required><option value="" disabled selected>País</option><option>Afganistán</option><option>Albania</option><option>Alemania</option><option>Andorra</option><option>Angola</option><option>Anguila</option><option>Antigua y Barbuda</option><option>Arabia Saudí</option><option>Argelia</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaiyán</option><option>Bahamas</option><option>Bangladés</option><option>Barbados</option><option>Baréin</option><option>Bélgica</option><option>Belice</option><option>Benín</option><option>Bermudas</option><option>Bielorrusia</option><option>Bolivia</option><option>Bosnia y Herzegovina</option><option>Botsuana</option><option>Brasil</option><option>Brunéi</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Bután</option><option>Cabo Verde</option><option>Camboya</option><option>Camerún</option><option>Canadá</option><option>Caribe neerlandés</option><option>Catar</option><option>Chad</option><option>Chequia</option><option>Chile</option><option>China</option><option>Chipre</option><option>Ciudad del Vaticano</option><option>Colombia</option><option>Comoras</option><option>Congo</option><option>Corea del Norte</option><option>Corea del Sur</option><option>Costa Rica</option><option>Côte d’Ivoire</option><option>Croacia</option><option>Cuba</option><option>Curazao</option><option>Dinamarca</option><option>Dominica</option><option>Ecuador</option><option>Egipto</option><option>El Salvador</option><option>Emiratos Árabes Unidos</option><option>Eritrea</option><option>Eslovaquia</option><option>Eslovenia</option><option>España</option><option>Estados Unidos</option><option>Estonia</option><option>Esuatini</option><option>Etiopía</option><option>Filipinas</option><option>Finlandia</option><option>Fiyi</option><option>Francia</option><option>Gabón</option><option>Gambia</option><option>Georgia</option><option>Ghana</option><option>Gibraltar</option><option>Granada</option><option>Grecia</option><option>Groenlandia</option><option>Guadalupe</option><option>Guam</option><option>Guatemala</option><option>Guayana Francesa</option><option>Guernesey</option><option>Guinea</option><option>Guinea Ecuatorial</option><option>Guinea-Bisáu</option><option>Guyana</option><option>Haití</option><option>Honduras</option><option>Hungría</option><option>India</option><option>Indonesia</option><option>Irak</option><option>Irán</option><option>Irlanda</option><option>Isla de Man</option><option>Isla de Navidad</option><option>Isla Norfolk</option><option>Islandia</option><option>Islas Aland</option><option>Islas Caimán</option><option>Islas Cocos</option><option>Islas Cook</option><option>Islas Feroe</option><option>Islas Georgia del Sur y Sandwich del Sur</option><option>Islas Malvinas</option><option>Islas Marianas del Norte</option><option>Islas Marshall</option><option>Islas Pitcairn</option><option>Islas Salomón</option><option>Islas Turcas y Caicos</option><option>Islas Vírgenes Británicas</option><option>Islas Vírgenes de EE. UU.</option><option>Israel</option><option>Italia</option><option>Jamaica</option><option>Japón</option><option>Jersey</option><option>Jordania</option><option>Kazajistán</option><option>Kenia</option><option>Kirguistán</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Laos</option><option>Lesoto</option><option>Letonia</option><option>Líbano</option><option>Liberia</option><option>Libia</option><option>Liechtenstein</option><option>Lituania</option><option>Luxemburgo</option><option>Macedonia del Norte</option><option>Madagascar</option><option>Malasia</option><option>Malaui</option><option>Maldivas</option><option>Mali</option><option>Malta</option><option>Marruecos</option><option>Martinica</option><option>Mauricio</option><option>Mauritania</option><option>Mayotte</option><option>México</option><option>Micronesia</option><option>Moldavia</option><option>Mónaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Mozambique</option><option>Myanmar (Birmania)</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Nicaragua</option><option>Níger</option><option>Nigeria</option><option>Niue</option><option>Noruega</option><option>Nueva Caledonia</option><option>Nueva Zelanda</option><option>Omán</option><option>Países Bajos</option><option>Pakistán</option><option>Palaos</option><option>Panamá</option><option>Papúa Nueva Guinea</option><option>Paraguay</option><option>Perú</option><option>Polinesia Francesa</option><option>Polonia</option><option>Portugal</option><option>Puerto Rico</option><option>RAE de Hong Kong (China)</option><option>RAE de Macao (China)</option><option>Reino Unido</option><option>República Centroafricana</option><option>República Democrática del Congo</option><option>República Dominicana</option><option>Reunión</option><option>Ruanda</option><option>Rumanía</option><option>Rusia</option><option>Sáhara Occidental</option><option>Samoa</option><option>Samoa Americana</option><option>San Bartolomé</option><option>San Cristóbal y Nieves</option><option>San Marino</option><option>San Martín</option><option>San Pedro y Miquelón</option><option>San Vicente y las Granadinas</option><option>Santa Elena</option><option>Santa Lucía</option><option>Santo Tomé y Príncipe</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leona</option><option>Singapur</option><option>Sint Maarten</option><option>Siria</option><option>Somalia</option><option>Sri Lanka</option><option>Sudáfrica</option><option>Sudán</option><option>Sudán del Sur</option><option>Suecia</option><option>Suiza</option><option>Surinam</option><option>Svalbard y Jan Mayen</option><option>Tailandia</option><option>Taiwán</option><option>Tanzania</option><option>Tayikistán</option><option>Territorio Británico del Océano Índico</option><option>Territorios Palestinos</option><option>Timor-Leste</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad y Tobago</option><option>Túnez</option><option>Turkmenistán</option><option>Turquía</option><option>Tuvalu</option><option>Ucrania</option><option>Uganda</option><option>Uruguay</option><option>Uzbekistán</option><option>Vanuatu</option><option>Venezuela</option><option>Vietnam</option><option>Wallis y Futuna</option><option>Yemen</option><option>Yibuti</option><option>Zambia</option><option>Zimbabue</option><option>Otro</option></select>
-                        <button id="boton_anotarme_fundadora" type="submit">ANOTARME</button>
-                    </form>
-                    <p id="error_fundadora" class="fundadora-error"></p>
-                    <div id="gracias_fundadora" class="fundadora-gracias">¡Listo! Ya estás anotado en la Edición Fundadora.<br><a href="https://t.me/BDG_SalaDeJuegos" target="_blank" rel="noopener">Entra a nuestro Telegram</a></div>
-                    <p id="contador_fundadora" class="fundadora-contador"></p>
-                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por méritos en la Beta: el principal es la actividad en el juego y también suma el reto semanal de habilidad; en caso de empate, tiene prioridad quien se inscribió primero. Consulta el <a href="/preguntas_frecuentes.html#reglamento-edicion-fundadora" style="color:#c5a059;text-decoration:underline;">reglamento completo</a>. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
+    <div class="n-guardar oculto" id="zona_guardar">
+        <button class="n-oro n-grande" id="boton_guardar_stud" type="button">Guardar cambios</button>
+        <div id="aviso_stud" class="aviso"></div>
+    </div>
+
+    <!-- ===== LO DEMÁS (enlaces del pie) ===== -->
+    <section class="pantalla n-hoja oculto" data-pantalla="codigo"><div class="n-panel n-solo"><div class="ms-codigo" id="ms_codigo">
+                <b>¿Tienes un código?</b>
+                <small>Escribe tu Código de Regalo o de Beca. Gloria te lleva paso por paso.</small>
+                <div class="ms-codigo-fila">
+                    <input id="codigo_caballo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BDG-R-XXXX-XXXX-XXXX" aria-label="Código de Regalo o de Beca">
+                    <button type="button" id="boton_usar_codigo">USAR CÓDIGO</button>
                 </div>
-            </section>
-
-    <!-- ===== ACCESO A MI STUD (cuadrito debajo del Marketplace) ===== -->
-    <button class="acceso-stud marco" id="acceso_stud" type="button">
-        <span id="acceso_stud_chaquetilla"></span>
-        <span class="texto"><b>MI STUD</b><small>Tus caballos, tus colores y tus skins</small></span>
-        <span class="flecha">›</span>
-    </button>
-
-    <!-- ===== ENTRADA: sale dentro del cuadro del caballo; para lo demás, en una ventanita ===== -->
-    <div id="entrada_casa">
-    <div id="pantalla_entrada" class="entrada marco oculto">
-        <h3>Entra con tu cuenta del juego</h3>
-        <p>La misma con la que juegas. Así tu caballo queda directo en tu cuenta.</p>
-        <form id="formulario_entrada">
-            <label for="entrada_correo">Correo</label>
-            <input id="entrada_correo" type="email" autocomplete="username" required>
-            <label for="entrada_clave">Clave</label>
-            <div class="campo_clave">
-                <input id="entrada_clave" type="password" autocomplete="current-password" required>
-                <button id="boton_ver_clave" class="ojo_clave" type="button" aria-label="Ver u ocultar la clave">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle>
-                        <line id="ojo_tachado" x1="3" y1="3" x2="21" y2="21"></line>
-                    </svg>
-                </button>
+                <div id="aviso_codigo" class="aviso"></div></div></div></section>
+    <section class="pantalla n-hoja oculto" data-pantalla="invita"><div class="n-panel n-solo referido-stud"><div id="recuadro_enlace_referido">
+            <div class="invita_cabecera"><span class="invita_fila_titulo"><span class="invita_icono">🔗</span>TU ENLACE DE REFERIDO</span><span class="invita_subtitulo">Crea tu enlace personal y compártelo con tus amigos.</span></div>
+            <form id="form_enlace_referido" autocomplete="on">
+            <input id="apodo_enlace_referido" type="text" maxlength="20" placeholder="Tu apodo (será tu enlace)" required>
+            <input id="correo_enlace_referido" type="email" maxlength="120" placeholder="Tu correo" required>
+            <button id="boton_crear_enlace_referido" type="submit">CREAR MI ENLACE</button>
+            </form>
+            <div id="vista_previa_referido"></div>
+            <div id="resultado_enlace_referido">
+            <p>Este es tu enlace. Compártelo con tus amigos, en tus grupos y en tus redes:</p>
+            <div id="mi_enlace_referido"></div><br>
+            <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
+            <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
+            <button type="button" id="boton_otro_enlace_referido">CREAR OTRO ENLACE</button>
+            <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
             </div>
-            <button id="boton_entrar" class="boton-oro" type="submit">ENTRAR</button>
-        </form>
-        <button id="boton_olvide_clave" class="enlace" type="button">Olvidé mi clave</button>
-        <button id="boton_cerrar_entrada" class="enlace" type="button">Cancelar</button>
-        <div id="aviso_entrada" class="aviso"></div>
-    </div>
-    </div>
-
-
-    <div class="cab" id="explorar"><h3 class="foil">Explora el Marketplace</h3><i></i></div>
-    <div class="categorias" id="categorias"></div>
-
-    
-
-    <div id="secciones"></div>
-
-
-    <!-- ===== PRESENTACIÓN: CÓMO FUNCIONA EL MARKETPLACE ===== -->
-    <div class="cab" id="como_funciona"><h3 class="foil">Cómo funciona</h3><i></i></div>
-    <details class="como-det" id="como_det">
-    <summary>Ver cómo funciona el Marketplace</summary>
-    <section class="presenta">
+            <div id="aviso_enlace_referido"></div></div></div></section>
+    <section class="pantalla n-hoja oculto" data-pantalla="como_funciona"><div class="n-panel n-ancho" id="como_funciona_texto">    <section class="presenta">
         <p class="lema foil">TU LEYENDA COMIENZA AQUÍ<small>Aquí no gana quien más compra. Gana quien mejor compite.</small></p>
 
         <section class="grupo-mk"><h4 class="titulo-grupo">I. Caballos y propiedad</h4>
@@ -901,107 +987,59 @@
 
         <p class="cierre">Brisas de Gloria · Tu habilidad marca la diferencia.</p>
     </section>
-    </details>
+</div></section>
+    <section class="pantalla n-hoja oculto" data-pantalla="edicion_fundadora"><section id="edicion-fundadora" class="fundadora">
+                <img class="fundadora-escena" src="/fondo_edicion_fundadora.jpg" alt="Jinete y tribunas de Brisas de Gloria" loading="lazy">
+                <div class="fundadora-velo">
+                    <div class="fundadora-ante">EDICIÓN FUNDADORA</div>
+                    <h2>400 CABALLOS FUNDADORES</h2>
+                    <p class="fundadora-lema">Sé uno de los primeros en formar parte de la historia de Brisas de Gloria.</p>
+                    <p class="fundadora-texto">Los Fundadores podrán obtener un <b>Caballo Fundador</b> con <b>sello permanente</b>, reconocimiento especial dentro del juego y una asignación de BDG según las condiciones de la edición.</p>
+                    <form id="form_edicion_fundadora" class="fundadora-form">
+                        <input id="correo_fundadora" type="email" required placeholder="Correo electrónico" autocomplete="email">
+                        <select id="pais_fundadora" required><option value="" disabled selected>País</option><option>Afganistán</option><option>Albania</option><option>Alemania</option><option>Andorra</option><option>Angola</option><option>Anguila</option><option>Antigua y Barbuda</option><option>Arabia Saudí</option><option>Argelia</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaiyán</option><option>Bahamas</option><option>Bangladés</option><option>Barbados</option><option>Baréin</option><option>Bélgica</option><option>Belice</option><option>Benín</option><option>Bermudas</option><option>Bielorrusia</option><option>Bolivia</option><option>Bosnia y Herzegovina</option><option>Botsuana</option><option>Brasil</option><option>Brunéi</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Bután</option><option>Cabo Verde</option><option>Camboya</option><option>Camerún</option><option>Canadá</option><option>Caribe neerlandés</option><option>Catar</option><option>Chad</option><option>Chequia</option><option>Chile</option><option>China</option><option>Chipre</option><option>Ciudad del Vaticano</option><option>Colombia</option><option>Comoras</option><option>Congo</option><option>Corea del Norte</option><option>Corea del Sur</option><option>Costa Rica</option><option>Côte d’Ivoire</option><option>Croacia</option><option>Cuba</option><option>Curazao</option><option>Dinamarca</option><option>Dominica</option><option>Ecuador</option><option>Egipto</option><option>El Salvador</option><option>Emiratos Árabes Unidos</option><option>Eritrea</option><option>Eslovaquia</option><option>Eslovenia</option><option>España</option><option>Estados Unidos</option><option>Estonia</option><option>Esuatini</option><option>Etiopía</option><option>Filipinas</option><option>Finlandia</option><option>Fiyi</option><option>Francia</option><option>Gabón</option><option>Gambia</option><option>Georgia</option><option>Ghana</option><option>Gibraltar</option><option>Granada</option><option>Grecia</option><option>Groenlandia</option><option>Guadalupe</option><option>Guam</option><option>Guatemala</option><option>Guayana Francesa</option><option>Guernesey</option><option>Guinea</option><option>Guinea Ecuatorial</option><option>Guinea-Bisáu</option><option>Guyana</option><option>Haití</option><option>Honduras</option><option>Hungría</option><option>India</option><option>Indonesia</option><option>Irak</option><option>Irán</option><option>Irlanda</option><option>Isla de Man</option><option>Isla de Navidad</option><option>Isla Norfolk</option><option>Islandia</option><option>Islas Aland</option><option>Islas Caimán</option><option>Islas Cocos</option><option>Islas Cook</option><option>Islas Feroe</option><option>Islas Georgia del Sur y Sandwich del Sur</option><option>Islas Malvinas</option><option>Islas Marianas del Norte</option><option>Islas Marshall</option><option>Islas Pitcairn</option><option>Islas Salomón</option><option>Islas Turcas y Caicos</option><option>Islas Vírgenes Británicas</option><option>Islas Vírgenes de EE. UU.</option><option>Israel</option><option>Italia</option><option>Jamaica</option><option>Japón</option><option>Jersey</option><option>Jordania</option><option>Kazajistán</option><option>Kenia</option><option>Kirguistán</option><option>Kiribati</option><option>Kosovo</option><option>Kuwait</option><option>Laos</option><option>Lesoto</option><option>Letonia</option><option>Líbano</option><option>Liberia</option><option>Libia</option><option>Liechtenstein</option><option>Lituania</option><option>Luxemburgo</option><option>Macedonia del Norte</option><option>Madagascar</option><option>Malasia</option><option>Malaui</option><option>Maldivas</option><option>Mali</option><option>Malta</option><option>Marruecos</option><option>Martinica</option><option>Mauricio</option><option>Mauritania</option><option>Mayotte</option><option>México</option><option>Micronesia</option><option>Moldavia</option><option>Mónaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Mozambique</option><option>Myanmar (Birmania)</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Nicaragua</option><option>Níger</option><option>Nigeria</option><option>Niue</option><option>Noruega</option><option>Nueva Caledonia</option><option>Nueva Zelanda</option><option>Omán</option><option>Países Bajos</option><option>Pakistán</option><option>Palaos</option><option>Panamá</option><option>Papúa Nueva Guinea</option><option>Paraguay</option><option>Perú</option><option>Polinesia Francesa</option><option>Polonia</option><option>Portugal</option><option>Puerto Rico</option><option>RAE de Hong Kong (China)</option><option>RAE de Macao (China)</option><option>Reino Unido</option><option>República Centroafricana</option><option>República Democrática del Congo</option><option>República Dominicana</option><option>Reunión</option><option>Ruanda</option><option>Rumanía</option><option>Rusia</option><option>Sáhara Occidental</option><option>Samoa</option><option>Samoa Americana</option><option>San Bartolomé</option><option>San Cristóbal y Nieves</option><option>San Marino</option><option>San Martín</option><option>San Pedro y Miquelón</option><option>San Vicente y las Granadinas</option><option>Santa Elena</option><option>Santa Lucía</option><option>Santo Tomé y Príncipe</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leona</option><option>Singapur</option><option>Sint Maarten</option><option>Siria</option><option>Somalia</option><option>Sri Lanka</option><option>Sudáfrica</option><option>Sudán</option><option>Sudán del Sur</option><option>Suecia</option><option>Suiza</option><option>Surinam</option><option>Svalbard y Jan Mayen</option><option>Tailandia</option><option>Taiwán</option><option>Tanzania</option><option>Tayikistán</option><option>Territorio Británico del Océano Índico</option><option>Territorios Palestinos</option><option>Timor-Leste</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad y Tobago</option><option>Túnez</option><option>Turkmenistán</option><option>Turquía</option><option>Tuvalu</option><option>Ucrania</option><option>Uganda</option><option>Uruguay</option><option>Uzbekistán</option><option>Vanuatu</option><option>Venezuela</option><option>Vietnam</option><option>Wallis y Futuna</option><option>Yemen</option><option>Yibuti</option><option>Zambia</option><option>Zimbabue</option><option>Otro</option></select>
+                        <button id="boton_anotarme_fundadora" type="submit">ANOTARME</button>
+                    </form>
+                    <p id="error_fundadora" class="fundadora-error"></p>
+                    <div id="gracias_fundadora" class="fundadora-gracias">¡Listo! Ya estás anotado en la Edición Fundadora.<br><a href="https://t.me/BDG_SalaDeJuegos" target="_blank" rel="noopener">Entra a nuestro Telegram</a></div>
+                    <p id="contador_fundadora" class="fundadora-contador"></p>
+                    <p class="fundadora-letra">Cupo máximo: 400 Caballos Fundadores. Anotarse no garantiza una asignación. Los caballos se asignan por méritos en la Beta: el principal es la actividad en el juego y también suma el reto semanal de habilidad; en caso de empate, tiene prioridad quien se inscribió primero. Consulta el <a href="/preguntas_frecuentes.html#reglamento-edicion-fundadora" style="color:#c5a059;text-decoration:underline;">reglamento completo</a>. La eventual conversión a NFT y la asignación de BDG están sujetas a sus condiciones y al calendario de lanzamiento.</p>
+                </div>
+            </section></section>
+    <button class="n-volver oculto" id="boton_volver" type="button">‹ Volver</button>
+</main>
 
-    <p class="pie">El equipo de carrera ya está a la venta. Los demás artículos se abren muy pronto.<br>IA Power Tech · Proyecto BDG · Brisas de Gloria<br><a href="/preguntas_frecuentes.html" style="color:#c5a059;text-decoration:underline;">Preguntas frecuentes</a> · <a href="/terminos_legales.html" style="color:#c5a059;text-decoration:underline;">Términos legales</a></p>
-    <!-- ===== MI STUD (24-nov-2026): nombre, chaquetilla, mantilla, caballos y skins del jugador ===== -->
-    <section class="stud marco oculto" id="seccion_stud">
-        <h2 class="titulo-mistud"><i></i><span class="foil">MI STUD</span><i></i></h2>
-        <div class="referido-stud">
-            <div id="recuadro_enlace_referido">
-            <div class="invita_cabecera"><span class="invita_fila_titulo"><span class="invita_icono">🔗</span>TU ENLACE DE REFERIDO</span><span class="invita_subtitulo">Crea tu enlace personal y compártelo con tus amigos.</span></div>
-            <form id="form_enlace_referido" autocomplete="on">
-            <input id="apodo_enlace_referido" type="text" maxlength="20" placeholder="Tu apodo (será tu enlace)" required>
-            <input id="correo_enlace_referido" type="email" maxlength="120" placeholder="Tu correo" required>
-            <button id="boton_crear_enlace_referido" type="submit">CREAR MI ENLACE</button>
-            </form>
-            <div id="vista_previa_referido"></div>
-            <div id="resultado_enlace_referido">
-            <p>Este es tu enlace. Compártelo con tus amigos, en tus grupos y en tus redes:</p>
-            <div id="mi_enlace_referido"></div><br>
-            <button type="button" id="boton_copiar_enlace_referido">COPIAR ENLACE</button>
-            <button type="button" id="boton_compartir_enlace_referido">COMPARTIR</button>
-            <button type="button" id="boton_otro_enlace_referido">CREAR OTRO ENLACE</button>
-            <p style="margin-top:10px;font-size:12px;">Te escribiremos a tu correo con las condiciones del programa y tus resultados.</p>
+<footer class="n-pie">
+    <button type="button" data-ir="codigo">¿Tienes un código?</button><button type="button" data-ir="invita">Invita y gana</button>
+    <button type="button" data-ir="como_funciona">Cómo funciona</button><button type="button" data-ir="edicion_fundadora">Edición Fundadora</button>
+    <a href="/preguntas_frecuentes.html">Preguntas</a><a href="/whitepaper.html">Whitepaper</a><a href="/terminos_legales.html">Términos</a>
+    <button type="button" id="boton_salir" class="oculto">Salir de mi cuenta</button>
+</footer>
+    <div id="entrada_casa">
+    <div id="pantalla_entrada" class="entrada marco oculto">
+        <h3>Entra con tu cuenta del juego</h3>
+        <p>La misma con la que juegas. Así tu caballo queda directo en tu cuenta.</p>
+        <form id="formulario_entrada">
+            <label for="entrada_correo">Correo</label>
+            <input id="entrada_correo" type="email" autocomplete="username" required>
+            <label for="entrada_clave">Clave</label>
+            <div class="campo_clave">
+                <input id="entrada_clave" type="password" autocomplete="current-password" required>
+                <button id="boton_ver_clave" class="ojo_clave" type="button" aria-label="Ver u ocultar la clave">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle>
+                        <line id="ojo_tachado" x1="3" y1="3" x2="21" y2="21"></line>
+                    </svg>
+                </button>
             </div>
-            <div id="aviso_enlace_referido"></div>
-            </div>
-        </div>
-        <div id="stud_fuera">
-            <p class="vacio">Entra con tu cuenta del juego para ver tus caballos, escoger los colores de tu stud y equipar tus skins.</p>
-            <button class="comprar" id="boton_entrar_stud" type="button">ENTRAR <small>MI STUD</small></button>
-        </div>
-        <div id="stud_dentro" class="oculto">
-            <!-- ===== Mi Stud como tu establo (13-dic-2026) ===== -->
-            <div class="ms-porton">
-                <div class="ms-fondo"></div><div class="ms-velo"></div>
-                <div class="ms-cont">
-                    <div class="ms-chaq" id="ms_chaq"></div>
-                    <div class="ms-letrero"><small>BIENVENIDO A TU ESTABLO</small><b class="foil" id="ms_nombre_stud">TU STUD</b></div>
-                </div>
-            </div>
-            <!-- ===== Código de Regalo o de Beca (22-dic-2026) ===== -->
-            <div class="ms-codigo" id="ms_codigo">
-                <b>¿Tienes un código?</b>
-                <small>Escribe tu Código de Regalo o de Beca. Gloria te lleva paso por paso.</small>
-                <div class="ms-codigo-fila">
-                    <input id="codigo_caballo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BDG-R-XXXX-XXXX-XXXX" aria-label="Código de Regalo o de Beca">
-                    <button type="button" id="boton_usar_codigo">USAR CÓDIGO</button>
-                </div>
-                <div id="aviso_codigo" class="aviso"></div>
-            </div>
-            <div class="ms-saldos">
-                <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span class="nombre">Gloria</span><b id="saldo_gloria">0</b><button class="mas" type="button" id="mas_gloria" aria-label="Recargar Gloria">+</button></div>
-                <div class="saldo2"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span class="nombre">Centi</span><b id="saldo_centi">0</b><a class="mas" href="/" aria-label="Ganar Centi">+</a></div>
-            </div>
-            <div class="recarga oculto" id="panel_recarga">
-                <input type="number" id="monto_recarga" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto de Gloria a recargar">
-                <span class="unidad">Gloria</span>
-                <button class="boton" type="button" id="boton_recargar">RECARGAR</button>
-                <div id="aviso_recarga" class="aviso"></div>
-            </div>
-            <p class="ms-cambio">1 Gloria = $1 = 1.000 Centi. Las recargas y las compras son definitivas.</p>
-            <section class="fortuna2 marco oculto" id="seccion_fortuna">
-        <div class="escena"></div><div class="luz"></div>
-        <div class="contenido">
-            <img class="emblema-fortuna" src="/BDG_MiStud_Emblema_Caballo_Laureles.png" alt="">
-            <h4 class="foil titulo-fortuna">Tu fortuna en el hipódromo</h4>
-            <div class="divisor-fortuna"><i></i><span></span><i></i></div>
-            <div class="foil palabra-recarga">RECARGA</div>
-            <div class="fila-cofre">
-                <div class="cofre" id="cofre"></div>
-                <div class="opciones-monedas">
-                    <button class="opcion-moneda" type="button" id="opcion_recargar_usdt"><img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><span>Recargar Gloria</span><b>›</b></button>
-                    <a class="opcion-moneda" href="/" id="opcion_ganar_centi"><img src="/BDG_Marketplace_Recarga_moneda_centi_caballo.png" alt=""><span>Gana Centi gratis jugando</span><b>›</b></a>
-                </div>
-            </div>
-            
-            
-            <div class="cambio2"><i></i><span>1 Gloria = $1 = 1.000 Centi</span><i></i></div>
-            <button class="boton-grande" type="button" id="boton_obtener_monedas">OBTENER MONEDAS</button>
-        </div>
-    </section>
-            <div class="ms-tit"><h3 class="foil">Tus caballerizas</h3><i></i></div>
-            <div class="stud-caballos ms-cuadras" id="stud_caballos"></div>
-            <div class="ms-tit"><h3 class="foil">Tu equipo de carrera</h3><i></i></div>
-            <div class="stud-equipo ms-pared" id="stud_equipo"></div>
-            <details class="ms-perso" id="ms_perso">
-                <summary><span class="ms-pal" id="ms_pal"></span><b>Colores, chaquetilla y nombre del stud</b><em>›</em></summary>
-                <p class="vacio">Tu stud ya viene listo para correr. Si quieres, cambia aquí el nombre, los colores y la chaquetilla.</p>
-                <p class="sub encabezado-stud"><i></i><span>Nombre de tu stud</span><i></i></p>
-                <input class="nombre-stud" id="stud_nombre" maxlength="24" placeholder="Ej.: Stud Los Robles">
-                <p class="sub encabezado-stud"><i></i><span>Tus colores</span><i></i></p>
-                <div class="vista-stud" id="vista_stud"></div>
-                <p class="vacio">Tus colores son únicos: ningún otro stud puede tener la misma combinación. Si no escoges, te damos unos al azar que no tiene más nadie.</p>
-                <p class="sub encabezado-stud"><i></i><span>Diseño de la chaquetilla</span><i></i></p>
-                <div class="chips" id="stud_disenos"></div>
-                <div id="stud_colores" class="oculto"></div>
-            </details>
-            <button class="comprar" id="boton_guardar_stud" type="button">GUARDAR <small>MI STUD</small></button>
-            <div id="aviso_stud" class="aviso"></div>
-        </div>
-    </section>
-</div>
+            <button id="boton_entrar" class="boton-oro" type="submit">ENTRAR</button>
+        </form>
+        <button id="boton_olvide_clave" class="enlace" type="button">Olvidé mi clave</button>
+        <button id="boton_cerrar_entrada" class="enlace" type="button">Cancelar</button>
+        <div id="aviso_entrada" class="aviso"></div>
+    </div>
+    </div>
+
 <div id="aviso_flotante" class="aviso-flotante" role="status"></div>
 <div id="defs_dibujos"></div>
 
@@ -1044,7 +1082,7 @@ const DEFS_DIBUJOS = `
   <linearGradient id="frasco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a9480"/><stop offset="1" stop-color="#14463c"/></linearGradient>
   <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a52"/><stop offset="1" stop-color="#6b4423"/></linearGradient>
   <linearGradient id="verde-reja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7d66"/><stop offset="1" stop-color="#1f3d33"/></linearGradient>
-  <linearGradient id="cabeza" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a567a"/><stop offset="1" stop-color="#1c2338"/></linearGradient>
+  <linearGradient id="cabeza" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a567a"/><stop offset="1" stop-color="#3a1a1a"/></linearGradient>
   <linearGradient id="sombra-bandera" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".35" stop-color="#000" stop-opacity=".22"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
   <pattern id="cuadros" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f8f4e6"/><rect width="7" height="7" fill="#14151b"/><rect x="7" y="7" width="7" height="7" fill="#14151b"/></pattern>
 </defs></svg>`;
@@ -1052,12 +1090,12 @@ const DEFS_DIBUJOS = `
 const CABEZA = "M2 96 C3 76 9 54 22 36 C26 30 30 25 32 21 L36 3 C40 8 42 14 43 19 C45 19.5 47 20.5 49 22 L85 62 C89 65 92 69 92.5 74 C93 78 90 82 86 83 C83 84 80 83 78 81 C72 79 64 73 58 67 C54 63 50 60 45 59 C41 58.5 39 60 38.5 64 C38 76 37 86 36 96 Z";
 const CABEZA_DETALLE = `
   <path d="${CABEZA}" fill="url(#cabeza)"/>
-  <path d="M30 8 L33 21 C31 23 29 26 27 29 C27 21 28 14 30 8 Z" fill="#1c2338"/>
+  <path d="M30 8 L33 21 C31 23 29 26 27 29 C27 21 28 14 30 8 Z" fill="#3a1a1a"/>
   <path d="M33 22 C27 30 20 41 14 56 C10 66 7 78 5 92 L13 89 C14 79 17 69 21 61 L17.5 62 C20 53 24 46 28 40 L24.5 40.5 C28 34 32 29 37 25 Z" fill="#141a2b"/>
   <path d="M36 20 C42 22 47 27 49 34 C45 30 41 28 36.5 27 Z" fill="#141a2b"/>
-  <ellipse cx="50.5" cy="37" rx="2.6" ry="2" fill="#0b0f19"/><circle cx="51.3" cy="36.4" r=".7" fill="#fff" opacity=".8"/>
-  <ellipse cx="88" cy="72" rx="1.8" ry="1.1" transform="rotate(40 88 72)" fill="#0b0f19"/>
-  <path d="M90 79.5 C87 79 84 78 81.5 76.5" fill="none" stroke="#0b0f19" stroke-width="1" stroke-linecap="round"/>
+  <ellipse cx="50.5" cy="37" rx="2.6" ry="2" fill="#1d070b"/><circle cx="51.3" cy="36.4" r=".7" fill="#fff" opacity=".8"/>
+  <ellipse cx="88" cy="72" rx="1.8" ry="1.1" transform="rotate(40 88 72)" fill="#1d070b"/>
+  <path d="M90 79.5 C87 79 84 78 81.5 76.5" fill="none" stroke="#1d070b" stroke-width="1" stroke-linecap="round"/>
   <path d="M50 23 L84 61" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round"/>`;
 
 const DIBUJOS = {
@@ -1201,11 +1239,11 @@ const DIBUJOS = {
       <circle cx="48" cy="53" r="34" fill="url(#met-oro)"/>
       <circle cx="48" cy="53" r="27.5" fill="#f8f4e6"/>
       <circle cx="48" cy="53" r="27.5" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
-      <g stroke="#0b0f19" stroke-width="2.2" stroke-linecap="round"><path d="M48 29 v5 M72 53 h-5 M48 77 v-5 M24 53 h5"/></g>
-      <g stroke="#0b0f19" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round"><path d="M60 32.2 l-1.6 2.8 M68.8 41 l-2.8 1.6 M68.8 65 l-2.8 -1.6 M60 73.8 l-1.6 -2.8 M36 73.8 l1.6 -2.8 M27.2 65 l2.8 -1.6 M27.2 41 l2.8 1.6 M36 32.2 l1.6 2.8"/></g>
-      <path d="M48 53 L48 34" stroke="#0b0f19" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="#1d070b" stroke-width="2.2" stroke-linecap="round"><path d="M48 29 v5 M72 53 h-5 M48 77 v-5 M24 53 h5"/></g>
+      <g stroke="#1d070b" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round"><path d="M60 32.2 l-1.6 2.8 M68.8 41 l-2.8 1.6 M68.8 65 l-2.8 -1.6 M60 73.8 l-1.6 -2.8 M36 73.8 l1.6 -2.8 M27.2 65 l2.8 -1.6 M27.2 41 l2.8 1.6 M36 32.2 l1.6 2.8"/></g>
+      <path d="M48 53 L48 34" stroke="#1d070b" stroke-width="3" stroke-linecap="round"/>
       <path d="M48 53 L62 61" stroke="#b8621b" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="48" cy="53" r="3.3" fill="#0b0f19"/>`,
+      <circle cx="48" cy="53" r="3.3" fill="#1d070b"/>`,
     partida: `
       <ellipse cx="48" cy="90" rx="40" ry="3" fill="#000" opacity=".32"/>
       <g fill="#1f3d33"><rect x="7" y="26" width="6" height="58"/><rect x="32.5" y="26" width="6" height="58"/><rect x="57.5" y="26" width="6" height="58"/><rect x="83" y="26" width="6" height="58"/></g>
@@ -1315,11 +1353,6 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         platino:  Object.assign({ nombre: "Avanzada", precio: 20, frenos: [25, 25] }),
         diamante: Object.assign({ nombre: "Todoterreno", precio: 30, frenos: [0, 0] })
     };
-    function textoFrenos(tp) {
-        return !tp.frenos ? "" : tp.frenos[0] === 0 ? "No lo frena nada: ni lluvia, ni nieve, ni viento, ni calor, ni noche, ni arena."
-            : tp.frenos[0] === tp.frenos[1] ? "Siente solo el " + tp.frenos[0] + " % de los frenos, desde el primer día."
-            : "Siente el " + tp.frenos[0] + " % de los frenos. Con todos los skins baja a " + tp.frenos[1] + "\u00a0%.";
-    }
     // "valor" es lo que recibe el cobrador; "nombre" y "estilo" es lo que ve el jugador.
     // Para agregar una raza nueva, se agrega un renglón.
     const RAZAS_A_LA_VENTA = [
@@ -1389,9 +1422,11 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     const COLORES_STUD = { principal: "Chaquetilla", secundario: "Segundo color", gorra: "Gorra", mantilla: "Mantilla del caballo" };
     // nombre y frenos de los caballos que ya existen (el cobrador guarda "Excepcional"; al jugador se le dice Todoterreno)
     function nombreTipo(v) { return v === "Excepcional" ? "Todoterreno" : v; }
+    function tipoDe(v) { return v === "Amplia" ? TIPOS_CABALLO.platino : Object.values(TIPOS_CABALLO).find((x) => x.nombre === nombreTipo(v)) || TIPOS_CABALLO.gratis; }
+    function frenoInicial(v) { return tipoDe(v).frenos[0]; }
     function frenosDe(v) {
-        const tp = v === "Amplia" ? TIPOS_CABALLO.platino : Object.values(TIPOS_CABALLO).find((x) => x.nombre === nombreTipo(v)) || TIPOS_CABALLO.gratis;
-        return textoFrenos(tp);
+        const f = tipoDe(v).frenos;
+        return f[0] === 0 ? "nada lo frena." : "resiste " + (100 - f[0]) + " %" + (f[0] > f[1] ? "; con todos los skins, " + (100 - f[1]) + " %." : ".");
     }
     function sentir(alEmpezar, alivio) { return Math.round(alEmpezar - (alEmpezar - 25) * alivio / 100); }   // misma cuenta del juego
     const COLOR_EQUIPO = { cobre: "dorado", plata: "esmeralda", oro: "rubi", platino: "zafiro", diamante: "zafiro" };
@@ -1444,11 +1479,16 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     // =====================================================================
     // ---------- VITRINA DE CABALLOS (13-dic-2026) ----------
-    // Un cuadro por precio. La raza se cambia ahí mismo, y ahí mismo se compra:
-    // COMPRAR -> (entrar, si hace falta) -> confirmar -> listo. Sin moverse de sitio.
+    // 31-dic-2026: tres pantallas (diseño de ChatGPT aprobado por Javier): Mi Stud, Marketplace y Compra de caballo.
+    // Marketplace: un cuadro por precio. COMPRAR abre la Compra, y ahí se escoge la raza, se entra, se confirma y sale el resultado.
     // =====================================================================
-    // ----- VALORES AJUSTABLES: orden de los cuadros y raza con que se abre cada uno -----
-    const VT_ORDEN = [["gratis", "Americano"], ["plata", "Árabe"], ["platino", "Cuarto de Milla"], ["diamante", "Inglés"]];
+    // ----- VALORES AJUSTABLES: orden de los cuadros y raza que se ve en cada uno -----
+    const VT_ORDEN = [["gratis", "Árabe"], ["plata", "Americano"], ["platino", "Inglés"], ["diamante", "Cuarto de Milla"]];
+    const RETRATO = { "Americano": "/BDG_Marketplace_Raza_Americano_Alazan_Retrato_Cabeza_Pecho.png", "Árabe": "/BDG_Marketplace_Raza_Arabe_Tordo_Retrato_Cabeza_Pecho.png",
+        "Cuarto de Milla": "/BDG_Marketplace_Raza_Cuarto_de_Milla_Castano_Retrato_Cabeza_Pecho.png", "Inglés": "/BDG_Marketplace_Raza_Patilargo_Negro_Retrato_Cabeza_Pecho.png" };
+    const TITULOS = { mi_stud: "MI STUD", marketplace: "MARKETPLACE", compra: "COMPRA DE CABALLO", recargar: "RECARGAR GLORIA", mis_caballos: "MIS CABALLOS", mi_equipo: "MI EQUIPO",
+        codigo: "TENGO UN CÓDIGO", invita: "INVITA Y GANA", como_funciona: "CÓMO FUNCIONA", edicion_fundadora: "EDICIÓN FUNDADORA" };
+    const RESISTE = (frena) => 100 - frena;  // lo que resiste es lo contrario de lo que lo frenan
     // Potencias: nombre, pieza del equipo y para qué sirve.
     const VT_POTENCIAS = [
         { clave: "remate",      nombre: "Contra la ventolera", pieza: "Fusta / látigo",      dibujo: "latigo",     texto: "El empujón que rompe el viento en contra." },
@@ -1477,203 +1517,153 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     const vtRazaEnlace = new URLSearchParams(location.search).get("raza");
     const vtRazaPedida = RAZAS_A_LA_VENTA.find((r) => r.nombre === vtRazaEnlace || r.valor === vtRazaEnlace);
-    // paso: ver · entrar · confirmar · falta · espera · listo · error
-    const vtCuadro = {};
-    VT_ORDEN.forEach(([tipo, raza]) => { vtCuadro[tipo] = { raza: vtRazaPedida ? vtRazaPedida.valor : raza, paso: "ver", texto: "" }; });
     let vtSaldo = null;                      // Gloria del jugador (null = todavía no se sabe)
     const vtNumero = (n) => Number(n || 0).toLocaleString("es", { maximumFractionDigits: 2 });
     const vtSeguro = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]);
+    // ---------- pantallas ----------
+    let pantalla = "", anterior = "marketplace";
+    function ir(cual, sinHistorial) {
+        if (!TITULOS[cual]) cual = "marketplace";
+        if (cual === "compra" && !compra.tipo) cual = "marketplace";
+        if (["mis_caballos", "mi_equipo"].includes(cual) && !jugador) { if (sesionLista) pedirEntrada(cual); cual = "mi_stud"; }
+        if (pantalla === "compra" && cual !== "compra") guardarEntrada();
+        if (pantalla !== cual && ["mi_stud", "marketplace"].includes(pantalla)) anterior = pantalla;
+        pantalla = cual;
+        document.querySelectorAll("[data-pantalla]").forEach((e) => e.classList.toggle("oculto", e.dataset.pantalla !== cual));
+        document.querySelectorAll(".n-nav [data-ir]").forEach((e) => e.classList.toggle("activo", e.dataset.ir === (cual === "compra" ? "marketplace" : ["mis_caballos", "mi_equipo"].includes(cual) ? "mi_stud" : cual)));
+        $("titulo_pantalla").textContent = TITULOS[cual];
+        $("zona_guardar").classList.toggle("oculto", !["mis_caballos", "mi_equipo"].includes(cual));
+        $("boton_volver").classList.toggle("oculto", ["mi_stud", "marketplace", "compra"].includes(cual));
+        $("menu").classList.remove("abierto"); $("boton_menu").setAttribute("aria-expanded", "false");
+        if (!sinHistorial) history.pushState(null, "", "#" + cual);
+        scrollTo(0, 0);
+    }
+    function pantallaDelEnlace() {           // también sirven los enlaces de antes
+        const h = decodeURIComponent(location.hash.slice(1));
+        return ({ seccion_stud: "mi_stud", vitrina: "marketplace", "edicion-fundadora": "edicion_fundadora", explorar: "marketplace" })[h] || (TITULOS[h] ? h : "marketplace");
+    }
+    let sesionLista = false;
+    addEventListener("popstate", () => ir(pantallaDelEnlace(), true));
+    document.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-ir]");
+        if (b) { ev.preventDefault(); ir(b.dataset.ir); }
+    });
+    $("boton_volver").addEventListener("click", () => ir(["mis_caballos", "mi_equipo"].includes(pantalla) ? "mi_stud" : compra.tipo && pantalla === "recargar" ? "compra" : anterior));
+    $("boton_menu").addEventListener("click", () => $("boton_menu").setAttribute("aria-expanded", $("menu").classList.toggle("abierto")));
 
-    function vtPaso(tipo) {                  // lo que va en la parte de abajo del cuadro
-        const tp = TIPOS_CABALLO[tipo], c = vtCuadro[tipo], raza = nombreRaza(c.raza);
-        const b = (que, texto, clase) => '<button type="button" class="' + (clase || "vt-oro") + '" data-hacer="' + que + '">' + texto + "</button>";
-        if (c.paso === "entrar") return '<div class="vt-entrada"></div>';
-        if (c.paso === "confirmar") return '<p class="vt-pregunta">' + (tp.gratis ? "¿Te llevas este <b>" + raza + "</b>?<small>Es uno solo por cuenta.</small>"
-                : "¿Compras este <b>" + raza + "</b> por <b>" + tp.precio + " Gloria</b>?<small>" +
-                  (vtSaldo === null ? "" : "Tienes " + vtNumero(vtSaldo) + " · después: " + vtNumero(vtSaldo - tp.precio) + ".<br>") + "La compra es definitiva.</small>") + "</p>" +
-            b("si", tp.gratis ? "SÍ, LO QUIERO" : "SÍ, COMPRAR") + b("no", "NO", "vt-linea");
-        if (c.paso === "falta") { const falta = Math.ceil((tp.precio - vtSaldo) * 100) / 100;
-            return '<p class="vt-pregunta">Te faltan <b>' + vtNumero(falta) + " Gloria</b><small>Tienes " + vtNumero(vtSaldo) + ". 1 Gloria = $1.</small></p>" +
-            '<label class="vt-monto">Recargar <input type="number" min="0" step="1" inputmode="decimal" value="' + Math.ceil(falta) + '" aria-label="Gloria a recargar"> Gloria</label>' +
-            b("recargar", "RECARGAR") + b("no", "AHORA NO", "vt-linea") + (c.texto ? '<p class="vt-mal">' + vtSeguro(c.texto) + "</p>" : ""); }
-        if (c.paso === "espera") return '<p class="vt-pregunta">' + vtSeguro(c.texto) + "</p>";
-        if (c.paso === "listo") return '<p class="vt-listo">¡LISTO!<small>Tu ' + raza + " <b>" + vtSeguro(c.texto) + "</b> ya es tuyo." +
-            (vtSaldo === null ? "" : "<br>Tu saldo: " + vtNumero(vtSaldo) + " Gloria.") + "</small></p>" + b("stud", "VER EN MI STUD") + b("no", "SEGUIR AQUÍ", "vt-linea");
-        return (c.paso === "error" ? '<p class="vt-mal">' + vtSeguro(c.texto) + "</p>" : "") +
-            b("comprar", tp.gratis ? "LLÉVALO GRATIS" : "COMPRAR · " + tp.precio + " GLORIA");
+    // ---------- Marketplace ----------
+    function barraResiste(f) {
+        const r = RESISTE(f[0]), llega = RESISTE(f[1]);
+        return '<div class="n-resiste"><span>Resiste clima y pista</span><b>' + r + ' %</b><i><u style="width:' + r + '%"></u></i>' +
+            "<small>" + (r === 100 ? "Nada lo frena" : llega > r ? "Con todos los skins: " + llega + " %" : "Sin necesitar skins") + "</small></div>";
     }
-    function vtTarjeta(tipo) {
-        const tp = TIPOS_CABALLO[tipo], c = vtCuadro[tipo], r = RAZAS_A_LA_VENTA.find((x) => x.valor === c.raza), f = tp.frenos;
-        const fijo = ["espera", "listo"].includes(c.paso) ? " disabled" : "";
-        return '<div class="vt-foto"><img src="' + r.foto + '" alt="Caballo ' + r.nombre + '">' +
-            '<span class="vt-badge">' + tp.nombre.toUpperCase() + "</span>" +
-            '<span class="vt-precio">' + (tp.gratis ? "GRATIS" : tp.precio + " <small>GLORIA</small>") + "</span></div>" +
-            '<div class="vt-cuerpo"><h4>' + r.nombre + (c.paso === "entrar" ? " · " + (tp.gratis ? "Gratis" : tp.precio + " Gloria") : "") + "</h4>" +
-            '<div class="vt-razas" role="group" aria-label="Raza">' + RAZAS_A_LA_VENTA.map((x) =>
-                '<button type="button" data-raza="' + x.valor + '" class="' + (x.valor === c.raza ? "si" : "") + '" title="' + x.nombre + '" aria-label="' + x.nombre + '" aria-pressed="' + (x.valor === c.raza) + '"' + fijo +
-                ' style="background-image:url(' + x.foto + ')"></button>').join("") + "</div>" +
-            '<p class="vt-frenos"><b>Frenos: ' + f[0] + " %</b><i><u style=\"width:" + f[0] + '%"></u></i><small>' +
-                (f[0] === 0 ? "No lo frena nada." : f[0] === f[1] ? "Desde el primer día." : "Con todos los skins: " + f[1] + " %.") + "</small></p>" +
-            '<div class="vt-botones">' + vtPaso(tipo) + "</div></div>";
+    $("vt_grilla").innerHTML = VT_ORDEN.map(([tipo, raza]) => {
+        const tp = TIPOS_CABALLO[tipo], r = vtRazaPedida ? vtRazaPedida.valor : raza;
+        return '<article class="n-cuadro" data-cuadro="' + tipo + '"><div class="n-foto"><img src="' + RETRATO[r] + '" alt="Caballo ' + nombreRaza(r) + '"></div>' +
+            '<div class="n-info"><h2>' + (tp.gratis ? "Caballo Gratis" : "<em>" + tp.precio + "</em> Gloria") + "</h2>" + barraResiste(tp.frenos) + "</div>" +
+            '<button type="button" class="n-oro" data-comprar="' + tipo + '" data-raza="' + r + '">' + (tp.gratis ? "Obtener" : "Comprar") + "</button></article>";
+    }).join("");
+    $("vt_grilla").addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-cuadro]");
+        if (!b) return;
+        const c = b.querySelector("[data-comprar]");
+        compra = { tipo: c.dataset.comprar, raza: c.dataset.raza, paso: "confirmar", texto: "" };
+        pintarCompra(); ir("compra");
+        if (jugador) cargarSaldo().then(pintarCompra);
+    });
+
+    // ---------- Compra de caballo ----------
+    // paso: confirmar · entrar · falta · espera · listo · error
+    let compra = { tipo: "", raza: "", paso: "", texto: "" };
+    function pintarCompra() {
+        if (!compra.tipo) return;
+        const tp = TIPOS_CABALLO[compra.tipo], c = compra, raza = nombreRaza(c.raza), fijo = ["espera", "listo"].includes(c.paso);
+        if (c.paso === "confirmar" && jugador && !tp.gratis && vtSaldo !== null && vtSaldo < tp.precio) c.paso = "falta";
+        if ($("compra_paso").contains($("pantalla_entrada"))) guardarEntrada();
+        $("compra_caballo").src = RETRATO[c.raza]; $("compra_caballo").alt = "Caballo " + raza;
+        $("compra_datos").innerHTML = "<h2>" + raza + '</h2><p class="n-precio">' + (tp.gratis ? "Gratis" : '<img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><em>' + tp.precio + "</em> Gloria") + "</p>" +
+            '<div class="n-razas" role="group" aria-label="Escoge la raza">' + RAZAS_A_LA_VENTA.map((x) => '<button type="button" data-raza="' + x.valor + '"' + (fijo ? " disabled" : "") + ' aria-pressed="' + (x.valor === c.raza) + '"><img src="' + RETRATO[x.valor] + '" alt=""><span>' + x.nombre + "</span></button>").join("") + "</div>" +
+            '<ul><li>Corre en todas las pistas</li><li>' + (tp.frenos[0] === 0 ? "Ni el clima ni la pista lo frenan" : tp.gratis ? "El clima y la pista lo frenan" : "Resiste el clima y la pista: " + RESISTE(tp.frenos[0]) + " %") + "</li>" +
+            "<li>" + (tp.frenos[0] > tp.frenos[1] ? "Con skins llega a " + RESISTE(tp.frenos[1]) + " %" : tp.frenos[0] ? "No necesita skins" : "El más resistente de todos") + "</li></ul>";
+        const b = (que, texto, clase) => '<button type="button" class="' + (clase || "n-oro") + '" data-hacer="' + que + '">' + texto + "</button>";
+        const falta = vtSaldo === null ? 0 : Math.ceil((tp.precio - vtSaldo) * 100) / 100;
+        $("compra_paso").innerHTML = c.paso === "entrar" ? "" :
+            c.paso === "espera" ? "<h3>" + vtSeguro(c.texto) + "</h3>" :
+            c.paso === "listo" ? '<h3 class="n-listo">¡LISTO!</h3><p>Tu ' + raza + " <b>" + vtSeguro(c.texto) + "</b> ya es tuyo.</p>" + b("stud", "Ver mis caballos") + b("cancelar", "Volver", "n-vino") :
+            c.paso === "falta" ? "<h3>Te faltan " + vtNumero(falta) + " Gloria</h3><p>Tienes " + vtNumero(vtSaldo) + ".</p>" + b("recargar", "Recargar") + b("cancelar", "Cancelar", "n-vino") :
+            (c.paso === "error" ? '<p class="n-mal">' + vtSeguro(c.texto) + "</p>" : "") + "<h3>" + (tp.gratis ? "¿Obtener este caballo?" : "¿Comprar este caballo?") + "</h3>" +
+                (tp.gratis ? "<p>Uno solo por cuenta.</p>" : jugador && vtSaldo !== null ? "<p>Tienes " + vtNumero(vtSaldo) + " · te quedan " + vtNumero(vtSaldo - tp.precio) + "</p>" : "") +
+                b("si", "Sí") + b("cancelar", "Cancelar", "n-vino") + (tp.gratis ? "" : "<small>La compra es definitiva.</small>");
+        if (c.paso === "entrar") { $("compra_paso").appendChild($("pantalla_entrada")); $("pantalla_entrada").classList.remove("oculto", "ventanita"); }
     }
-    function vtPintar(tipo) {                // sin tipo: todos los cuadros
-        vtPintarSaldo();
-        if ($("vt_grilla").contains($("pantalla_entrada"))) guardarEntrada();
-        if (!$("vt_grilla").children.length) $("vt_grilla").innerHTML = VT_ORDEN.map(([t]) =>
-            '<article class="vt-card vt-t-' + (t === "gratis" ? "cobre" : t) + '" data-cuadro="' + t + '"></article>').join("");
-        (tipo ? [tipo] : VT_ORDEN.map((x) => x[0])).forEach((t) => {
-            const e = document.querySelector('[data-cuadro="' + t + '"]');
-            e.innerHTML = vtTarjeta(t);
-            e.classList.toggle("activo", !["ver", "error"].includes(vtCuadro[t].paso));
-            e.classList.toggle("conentrada", vtCuadro[t].paso === "entrar");
-        });
-        const conEntrada = VT_ORDEN.map((x) => x[0]).find((t) => vtCuadro[t].paso === "entrar");
-        if (conEntrada) {
-            document.querySelector('[data-cuadro="' + conEntrada + '"] .vt-entrada').appendChild($("pantalla_entrada"));
-            $("pantalla_entrada").classList.remove("oculto", "ventanita");
+    function vtIr(paso, texto) { compra.paso = paso; compra.texto = texto || ""; pintarCompra(); }
+    async function vtComprar() {
+        const c = compra, tp = TIPOS_CABALLO[c.tipo];
+        if (!["confirmar", "error"].includes(c.paso)) return;   // un doble toque no compra dos veces
+        vtIr("espera", tp.gratis ? "Buscando tu caballo…" : "Comprando tu caballo…");
+        const caballo = { raza: c.raza, segmentos: Object.fromEntries(Object.keys(OPCIONES).map((k) => [k, OPCIONES[k].slice()])) };
+        const quedo = (paso, texto) => { c.paso = paso; c.texto = texto; if (compra === c) pintarCompra(); };
+        try {
+            const d = tp.gratis ? await pedirAlCobrador("/caballo-gratis", { caballo: caballo })
+                : await pedirAlCobrador("/comprar-caballo", { tipo: c.tipo, caballos: [caballo] });
+            if (!tp.gratis) { vtSaldo = Number(d.saldo_gloria || 0); vtPintarSaldo(); }
+            quedo("listo", tp.gratis ? d.codigo : d.codigos[0]);
+            cargarStud();
+        } catch (e) {
+            quedo("error", e instanceof TypeError ? "Se cortó la conexión. Mira en Mis Caballos si ya está antes de intentarlo otra vez."
+                : e.message || "No se pudo completar. Intenta de nuevo.");
         }
     }
-    function vtPintarSaldo() { $("barra_saldo").innerHTML = vtSaldo === null ? "Sesión iniciada" : "Tu saldo: <b>" + vtNumero(vtSaldo) + " Gloria</b>"; }
-    function vtIr(tipo, paso, texto) {
-        // un solo cuadro abierto a la vez (el que está comprando no se toca)
-        VT_ORDEN.forEach(([t]) => { if (t !== tipo && vtCuadro[t].paso !== "ver" && vtCuadro[t].paso !== "espera") { vtCuadro[t].paso = "ver"; vtPintar(t); } });
-        vtCuadro[tipo].paso = paso; vtCuadro[tipo].texto = texto || "";
-        vtPintar(tipo);
+    $("compra_datos").addEventListener("click", (ev) => {
+        const r = ev.target.closest("button[data-raza]");
+        if (r) { compra.raza = r.dataset.raza; pintarCompra(); }
+    });
+    $("compra_paso").addEventListener("click", (ev) => {
+        const h = ev.target.closest("button[data-hacer]");
+        if (!h) return;
+        const que = h.dataset.hacer;
+        if (que === "si") { if (jugador) vtComprar(); else vtIr("entrar"); }
+        if (que === "cancelar") { compra = { tipo: "" }; ir("marketplace"); }
+        if (que === "stud") { compra = { tipo: "" }; ir("mis_caballos"); }
+        if (que === "recargar") { $("monto_recarga").value = Math.max(1, Math.ceil(TIPOS_CABALLO[compra.tipo].precio - (vtSaldo || 0))); ir("recargar"); }
+    });
+    function vtPintarSaldo() {
+        $("barra_saldo").classList.toggle("oculto", !jugador || vtSaldo === null);
+        $("barra_saldo").innerHTML = "<b>" + vtNumero(vtSaldo) + "</b> Gloria";
+        $("saldo_gloria").textContent = vtNumero(vtSaldo);
     }
-    // ---------- la entrada: en el cuadro del caballo, o en ventanita para lo demás ----------
+
+    // ---------- la entrada: dentro de la compra, o en una ventanita para lo demás ----------
+    let alEntrar = "";
     function guardarEntrada() {
         $("pantalla_entrada").classList.add("oculto");
         $("pantalla_entrada").classList.remove("ventanita");
         $("entrada_casa").appendChild($("pantalla_entrada"));
         aviso("aviso_entrada", "");
     }
-    function pedirEntrada() {
-        VT_ORDEN.forEach(([t]) => { if (vtCuadro[t].paso === "entrar") vtIr(t, "ver"); });
+    function pedirEntrada(despues) {
+        alEntrar = despues || "";
+        if (compra.paso === "entrar") vtIr("confirmar");
         $("pantalla_entrada").classList.remove("oculto");
         $("pantalla_entrada").classList.add("ventanita");
         $("entrada_correo").focus();
     }
-    $("boton_cerrar_entrada").addEventListener("click", () => {
-        const t = VT_ORDEN.map((x) => x[0]).find((x) => vtCuadro[x].paso === "entrar");
-        if (t) vtIr(t, "ver"); else guardarEntrada();
-    });
-    // ---------- comprar ----------
-    async function vtSeguir(tipo) {          // ya entró: se confirma, o se dice cuánto falta
-        const tp = TIPOS_CABALLO[tipo];
-        if (!tp.gratis) { vtIr(tipo, "espera", "Revisando tu saldo…"); await cargarSaldo(); }
-        vtIr(tipo, !tp.gratis && vtSaldo !== null && vtSaldo < tp.precio ? "falta" : "confirmar");
-    }
-    async function vtComprar(tipo) {
-        const tp = TIPOS_CABALLO[tipo], c = vtCuadro[tipo];
-        if (c.paso !== "confirmar") return;  // un doble toque no compra dos veces
-        vtIr(tipo, "espera", tp.gratis ? "Reclamando tu caballo…" : "Comprando tu caballo…");
-        const caballo = { raza: c.raza, segmentos: Object.fromEntries(Object.keys(OPCIONES).map((k) => [k, OPCIONES[k].slice()])) };
-        try {
-            const d = tp.gratis ? await pedirAlCobrador("/caballo-gratis", { caballo: caballo })
-                : await pedirAlCobrador("/comprar-caballo", { tipo: tipo, caballos: [caballo] });
-            if (!tp.gratis) { vtSaldo = Number(d.saldo_gloria || 0); $("saldo_gloria").textContent = vtNumero(vtSaldo); }
-            vtIr(tipo, "listo", tp.gratis ? d.codigo : d.codigos[0]);
-            cargarStud();
-        } catch (e) {
-            vtIr(tipo, "error", e instanceof TypeError ? "Se cortó la conexión. Mira en Mi Stud si tu caballo ya está antes de intentarlo otra vez."
-                : e.message || "No se pudo completar. Intenta de nuevo.");
-        }
-    }
-    async function vtRecargar(tipo, monto) {
-        if (!(monto > 0)) { vtIr(tipo, "falta", "Escribe cuánto quieres recargar."); return; }
-        vtIr(tipo, "espera", "Preparando tu recarga…");
-        try {
-            const d = await pedirAlCobrador("/crear-recarga", { monto: monto });
-            if (!d.enlace_pago) throw new Error("No se pudo preparar la recarga.");
-            location.href = d.enlace_pago;
-        } catch (e) { vtIr(tipo, "falta", e.message || "No se pudo preparar la recarga. Intenta de nuevo."); }
-    }
-    $("vt_grilla").addEventListener("click", (ev) => {
-        const cuadro = ev.target.closest("[data-cuadro]");
-        if (!cuadro) return;
-        const tipo = cuadro.dataset.cuadro, r = ev.target.closest("button[data-raza]"), h = ev.target.closest("button[data-hacer]");
-        if (r) { vtCuadro[tipo].raza = r.dataset.raza; if (vtCuadro[tipo].paso === "error") vtCuadro[tipo].paso = "ver"; if (vtCuadro[tipo].paso === "entrar") vtCuadro[tipo].paso = "ver"; vtPintar(tipo); return; }
-        if (!h) return;
-        const que = h.dataset.hacer;
-        if (que === "comprar") { if (jugador) vtSeguir(tipo); else vtIr(tipo, "entrar"); }
-        if (que === "si") vtComprar(tipo);
-        if (que === "no") vtIr(tipo, "ver");
-        if (que === "stud") { vtIr(tipo, "ver"); abrirStud(); }
-        if (que === "recargar") vtRecargar(tipo, Number(cuadro.querySelector(".vt-monto input").value));
-    });
+    $("boton_cerrar_entrada").addEventListener("click", () => { alEntrar = ""; if (compra.paso === "entrar") vtIr("confirmar"); else guardarEntrada(); });
+    $("boton_entrar_arriba").addEventListener("click", () => pedirEntrada());
     function vtPintarPotencias() {
         $("vt_pot_lista").innerHTML = VT_POTENCIAS.map((p) =>
             '<div class="vt-pot-item">' + vtIcono(p, "oro", 40) + "<div><b>" + p.nombre + "</b><i>" + p.pieza + "</i><small>" + p.texto + "</small></div></div>").join("");
     }
     vtPintarPotencias();
-    vtPintar();
     // si las seis imágenes de las potencias están en la página, se usan en vez de los dibujos
     Promise.all(Object.values(VT_IMAGEN_POTENCIA).map((src) => new Promise((ok) => {
         const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src;
-    }))).then((r) => { if (r.every(Boolean)) { vtConImagenes = true; vtPintarPotencias(); vtPintar(); } });
+    }))).then((r) => { if (r.every(Boolean)) { vtConImagenes = true; vtPintarPotencias(); } });
 
-    $("vt_ver_equipo").addEventListener("click", () => {
-        const b = document.querySelector('button[data-categoria="equipo"]');
-        if (b) b.click();
-    });
-
-    // "Cómo funciona" está recogido: el enlace del menú lo abre
-    document.querySelectorAll('a[href="#como_funciona"]').forEach((a) => a.addEventListener("click", () => { $("como_det").open = true; }));
-    if (location.hash === "#como_funciona") $("como_det").open = true;
-    // ---------- categorías ----------
-    const flecha = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#e6c25a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    $("categorias").innerHTML = CATEGORIAS.map((c) =>
-        '<button class="categoria marco" type="button" data-categoria="' + c.clave + '"><img src="' + IMAGENES[c.imagen] + '" alt="">' +
-        '<div class="nombre"><b>' + c.nombre + "</b>" + flecha + "</div></button>").join("");
-
-    function precio(texto) {
-        const moneda = texto.includes("Gloria") ? "gloria" : "centi";
-        return '<button class="precio" type="button" style="filter:grayscale(1);opacity:.6" data-pronto="Este artículo se vende muy pronto."><img src="' + IMAGENES["moneda_" + moneda] + '" alt="">' + texto + "</button>";
-    }
-    function tarjeta(a, chico) {
-        const clases = ["tile", a.liga || "", a.fondo || "", a.ancho ? "ancho" : ""].join(" ");
-        return '<article class="' + clases + '"><span class="etiqueta" style="background:linear-gradient(180deg,#e0413a,#9d1414);color:#fff">MUY PRONTO</span>' +
-            '<div class="arte">' + dibujo(a.dibujo, a.liga || "cobre", a.tam || (chico ? 66 : 90)) + "</div>" +
-            '<div class="info"><b>' + a.nombre + "</b>" + (a.texto && !chico ? "<small>" + a.texto + "</small>" : "") + precio(a.precio) + "</div></article>";
-    }
-    $("secciones").innerHTML = CATEGORIAS.filter((c) => ARTICULOS[c.clave]).map((c) => {
-        const chico = ARTICULOS[c.clave].length === 3;
-        let html = '<section class="oculto" data-seccion="' + c.clave + '"><div class="cab"><h3 class="foil">' + c.nombre + "</h3><i></i></div>";
-        if (c.clave === "equipo") {
-            html += '<p class="pago" style="margin:0 14px 4px;">Fusta / látigo, botas, lentes, brida, herraduras y corazón: cada pieza quita un freno. Se gana gratis al subir de liga, o lo adquieres aquí. Les sirve al caballo gratis y al Intermedia. Se pone solo si es mejor que el que tienes. Las compras son definitivas.</p>';
-            html += '<div class="rejilla">' + ARTICULOS.equipo.map((e) =>
-                '<article class="tile ' + COLOR_EQUIPO[e.metal] + '"><div class="arte" style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;padding:6px;">' +
-                Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, COLOR_EQUIPO[e.metal], 44)).join("") + '</div>' +
-                '<div class="info"><b>' + e.nombre + '</b><small>6 piezas · el caballo gratis pasa a sentir el ' + sentir(100, e.alivio) + ' % de los frenos, y el Intermedia el ' + sentir(50, e.alivio) + '\u00a0%</small>' +
-                '<button class="precio" type="button" data-equipo="' + e.metal + '"><img src="' + IMAGENES.moneda_gloria + '" alt="">' + e.precio + ' Gloria</button><button class="equipo-no oculto" type="button" data-equipo-no="1">NO</button></div></article>').join("") + "</div>";
-            return html + "</section>";
-        }
-        html += '<div class="rejilla' + (chico ? " tres" : "") + '">' + ARTICULOS[c.clave].map((a) => tarjeta(a, chico)).join("") + "</div>";
-        return html + "</section>";
-    }).join("");
-
-    $("categorias").addEventListener("click", (ev) => {
-        const b = ev.target.closest("button[data-categoria]");
-        if (!b) return;
-        const clave = b.dataset.categoria;
-        document.querySelectorAll(".categoria").forEach((x) => x.classList.toggle("activa", x === b));
-        if (clave === "caballos") { $("vitrina").scrollIntoView({ behavior: "smooth" }); return; }
-        document.querySelectorAll("[data-seccion]").forEach((s) => s.classList.toggle("oculto", s.dataset.seccion !== clave));
-        document.querySelector('[data-seccion="' + clave + '"]').scrollIntoView({ behavior: "smooth" });
-    });
-
-    // ---------- cofre de monedas ----------
-    $("cofre").innerHTML = '<img alt="" src="/BDG_Marketplace_Recarga_cofre_caballo.png">';
-    // "Recargar Gloria" y el "+" de Gloria abren la recarga
-    ["opcion_recargar_usdt", "mas_gloria"].forEach((id) => $(id).addEventListener("click", () => { $("panel_recarga").classList.remove("oculto"); $("monto_recarga").focus(); }));
-
-    // ---------- botones que todavía no venden ----------
-    document.addEventListener("click", (ev) => {
-        const p = ev.target.closest("[data-pronto]");
-        if (p) { avisoFlotante(p.dataset.pronto); return; }
-        const ir = ev.target.closest("[data-ir]");
-        if (ir) $("seccion_" + ir.dataset.ir).scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+    $("equipos_venta").innerHTML = ARTICULOS.equipo.map((e) =>
+        '<article><div>' + Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, COLOR_EQUIPO[e.metal], 40)).join("") + "</div><h3>" + e.nombre + "</h3>" +
+        "<p>Caballo gratis: resiste " + RESISTE(sentir(100, e.alivio)) + " %<br>Caballo de 10: resiste " + RESISTE(sentir(50, e.alivio)) + " %</p>" +
+        '<button class="n-oro" type="button" data-equipo="' + e.metal + '">' + e.precio + ' Gloria</button><button class="n-vino oculto" type="button" data-equipo-no="1">Cancelar</button></article>').join("");
 
     // ---------- comprar equipo de carrera (el precio lo pone el cobrador) ----------
     function equipoNormal(b) {
@@ -1691,7 +1681,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (!b.dataset.seguro) {             // el primer toque pregunta; el segundo compra
             document.querySelectorAll("button[data-seguro]").forEach(equipoNormal);
             b.dataset.normal = b.innerHTML; b.dataset.seguro = "1";
-            b.textContent = "SÍ, COMPRAR"; b.nextElementSibling.classList.remove("oculto");
+            b.textContent = "Sí, comprar"; b.nextElementSibling.classList.remove("oculto");
             return;
         }
         equipoNormal(b);
@@ -1703,8 +1693,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             });
             const d = await r.json();
             if (!d.ok) throw new Error(d.error || "No se pudo completar la compra.");
-            avisoFlotante("¡Listo! Tu equipo ya está en Mi Stud.");
-            vtSaldo = Number(d.saldo_gloria || 0); $("saldo_gloria").textContent = vtNumero(vtSaldo); vtPintarSaldo();
+            avisoFlotante("¡Listo! Ya tienes tu equipo puesto.");
+            vtSaldo = Number(d.saldo_gloria || 0); vtPintarSaldo();
             cargarStud();
         } catch (e) {
             avisoFlotante(e.message || "No se pudo completar la compra. Intenta de nuevo.");
@@ -1743,14 +1733,21 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     $("boton_salir").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (usuario) => {
-        jugador = usuario;
-        $("stud_fuera").classList.toggle("oculto", !!usuario);
-        $("stud_dentro").classList.toggle("oculto", !usuario);
-        if (!usuario) { $("barra_jugador").classList.add("oculto"); vtSaldo = null; VT_ORDEN.forEach(([t]) => { vtCuadro[t].paso = "ver"; }); vtPintar(); return; }
-        const esperando = VT_ORDEN.map((x) => x[0]).find((t) => vtCuadro[t].paso === "entrar");
+        jugador = usuario; sesionLista = true;
+        $("boton_entrar_arriba").classList.toggle("oculto", !!usuario);
+        $("boton_salir").classList.toggle("oculto", !usuario);
+        $("boton_entrar_stud").classList.toggle("oculto", !!usuario);
+        if (!usuario) {
+            vtSaldo = null; vtPintarSaldo(); $("stud_cuantos").textContent = "";
+            stud = { colores: Object.assign({}, COLORES_INICIALES), equipo: {}, skins: [], pelajes: {}, nombres: {} }; pintarStud();
+            if (compra.tipo) vtIr("confirmar");
+            if (["mis_caballos", "mi_equipo"].includes(pantalla)) ir("mi_stud");
+            return;
+        }
+        const seguir = compra.paso === "entrar";
         guardarEntrada();
-        if (esperando) vtSeguir(esperando);
-        $("barra_jugador").classList.remove("oculto");
+        if (seguir) { vtIr("espera", "Revisando tu saldo…"); cargarSaldo().then(() => vtIr("confirmar")); cargarStud(); return; }
+        if (alEntrar) { ir(alEntrar); alEntrar = ""; }
         cargarSaldo();
         cargarStud();
     });
@@ -1788,11 +1785,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     function pintarStud() {
         const c = stud.colores;
         $("vista_stud").innerHTML = chaquetilla(c);
-        // portón del establo: chaquetilla, nombre del stud y muestra de colores
-        $("ms_chaq").innerHTML = chaquetilla(c).replace('width="150" height="150"', 'width="66" height="66"').replace(/corte_stud/g, "corte_porton").replace(/cuadros_stud/g, "cuadros_porton");
-        $("ms_nombre_stud").textContent = ($("stud_nombre").value || "").trim() || "TU STUD";
         $("ms_pal").innerHTML = [c.principal, c.secundario, c.mantilla].map((h) => '<i style="background:' + h + '"></i>').join("");
-        if ($("acceso_stud_chaquetilla")) $("acceso_stud_chaquetilla").innerHTML = chaquetilla(c).replace('width="150" height="150"', 'width="64" height="64"').replace(/corte_stud/g, "corte_acceso").replace(/cuadros_stud/g, "cuadros_acceso");
 
         const pintarPaleta = (k) => {
             const nombre = COLORES_STUD[k];
@@ -1812,7 +1805,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
         $("stud_caballos").innerHTML = (stud.caballos || []).length ? stud.caballos.map((h) =>
             '<article class="ficha-caballo ms-cuadra"><div class="ms-arco"></div>' + retratoRaza(h.raza) +
-            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + nombreRaza(h.raza) + " · " + nombreTipo(h.versatilidad) + "</small></div>" +
+            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + nombreRaza(h.raza) + " · resiste " + RESISTE(frenoInicial(h.versatilidad)) + " %</small></div>" +
             '<p class="ms-linea">Corre en todo' + (h.nombre !== h.codigo ? "<br>" + h.codigo : "") +
                 (h.beca_hasta ? '<br><span class="ms-beca">Beca hasta el ' + fechaLarga(h.beca_hasta) + "</span>" : "") + "</p>" +
             '<details class="ficha-detalle"><summary>Ver ficha</summary>' +
@@ -1823,11 +1816,11 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                 : '<div class="chips pelajes">' + Object.entries(PELAJES).filter(([n]) => n !== "bayo").map(([n, hex]) =>
                     '<button type="button" class="pelaje' + ((stud.pelajes[h.numero] || h.pelaje) === n ? " si" : "") + '" data-caballo="' + h.numero + '" data-pelaje="' + n + '" title="' + n + '" style="background:' + hex + '"></button>').join("") + "</div>" +
                   '<small class="nombre-pelaje">' + (stud.pelajes[h.numero] || h.pelaje) + (stud.pelajes[h.numero] ? "" : " (por defecto)") + '</small><br><small class="una-vez">Puedes cambiarlo una sola vez. Al guardar, queda para siempre.</small><br>') +
-            "<span>Raza:</span> " + nombreRaza(h.raza) + "<br><span>Categoría:</span> " + nombreTipo(h.versatilidad) + "<br><span>Pista:</span> grama y arena" +
+            "<span>Raza:</span> " + nombreRaza(h.raza) + "<br><span>Pista:</span> grama y arena" +
             "<br><span>Distancias:</span> todas<br><span>Clima:</span> todos" +
-            "<br><span>Horario:</span> día y noche<br><span>Frenos:</span> " + frenosDe(h.versatilidad) + "</details></article>").join("") +
-              '<a class="ms-libre" href="#vitrina"><b>+</b><span>Caballeriza libre<br>Escoge tu próximo caballo en el Marketplace</span></a>'
-            : '<a class="ms-libre" href="#vitrina"><b>+</b><span>Tus caballerizas están libres<br>Reclama tu caballo gratis o escoge uno en el Marketplace</span></a>';
+            "<br><span>Horario:</span> día y noche<br><span>Clima y pista:</span> " + frenosDe(h.versatilidad) + "</details></article>").join("") +
+              '<a class="ms-libre" href="#marketplace" data-ir="marketplace"><b>+</b><span>Caballeriza libre<br>Escoge tu próximo caballo en el Marketplace</span></a>'
+            : '<a class="ms-libre" href="#marketplace" data-ir="marketplace"><b>+</b><span>Tus caballerizas están libres<br>Reclama tu caballo gratis o escoge uno en el Marketplace</span></a>';
 
         $("stud_equipo").innerHTML = Object.entries(PARTES_EQUIPO).map(([parte, nombre]) => {
             const mios = stud.skins.filter((x) => x.startsWith(parte + "_"));
@@ -1837,7 +1830,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                 '<span class="nombre-ranura">' + nombre + '</span>' +
                 (mios.length ? '<select data-equipo="' + parte + '"><option value="">Sin skin</option>' +
                     mios.map((x) => '<option value="' + x + '"' + (x === puesto ? " selected" : "") + ">" + NOMBRE_SKIN(x) + "</option>").join("") + "</select>"
-                    : "<small>Gánalo jugando o en el Marketplace</small>") + "</div>";
+                    : "<small>Gánalo jugando o cómpralo aquí</small>") + "</div>";
         }).join("");
     }
     async function cargarStud() {
@@ -1855,6 +1848,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             };
             $("stud_nombre").value = d.nombre || "";
             pintarStud();
+            $("stud_cuantos").textContent = stud.caballos.length;
+            const ultimo = stud.caballos[stud.caballos.length - 1];
+            if (ultimo && RETRATO[ultimo.raza]) $("stud_caballo").src = RETRATO[ultimo.raza];
         } catch (e) { aviso("aviso_stud", (e && e.message) || "No se pudo cargar tu stud.", "error"); }
     }
     $("stud_disenos").addEventListener("click", (ev) => {
@@ -1869,7 +1865,6 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         stud.pelajes[b.dataset.caballo] = b.dataset.pelaje;
         pintarStud();
     });
-    $("stud_nombre").addEventListener("input", () => { $("ms_nombre_stud").textContent = $("stud_nombre").value.trim() || "TU STUD"; });
     $("stud_caballos").addEventListener("input", (ev) => {
         const i = ev.target.closest("input[data-nombre]");
         if (i) stud.nombres[i.dataset.nombre] = i.value;
@@ -1910,16 +1905,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         $("boton_guardar_stud").disabled = false;
     });
     pintarStud();
-    // el cuadrito de MI STUD (debajo del Marketplace) abre el stud
-    function pintarAccesoStud() { $("acceso_stud_chaquetilla").innerHTML = chaquetilla(stud.colores).replace('width="150" height="150"', 'width="64" height="64"').replace(/corte_stud/g, "corte_acceso").replace(/cuadros_stud/g, "cuadros_acceso"); }
-    function abrirStud() {
-        $("seccion_stud").classList.remove("oculto");
-        $("seccion_stud").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    $("acceso_stud").addEventListener("click", abrirStud);
-    document.querySelectorAll('a[href="#seccion_stud"]').forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); abrirStud(); }));
-    if (location.hash === "#seccion_stud") { abrirStud(); window.addEventListener("load", () => setTimeout(abrirStud, 300)); }
-    pintarAccesoStud();
+    ir(pantallaDelEnlace(), true);
 
     // ---------- saldo y recargas de Gloria ----------
     async function cargarSaldo() {
@@ -1931,19 +1917,13 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             });
             const d = await r.json();
             if (d.ok) {
-                vtSaldo = Number(d.gloria || 0); $("saldo_gloria").textContent = vtNumero(vtSaldo); vtPintarSaldo();
-                $("saldo_centi").textContent = Number(d.centi || 0).toLocaleString("es", { maximumFractionDigits: 0 });
+                vtSaldo = Number(d.gloria || 0); vtPintarSaldo();
             }
         } catch (e) { /* si falla, el saldo se queda como está */ }
     }
-    $("boton_obtener_monedas").addEventListener("click", () => {
-        $("panel_recarga").classList.toggle("oculto");
-        $("monto_recarga").focus();
-    });
     $("boton_recargar").addEventListener("click", async () => {
         if (!jugador) {
             pedirEntrada();
-            aviso("aviso_recarga", "Entra con tu cuenta del juego y vuelve a pulsar RECARGAR.");
             return;
         }
         const monto = Number($("monto_recarga").value);
@@ -1980,7 +1960,6 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         return d;
     }
     $("boton_usar_codigo").addEventListener("click", async () => {
-        if (!jugador) return;
         const escrito = $("codigo_caballo").value.trim();
         if (!escrito) { aviso("aviso_codigo", "Escribe tu código.", "error"); return; }
         // (23-dic) el canje completo se hace en una sola página, con Gloria de guía
@@ -1993,7 +1972,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     <style>
         /* Valores ajustables del recuadro */
         :root { --referido-fondo: #2b1215; --referido-borde: #ffd955; --referido-texto: #f3e6c8; --referido-boton: #ffd955; --referido-boton-texto: #1a1205; }
-        :root { --invita-fondo: #0E1424; --invita-borde: #2A3142; --invita-titulo: #E6E8EC; --invita-subtitulo: #A9AFBA; --invita-icono: #C5A059; }
+        :root { --invita-fondo: #2a0c12; --invita-borde: #6b3a2a; --invita-titulo: #E6E8EC; --invita-subtitulo: #A9AFBA; --invita-icono: #C5A059; }
         #recuadro_enlace_referido { max-width: 520px; margin: 12px auto 4px; border: 1px solid var(--invita-borde); border-radius: 12px; background: var(--invita-fondo); color: var(--invita-subtitulo); padding: 10px 14px; text-align: left; font-family: 'Montserrat', sans-serif; }
         #recuadro_enlace_referido summary { cursor: pointer; list-style: none; }
         #recuadro_enlace_referido summary::-webkit-details-marker { display: none; }
