@@ -457,6 +457,7 @@
         .v2-caballo { overflow:hidden; text-decoration:none; display:block; transition:transform .2s; }
         .v2-caballo:hover { transform:translateY(-4px); }
         .v2-caballo img { width:100%; height:170px; object-fit:cover; object-position:center top; display:block; }
+        .v2-miniatura { grid-column:1 / -1; } .v2-caballo.v2-miniatura img { height:auto; aspect-ratio:3 / 1; }
         .v2-caballo h3 { margin:8px 0 6px; font-size:16px; color:var(--v2-dorado-claro); }
         .v2-ver { display:inline-block; margin-bottom:12px; padding:5px 24px; border-radius:30px; background:linear-gradient(180deg,#f6d98a,#d4a94a 55%,#a97c2a); color:#2a1505; font-weight:700; font-size:14px; }
         .v2-titulo-enlace { color:inherit; text-decoration:none; cursor:pointer; }
@@ -886,10 +887,7 @@
     <section id="marketplace" class="v2-seccion">
         <h2 class="v2-titulo"><a class="v2-titulo-enlace" href="/tienda_bdg.html">MARKETPLACE</a><span class="v2-titulo-punto">·</span><a class="v2-titulo-enlace v2-mistud" href="/tienda_bdg.html#seccion_stud">MI STUD</a></h2>
         <div class="v2-tarjetas">
-            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Americano_Lateral.jpg" alt="Caballo Americano" loading="lazy"><h3>Americano</h3><span class="v2-ver">Ver</span></a>
-            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Arabe_Lateral.jpg" alt="Caballo Árabe" loading="lazy"><h3>Árabe</h3><span class="v2-ver">Ver</span></a>
-            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Cuarto_de_Milla_Lateral.jpg" alt="Caballo Cuarto de Milla" loading="lazy"><h3>Cuarto de Milla</h3><span class="v2-ver">Ver</span></a>
-            <a class="v2-tarjeta v2-caballo" href="/tienda_bdg.html#vitrina"><img src="/BDG_Caballo_Ingles_Lateral.jpg" alt="Caballo Real Británico" loading="lazy"><h3>Real Británico</h3><span class="v2-ver">Ver</span></a>
+            <a class="v2-tarjeta v2-caballo v2-miniatura" href="/tienda_bdg.html"><img src="/BDG_Miniatura_Vitrina_Ancha.jpg" alt="Vitrina del Marketplace" loading="lazy"><h3>Entra a la vitrina</h3><span class="v2-ver">Ver</span></a>
         </div>
     </section>
 
