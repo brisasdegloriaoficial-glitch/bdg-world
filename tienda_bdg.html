@@ -807,8 +807,8 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
     <section class="pantalla n-mercado" data-pantalla="marketplace">
         <div class="n-cuadros" id="vt_grilla"></div>
         <div class="n-lado"><img src="/BDG_Emblema_Herradura_Laurel.jpg" alt="">
-            <ul><li>Todos los caballos corren en todas las pistas</li><li>Cada raza, en todos los colores</li><li>Cuanto más cuesta, mayor resistencia a los frenos</li></ul>
-            <button type="button" class="n-oro" data-ir="los_frenos">¿Qué son los frenos?</button></div>
+            <ul><li>Todos los caballos corren en todas las pistas</li><li>Cada raza, en todos los colores</li><li>Cuanto más cuesta, mayor resistencia al clima y la pista</li></ul>
+            <button type="button" class="n-oro" data-ir="clima_y_pista">Clima y pista</button></div>
     </section>
 
     <!-- ===== COMPRA DE CABALLO: todo se hace aquí ===== -->
@@ -854,17 +854,17 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
         <h2 class="n-sub">Lo que tengo puesto</h2>
         <div class="stud-equipo ms-pared" id="stud_equipo"></div>
         <h2 class="n-sub">Comprar un equipo completo</h2>
-        <p class="n-chico">Cada pieza le quita un freno a tu caballo. También lo ganas gratis al subir de liga. Le sirve al caballo gratis y al de 10.</p>
+        <p class="n-chico">Cada pieza protege a tu caballo del clima o de la pista. También lo ganas gratis al subir de liga. Le sirve al caballo gratis y al de 10.</p>
         <div class="n-equipos" id="equipos_venta"></div>
-        <button type="button" class="n-enlace n-centro" data-ir="los_frenos">¿Qué freno quita cada pieza?</button>
+        <button type="button" class="n-enlace n-centro" data-ir="clima_y_pista">¿Para qué sirve cada pieza?</button>
     </div></section>
 
-    <!-- ===== LOS FRENOS: aquí se explica todo ===== -->
-    <section class="pantalla n-hoja oculto" data-pantalla="los_frenos"><div class="n-panel n-ancho n-explica">
-        <h2 class="n-sub">¿Qué son los frenos?</h2>
-        <p>Son las condiciones de la carrera que le quitan fuerza a tu caballo. La <b>resistencia</b> es cuánto las aguanta.</p>
-        <h2 class="n-sub">¿Cómo se superan?</h2>
-        <p><b>Jugando, gratis.</b> Llega entre los primeros y vas ganando skins. Al pasar de liga ganas el equipo completo. Cada skin quita un freno:</p>
+    <!-- ===== CLIMA Y PISTA: aquí se explica todo ===== -->
+    <section class="pantalla n-hoja oculto" data-pantalla="clima_y_pista"><div class="n-panel n-ancho n-explica">
+        <h2 class="n-sub">¿Cómo afectan a tu caballo?</h2>
+        <p>El clima y la pista cambian en cada carrera y le quitan fuerza a tu caballo. La <b>resistencia</b> es cuánto los aguanta.</p>
+        <h2 class="n-sub">¿Cómo subes la resistencia?</h2>
+        <p><b>Jugando, gratis.</b> Llega entre los primeros y vas ganando skins. Al pasar de liga ganas el equipo completo. Cada skin protege a tu caballo de algo distinto:</p>
         <div class="n-quita" id="vt_pot_lista"></div>
         <h2 class="n-sub">¿Hasta dónde llega cada caballo?</h2>
         <table class="n-tabla"><thead><tr><th>Caballo</th><th>Al empezar</th><th>Con tus skins</th></tr></thead><tbody id="frenos_tabla"></tbody></table>
@@ -908,17 +908,17 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
         <section class="grupo-mk"><h4 class="titulo-grupo">I. Caballos y propiedad</h4>
         <div class="punto-mk"><h4><span>1</span>Caballos del proyecto</h4>
             <p>El proyecto siempre tiene caballos a la venta, de todas las razas. Tú eliges la raza, le pones el nombre y recibe su número de registro único.</p>
-            <p>Hay un caballo gratis por cuenta, y caballos de 10, 20 y 30 Gloria. Todos corren en todas las distancias, pistas y horarios, y ninguno es más rápido por su precio. Lo que cambia es su resistencia a los frenos.</p>
+            <p>Hay un caballo gratis por cuenta, y caballos de 10, 20 y 30 Gloria. Todos corren en todas las distancias, pistas y horarios, y ninguno es más rápido por su precio. Lo que cambia es su resistencia al clima y la pista.</p>
             <p>Recarga Gloria por el monto que quieras (1 Gloria = $1), y con tu Gloria compras en el Marketplace.</p>
         </div>
 
-        <div class="punto-mk"><h4><span>2</span>Los frenos</h4>
-            <p>Son sorpresa: nadie sabe antes cómo estará la carrera. Se superan jugando y ganando skins.</p>
-            <button type="button" class="n-enlace" data-ir="los_frenos">¿Qué son los frenos?</button>
+        <div class="punto-mk"><h4><span>2</span>Clima y pista</h4>
+            <p>Son sorpresa: nadie sabe antes cómo estará la carrera. La resistencia se sube jugando y ganando skins.</p>
+            <button type="button" class="n-enlace" data-ir="clima_y_pista">Ver clima y pista</button>
         </div>
 
         <div class="punto-mk"><h4><span>3</span>La ficha de tu caballo</h4>
-            <p>Identidad, frenos, apariencia, padres y vida deportiva. Ves la ficha corta aquí en el Marketplace y la ficha completa en tu establo.</p>
+            <p>Identidad, resistencia, apariencia, padres y vida deportiva. Ves la ficha corta aquí en el Marketplace y la ficha completa en tu establo.</p>
             <details class="explica"><summary>Ver explicación</summary><div class="nota">Las fichas se guardan en el servidor del juego. Nadie puede alterarlas.</div></details>
         </div>
 
@@ -984,7 +984,7 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
                 <tr><td>Cambio de nombre</td><td>100 Centi</td></tr>
                 <tr><td>Stud propio (nombre y colores)</td><td>500 Centi</td></tr>
             </table>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">El equipo trae seis piezas y cada una quita un freno: la fusta / látigo, la ventolera; las botas, los charcos; los lentes, la lluvia y la nieve cayendo; la brida, la noche; las herraduras, la arena y la pista nevada; y el corazón, el calor. El equipo no hace más rápido al caballo. El equipo completo de cada liga se gana gratis al subir de liga. Durante la Beta, el equipo ganado jugando se reinicia al comenzar la Temporada 1; el adquirido con Gloria se respeta.</div></details>
+            <details class="explica"><summary>Ver explicación</summary><div class="nota">El equipo trae seis piezas y cada una protege a tu caballo del clima o de la pista: la fusta / látigo, de la ventolera; las botas, de los charcos; los lentes, de la lluvia y la nieve cayendo; la brida, de la noche; las herraduras, de la arena y la pista nevada; y el corazón, del calor. El equipo no hace más rápido al caballo. El equipo completo de cada liga se gana gratis al subir de liga. Durante la Beta, el equipo ganado jugando se reinicia al comenzar la Temporada 1; el adquirido con Gloria se respeta.</div></details>
         </div>
 
         <div class="punto-mk"><h4><span>10</span>Las monedas</h4>
@@ -1020,7 +1020,7 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
 
 <footer class="n-pie">
     <button type="button" data-ir="codigo">¿Tienes un código?</button><button type="button" data-ir="invita">Invita y gana</button>
-    <button type="button" data-ir="los_frenos">Los frenos</button><button type="button" data-ir="como_funciona">Cómo funciona</button><button type="button" data-ir="edicion_fundadora">Edición Fundadora</button>
+    <button type="button" data-ir="clima_y_pista">Clima y pista</button><button type="button" data-ir="como_funciona">Cómo funciona</button><button type="button" data-ir="edicion_fundadora">Edición Fundadora</button>
     <a href="/preguntas_frecuentes.html">Preguntas</a><a href="/whitepaper.html">Whitepaper</a><a href="/terminos_legales.html">Términos</a>
     <button type="button" id="boton_salir" class="oculto">Salir de mi cuenta</button>
 </footer>
@@ -1502,7 +1502,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         return "/BDG_Caballo_" + r + "_" + sinAcento(c[0].toUpperCase() + c.slice(1)) + ".jpg";
     }
     const TITULOS = { mi_stud: "MI STUD", marketplace: "MARKETPLACE", compra: "COMPRA DE CABALLO", recargar: "RECARGAR GLORIA", mis_caballos: "MIS CABALLOS", mi_equipo: "MI EQUIPO",
-        codigo: "TENGO UN CÓDIGO", invita: "INVITA Y GANA", como_funciona: "CÓMO FUNCIONA", los_frenos: "LOS FRENOS", edicion_fundadora: "EDICIÓN FUNDADORA" };
+        codigo: "TENGO UN CÓDIGO", invita: "INVITA Y GANA", como_funciona: "CÓMO FUNCIONA", clima_y_pista: "CLIMA Y PISTA", edicion_fundadora: "EDICIÓN FUNDADORA" };
     const RESISTE = (frena) => 100 - frena;  // lo que resiste es lo contrario de lo que lo frenan
     // Potencias: nombre, pieza del equipo y para qué sirve.
     const VT_POTENCIAS = [
@@ -1682,7 +1682,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     $("boton_entrar_arriba").addEventListener("click", () => pedirEntrada());
     function vtPintarPotencias() {
         $("vt_pot_lista").innerHTML = VT_POTENCIAS.map((p) =>
-            "<div>" + vtIcono(p, "oro", 64) + "<b>" + p.nombre + "</b><span>la quita: " + p.pieza + "</span></div>").join("").replace(/(Charcos|Arena y pista nevada|Lluvia y nieve|Calor)(<\/b><span>)la quita/g, (_, f, m) => f + m + (f === "Charcos" ? "los quitan" : f === "Calor" ? "lo quita" : "las quitan"));
+            "<div>" + vtIcono(p, "oro", 64) + "<b>" + p.nombre + "</b><span>" + p.pieza + "</span></div>").join("");
         $("frenos_tabla").innerHTML = VT_ORDEN.map((t) => { const tp = TIPOS_CABALLO[t], r = RESISTE(tp.frenos[0]);
             return "<tr><td>" + nombrePrecio(tp) + "</td>" + (r === 100 ? '<td colspan="2"><b>100 % · Todoterreno</b></td>' : "<td>" + r + " %</td><td><b>" + RESISTE(tp.frenos[1]) + " %</b></td>") + "</tr>"; }).join("");
     }
