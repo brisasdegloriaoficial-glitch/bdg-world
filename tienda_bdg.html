@@ -751,6 +751,11 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
 .n-ancho .ranura { text-align: center; } .n-ancho .nombre-ranura { display: block; font: 700 17px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .ranura small { font: 600 14px/1.25 'Fira Sans Condensed', sans-serif !important; }
 .n-ancho .ms-perso > summary b { font: 700 19px 'Fira Sans Condensed', sans-serif !important; } .n-ancho .punto-mk { background: #2a0c12; font-size: 16px; } #recuadro_enlace_referido { font-family: 'Fira Sans Condensed', sans-serif !important; }
 #pantalla_entrada .boton-oro { margin-top: 14px; min-height: 50px; border: 1px solid #ffe08a; border-radius: 8px; background: linear-gradient(180deg, #ffdc62, var(--oro-b) 50%, #eba50f); font: 700 22px 'Fira Sans Condensed', sans-serif; letter-spacing: 0; color: #2a0b0c; }
+.n-enlace { padding: 4px 6px; color: #ffe9b0; text-decoration: underline; text-underline-offset: 3px; font: 600 1em 'Fira Sans Condensed', sans-serif; } .n-frenos .n-enlace { margin-top: 8px; font-size: 18px; } .n-centro { display: block; margin: 20px auto 0; font-size: 19px; }
+.n-resiste small { display: block; font-size: 19px; font-weight: 700; color: #ffd66b; }
+.n-explica > p { max-width: 820px; margin: 0 auto; text-align: center; font-size: 20px; line-height: 1.4; } .n-quita { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 14px; }
+.n-quita div { padding: 12px 6px; text-align: center; border-radius: 10px; background: #140405; border: 1px solid #7a4a2a; } .n-quita img, .n-quita svg { display: block; width: 78px; height: 78px; object-fit: cover; border-radius: 8px; margin: 0 auto 8px; } .n-quita b { display: grid; place-items: center; min-height: 2.3em; font-size: 20px; line-height: 1.1; color: #ffd66b; } .n-quita span { font-size: 16px; color: #f1dcc0; }
+.n-tabla { width: 100%; max-width: 640px; margin: 0 auto 16px; border-collapse: collapse; font-size: 21px; text-align: center; } .n-tabla th, .n-tabla td { width: 33%; padding: 9px; border-bottom: 1px solid rgba(217,163,58,.5); } .n-tabla th { color: #f1dcc0; font-size: 18px; } .n-tabla em { font-style: normal; font-weight: 800; color: var(--oro-b); } .n-tabla b { color: #8dff7a; }
 @media (max-width: 1080px) { .n-nav { font-size: 18px; } .n-nav > a { padding: 10px; } .n-mercado { grid-template-columns: 1fr; } .n-lado { display: none; } }
 @media (max-width: 820px) {
   .n-barra { padding: 7px 14px; flex-wrap: wrap; } .n-logo { font-size: 21px; } .n-logo img { height: 44px; } .n-logo small { font-size: 14px; }
@@ -767,6 +772,7 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
   .n-cuadro { padding-right: 10px; } .n-cuadro .n-foto img { height: 100%; aspect-ratio: auto; }
   .n-stud .n-retrato, .n-compra .n-retrato { width: 62%; max-width: 230px; max-height: 210px; margin-bottom: 12px; }
   .n-precios { gap: 6px; } .n-precios button { min-height: 50px; font-size: 16px; line-height: 1; padding: 2px; } .n-precios em { display: block; } .n-frenos { padding: 10px; } .n-frenos h2 { font-size: 22px; } .n-frenos ul { grid-template-columns: repeat(3, 1fr); gap: 6px; } .n-frenos li { font-size: 14.5px; padding: 5px 3px; } .n-frenos li b { font-size: 18px; } .n-frenos p { font-size: 16px; }
+  .n-quita { grid-template-columns: 1fr 1fr; gap: 8px; } .n-explica > p { font-size: 18px; } .n-tabla { font-size: 19px; } .n-resiste small { font-size: 16px; }
   .n-caballos { grid-template-columns: 1fr 1fr; gap: 10px; } .n-caballos b { font-size: 19px; } .n-pie { padding-bottom: 80px; }
 }
 </style>
@@ -805,7 +811,7 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
     <section class="pantalla n-mercado" data-pantalla="marketplace">
         <div class="n-cuadros" id="vt_grilla"></div>
         <div class="n-lado"><img src="/BDG_MiStud_Laurel_Izquierdo.png" alt=""><img src="/BDG_MiStud_Laurel_Derecho.png" alt=""><p>Tu habilidad marca la diferencia</p><img class="cabeza" src="/BDG_Cabeza_Caballo_Dorada.png" alt=""></div>
-        <p class="n-lema">Todas las razas, en todos los colores y en todos los precios.</p>
+        <p class="n-lema">Todas las razas, en todos los colores y en todos los precios. <button type="button" class="n-enlace" data-ir="los_frenos">¿Qué son los frenos?</button></p>
     </section>
 
     <!-- ===== VITRINA: todas las razas en todos los colores, en el precio escogido ===== -->
@@ -860,8 +866,19 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
         <h2 class="n-sub">Comprar un equipo completo</h2>
         <p class="n-chico">Cada pieza le quita un freno a tu caballo. También lo ganas gratis al subir de liga. Le sirve al caballo gratis y al de 10.</p>
         <div class="n-equipos" id="equipos_venta"></div>
-        <h2 class="n-sub">¿Qué quita cada pieza?</h2>
-        <div class="vt-pot-lista" id="vt_pot_lista"></div>
+        <button type="button" class="n-enlace n-centro" data-ir="los_frenos">¿Qué freno quita cada pieza?</button>
+    </div></section>
+
+    <!-- ===== LOS FRENOS: aquí se explica todo ===== -->
+    <section class="pantalla n-hoja oculto" data-pantalla="los_frenos"><div class="n-panel n-ancho n-explica">
+        <h2 class="n-sub">¿Qué son los frenos?</h2>
+        <p>Son las condiciones de la carrera que le quitan fuerza a tu caballo. La <b>resistencia</b> es cuánto las aguanta.</p>
+        <h2 class="n-sub">¿Cómo se superan?</h2>
+        <p><b>Jugando, gratis.</b> Llega entre los primeros y vas ganando skins. Al pasar de liga ganas el equipo completo. Cada skin quita un freno:</p>
+        <div class="n-quita" id="vt_pot_lista"></div>
+        <h2 class="n-sub">¿Hasta dónde llega cada caballo?</h2>
+        <table class="n-tabla"><thead><tr><th>Caballo</th><th>Al empezar</th><th>Con tus skins</th></tr></thead><tbody id="frenos_tabla"></tbody></table>
+        <p>Ningún caballo es más rápido por su precio. Cada distancia guarda sus propios skins.</p>
     </div></section>
 
     <div class="n-guardar oculto" id="zona_guardar">
@@ -901,30 +918,13 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
         <section class="grupo-mk"><h4 class="titulo-grupo">I. Caballos y propiedad</h4>
         <div class="punto-mk"><h4><span>1</span>Caballos del proyecto</h4>
             <p>El proyecto siempre tiene caballos a la venta, de todas las razas. Tú eliges la raza, le pones el nombre y recibe su número de registro único.</p>
-            <table class="tabla-esc">
-                <tr><th>Caballo</th><th>Precio</th><th>Dónde corre</th><th>Frenos al empezar</th><th>Frenos con todos los skins</th></tr>
-                <tr><td>Básica</td><td>Gratis, uno por cuenta</td><td>En todo</td><td>100 %</td><td>25 %</td></tr>
-                <tr><td>Intermedia</td><td>10 Gloria</td><td>En todo</td><td>50 %</td><td>25 %</td></tr>
-                <tr><td>Avanzada</td><td>20 Gloria</td><td>En todo</td><td>25 %</td><td>25 %</td></tr>
-                <tr class="tt"><td>Todoterreno</td><td>30 Gloria</td><td>En todo</td><td>0 %</td><td>0 %</td></tr>
-            </table>
-            <p class="nota-tabla">Todos los caballos corren en todas las distancias, pistas, climas y horarios, y ninguno es más rápido que otro por su precio. Lo que cambia es cuánto los frenan las condiciones de la carrera: la lluvia, los charcos, la nieve, la ventolera, el calor, la noche y la pista de arena. En una carrera sin frenos, todos compiten iguales.<br>Recarga Gloria por el monto que quieras (1 Gloria = $1), y con tu Gloria compras en el Marketplace.</p>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">
-                <table class="tabla-seg">
-                    <tr><td><b>Skin</b></td><td><b>Freno que quita</b></td></tr>
-                    <tr><td>Fusta / látigo</td><td>Ventolera</td></tr>
-                    <tr><td>Botas</td><td>Charcos</td></tr>
-                    <tr><td>Lentes</td><td>Lluvia y nieve cayendo</td></tr>
-                    <tr><td>Brida</td><td>Noche</td></tr>
-                    <tr><td>Herraduras</td><td>Arena y pista nevada</td></tr>
-                    <tr><td>Corazón</td><td>Calor</td></tr>
-                </table>
-                Se irán sumando nuevas distancias.<br>Al aparear dos caballos, la cría hereda lo de los dos.</div></details>
+            <p>Hay un caballo gratis por cuenta, y caballos de 10, 20 y 30 Gloria. Todos corren en todas las distancias, pistas y horarios, y ninguno es más rápido por su precio. Lo que cambia es su resistencia a los frenos.</p>
+            <p>Recarga Gloria por el monto que quieras (1 Gloria = $1), y con tu Gloria compras en el Marketplace.</p>
         </div>
 
-        <div class="punto-mk"><h4><span>2</span>Frenos y skins</h4>
-            <p>El caballo gratis puede alcanzar al Intermedia y al Avanzada jugando y ganando sus skins. El Todoterreno es el único al que no lo frena nada.</p>
-            <details class="explica"><summary>Ver explicación</summary><div class="nota">El clima y la condición de la pista son sorpresa: nadie sabe antes cómo estará la carrera, y a veces vienen dos o tres frenos juntos. Mientras más categoría tiene el caballo, menos los siente, y eso ayuda en las carreras difíciles. Lo demás lo pone el jinete: el precio no compra velocidad.</div></details>
+        <div class="punto-mk"><h4><span>2</span>Los frenos</h4>
+            <p>Son sorpresa: nadie sabe antes cómo estará la carrera. Se superan jugando y ganando skins.</p>
+            <button type="button" class="n-enlace" data-ir="los_frenos">¿Qué son los frenos?</button>
         </div>
 
         <div class="punto-mk"><h4><span>3</span>La ficha de tu caballo</h4>
@@ -1030,7 +1030,7 @@ button.n-fila:hover { background: rgba(255,198,41,.1); }
 
 <footer class="n-pie">
     <button type="button" data-ir="codigo">¿Tienes un código?</button><button type="button" data-ir="invita">Invita y gana</button>
-    <button type="button" data-ir="como_funciona">Cómo funciona</button><button type="button" data-ir="edicion_fundadora">Edición Fundadora</button>
+    <button type="button" data-ir="los_frenos">Los frenos</button><button type="button" data-ir="como_funciona">Cómo funciona</button><button type="button" data-ir="edicion_fundadora">Edición Fundadora</button>
     <a href="/preguntas_frecuentes.html">Preguntas</a><a href="/whitepaper.html">Whitepaper</a><a href="/terminos_legales.html">Términos</a>
     <button type="button" id="boton_salir" class="oculto">Salir de mi cuenta</button>
 </footer>
@@ -1445,7 +1445,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     function frenoInicial(v) { return tipoDe(v).frenos[0]; }
     function frenosDe(v) {
         const f = tipoDe(v).frenos;
-        return f[0] === 0 ? "ninguno lo afecta." : "resiste " + (100 - f[0]) + " %" + (f[0] > f[1] ? "; con todos los skins, " + (100 - f[1]) + " %." : ".");
+        return f[0] === 0 ? "Todoterreno" : (100 - f[0]) + " %";
     }
     function sentir(alEmpezar, alivio) { return Math.round(alEmpezar - (alEmpezar - 25) * alivio / 100); }   // misma cuenta del juego
     const COLOR_EQUIPO = { cobre: "dorado", plata: "esmeralda", oro: "rubi", platino: "zafiro", diamante: "zafiro" };
@@ -1513,16 +1513,16 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         return "/BDG_Caballo_" + r + "_" + sinAcento(c[0].toUpperCase() + c.slice(1)) + ".jpg";
     }
     const TITULOS = { mi_stud: "MI STUD", marketplace: "MARKETPLACE", vitrina: "VITRINA", compra: "COMPRA DE CABALLO", recargar: "RECARGAR GLORIA", mis_caballos: "MIS CABALLOS", mi_equipo: "MI EQUIPO",
-        codigo: "TENGO UN CÓDIGO", invita: "INVITA Y GANA", como_funciona: "CÓMO FUNCIONA", edicion_fundadora: "EDICIÓN FUNDADORA" };
+        codigo: "TENGO UN CÓDIGO", invita: "INVITA Y GANA", como_funciona: "CÓMO FUNCIONA", los_frenos: "LOS FRENOS", edicion_fundadora: "EDICIÓN FUNDADORA" };
     const RESISTE = (frena) => 100 - frena;  // lo que resiste es lo contrario de lo que lo frenan
     // Potencias: nombre, pieza del equipo y para qué sirve.
     const VT_POTENCIAS = [
-        { clave: "remate",      nombre: "Contra la ventolera", pieza: "Fusta / látigo",      dibujo: "latigo",     texto: "El empujón que rompe el viento en contra." },
-        { clave: "velocidad",   nombre: "Contra la arena y la pista nevada", pieza: "Herraduras", dibujo: "herraduras", texto: "Agarre en la pista pesada." },
-        { clave: "firmeza",     nombre: "Contra la noche", pieza: "Brida",      dibujo: "brida",      texto: "El caballo no se asusta con las luces." },
-        { clave: "estabilidad", nombre: "Contra los charcos", pieza: "Botas",      dibujo: "botas",      texto: "Pisada firme al cruzar el agua." },
-        { clave: "aliento",     nombre: "Contra el calor", pieza: "Corazón",    dibujo: "corazon",    texto: "Aguanta el sol fuerte y la noche sofocante." },
-        { clave: "visibilidad", nombre: "Contra la lluvia y la nieve", pieza: "Lentes",     dibujo: "lentes",     texto: "Ve claro mientras cae." }
+        { clave: "remate",      nombre: "Ventolera", pieza: "Fusta / látigo",      dibujo: "latigo",     texto: "El empujón que rompe el viento en contra." },
+        { clave: "velocidad",   nombre: "Arena y pista nevada", pieza: "Herraduras", dibujo: "herraduras", texto: "Agarre en la pista pesada." },
+        { clave: "firmeza",     nombre: "Noche", pieza: "Brida",      dibujo: "brida",      texto: "El caballo no se asusta con las luces." },
+        { clave: "estabilidad", nombre: "Charcos", pieza: "Botas",      dibujo: "botas",      texto: "Pisada firme al cruzar el agua." },
+        { clave: "aliento",     nombre: "Calor", pieza: "Corazón",    dibujo: "corazon",    texto: "Aguanta el sol fuerte y la noche sofocante." },
+        { clave: "visibilidad", nombre: "Lluvia y nieve", pieza: "Lentes",     dibujo: "lentes",     texto: "Ve claro mientras cae." }
     ];
     // Imágenes de las potencias (mismo estilo de Mi Stud). Si falta alguna en la página, se usan los dibujos.
     const VT_IMAGEN_POTENCIA = {
@@ -1554,7 +1554,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (cual === "vitrina" && !vitrinaDe) cual = "marketplace";
         if (["mis_caballos", "mi_equipo"].includes(cual) && !jugador) { if (sesionLista) pedirEntrada(cual); cual = "mi_stud"; }
         if (pantalla === "compra" && cual !== "compra") guardarEntrada();
-        if (pantalla !== cual && ["mi_stud", "marketplace"].includes(pantalla)) anterior = pantalla;
+        if (pantalla !== cual && ["mi_stud", "marketplace", "vitrina", "mi_equipo", "como_funciona"].includes(pantalla)) anterior = pantalla;
         pantalla = cual;
         document.querySelectorAll("[data-pantalla]").forEach((e) => e.classList.toggle("oculto", e.dataset.pantalla !== cual));
         document.querySelectorAll(".n-nav [data-ir]").forEach((e) => e.classList.toggle("activo", e.dataset.ir === (["compra", "vitrina"].includes(cual) ? "marketplace" : ["mis_caballos", "mi_equipo"].includes(cual) ? "mi_stud" : cual)));
@@ -1581,9 +1581,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     // ---------- Marketplace ----------
     function barraResiste(f) {
-        const r = RESISTE(f[0]), llega = RESISTE(f[1]);
-        return '<div class="n-resiste"><span>Resiste los frenos</span><b>' + r + ' %</b><i><u style="width:' + r + '%"></u></i>' +
-            "<small>" + (r === 100 ? "Nada lo frena" : llega > r ? "Con todos los skins: " + llega + " %" : "Sin necesitar skins") + "</small></div>";
+        const r = RESISTE(f[0]);
+        return '<div class="n-resiste"><span>Resistencia</span><b>' + r + ' %</b><i><u style="width:' + r + '%"></u></i>' + (r === 100 ? "<small>Todoterreno</small>" : "") + "</div>";
     }
     const nombrePrecio = (tp) => tp.gratis ? "Gratis" : "<em>" + tp.precio + "</em> Gloria";
     $("vt_grilla").innerHTML = VT_ORDEN.map((tipo) => {
@@ -1604,11 +1603,10 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     let vitrinaDe = "";
     function abrirVitrina(tipo) {
         vitrinaDe = tipo;
-        const tp = TIPOS_CABALLO[tipo], r = RESISTE(tp.frenos[0]), llega = RESISTE(tp.frenos[1]);
+        const tp = TIPOS_CABALLO[tipo], r = RESISTE(tp.frenos[0]);
         $("vitrina_precios").innerHTML = VT_ORDEN.map((t) => '<button type="button" data-precio="' + t + '" aria-pressed="' + (t === tipo) + '">' + nombrePrecio(TIPOS_CABALLO[t]) + "</button>").join("");
-        $("vitrina_frenos").innerHTML = "<h2>" + (r === 100 ? "Ningún freno lo afecta" : "Resiste los frenos: " + r + " %") + "</h2><ul>" +
-            LISTA_FRENOS.map((f) => "<li><span>" + f + "</span><b>" + r + " %</b></li>").join("") + "</ul>" +
-            (llega > r ? "<p>Con todos los skins llega a " + llega + " %.</p>" : "");
+        $("vitrina_frenos").innerHTML = "<h2>Resistencia" + (r === 100 ? ": Todoterreno" : "") + "</h2><ul>" +
+            LISTA_FRENOS.map((f) => "<li><span>" + f + "</span><b>" + r + " %</b></li>").join("") + '</ul><button type="button" class="n-enlace" data-ir="los_frenos">¿Qué son los frenos?</button>';
         const lista = vtRazaPedida ? EN_VITRINA.filter((c) => c.raza === vtRazaPedida.valor).concat(EN_VITRINA.filter((c) => c.raza !== vtRazaPedida.valor)) : EN_VITRINA;
         $("vitrina_caballos").innerHTML = lista.map((c) => '<button type="button" data-raza="' + c.raza + '" data-color="' + c.color + '"><img loading="lazy" src="' + fotoCaballo(c.raza, c.color) + '" alt="">' +
             "<b>" + nombreRaza(c.raza) + "</b><span>" + c.color + "</span><i>" + (tp.gratis ? "Obtener" : "Comprar") + "</i></button>").join("");
@@ -1633,8 +1631,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if ($("compra_paso").contains($("pantalla_entrada"))) guardarEntrada();
         $("compra_caballo").src = fotoCaballo(c.raza, c.color); $("compra_caballo").alt = raza + " " + c.color;
         $("compra_datos").innerHTML = "<h2>" + raza + "<small>" + c.color + '</small></h2><p class="n-precio">' + (tp.gratis ? "Gratis" : '<img src="/BDG_Marketplace_Recarga_moneda_gloria_caballo.png" alt=""><em>' + tp.precio + "</em> Gloria") + "</p>" +
-            "<ul><li>Corre en todas las distancias y pistas</li><li>" + (tp.frenos[0] ? "Resiste los frenos: " + RESISTE(tp.frenos[0]) + " %" : "Ningún freno lo afecta") + "</li>" +
-            (tp.frenos[0] > tp.frenos[1] ? "<li>Con todos los skins: " + RESISTE(tp.frenos[1]) + " %</li>" : "") + "</ul>";
+            "<ul><li>Corre en todas las distancias y pistas</li><li>" + "Resistencia: " + (tp.frenos[0] ? RESISTE(tp.frenos[0]) + " %" : "Todoterreno") + "</li></ul>";
         const b = (que, texto, clase) => '<button type="button" class="' + (clase || "n-oro") + '" data-hacer="' + que + '">' + texto + "</button>";
         const falta = vtSaldo === null ? 0 : Math.ceil((tp.precio - vtSaldo) * 100) / 100;
         $("compra_paso").innerHTML = c.paso === "entrar" ? "" :
@@ -1706,7 +1703,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     $("boton_entrar_arriba").addEventListener("click", () => pedirEntrada());
     function vtPintarPotencias() {
         $("vt_pot_lista").innerHTML = VT_POTENCIAS.map((p) =>
-            '<div class="vt-pot-item">' + vtIcono(p, "oro", 40) + "<div><b>" + p.nombre + "</b><i>" + p.pieza + "</i><small>" + p.texto + "</small></div></div>").join("");
+            "<div>" + vtIcono(p, "oro", 64) + "<b>" + p.nombre + "</b><span>la quita: " + p.pieza + "</span></div>").join("").replace(/(Charcos|Arena y pista nevada|Lluvia y nieve|Calor)(<\/b><span>)la quita/g, (_, f, m) => f + m + (f === "Charcos" ? "los quitan" : f === "Calor" ? "lo quita" : "las quitan"));
+        $("frenos_tabla").innerHTML = VT_ORDEN.map((t) => { const tp = TIPOS_CABALLO[t], r = RESISTE(tp.frenos[0]);
+            return "<tr><td>" + nombrePrecio(tp) + "</td>" + (r === 100 ? '<td colspan="2"><b>100 % · Todoterreno</b></td>' : "<td>" + r + " %</td><td><b>" + RESISTE(tp.frenos[1]) + " %</b></td>") + "</tr>"; }).join("");
     }
     vtPintarPotencias();
     // si las seis imágenes de las potencias están en la página, se usan en vez de los dibujos
@@ -1716,7 +1715,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     $("equipos_venta").innerHTML = ARTICULOS.equipo.map((e) =>
         '<article><div>' + Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, COLOR_EQUIPO[e.metal], 40)).join("") + "</div><h3>" + e.nombre + "</h3>" +
-        "<p>Caballo gratis: resiste " + RESISTE(sentir(100, e.alivio)) + " %<br>Caballo de 10: resiste " + RESISTE(sentir(50, e.alivio)) + " %</p>" +
+        "<p>Caballo gratis: resistencia " + RESISTE(sentir(100, e.alivio)) + " %<br>Caballo de 10: resistencia " + RESISTE(sentir(50, e.alivio)) + " %</p>" +
         '<button class="n-oro" type="button" data-equipo="' + e.metal + '">' + e.precio + ' Gloria</button><button class="n-vino oculto" type="button" data-equipo-no="1">Cancelar</button></article>').join("");
 
     // ---------- comprar equipo de carrera (el precio lo pone el cobrador) ----------
@@ -1853,7 +1852,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
         $("stud_caballos").innerHTML = (stud.caballos || []).length ? stud.caballos.map((h) =>
             '<article class="ficha-caballo ms-cuadra"><div class="ms-arco"></div>' + '<img class="retrato-raza" src="' + fotoCaballo(h.raza, stud.pelajes[h.numero] || h.pelaje) + '" alt="">' +
-            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + nombreRaza(h.raza) + " · resiste " + RESISTE(frenoInicial(h.versatilidad)) + " %</small></div>" +
+            '<div class="ms-placa"><b>' + h.nombre + "</b><small>" + nombreRaza(h.raza) + " · " + (frenoInicial(h.versatilidad) ? "resistencia " + RESISTE(frenoInicial(h.versatilidad)) + " %" : "Todoterreno") + "</small></div>" +
             '<p class="ms-linea">Corre en todo' + (h.nombre !== h.codigo ? "<br>" + h.codigo : "") +
                 (h.beca_hasta ? '<br><span class="ms-beca">Beca hasta el ' + fechaLarga(h.beca_hasta) + "</span>" : "") + "</p>" +
             '<details class="ficha-detalle"><summary>Ver ficha</summary>' +
@@ -1866,7 +1865,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                   '<small class="nombre-pelaje">' + (stud.pelajes[h.numero] || h.pelaje) + (stud.pelajes[h.numero] ? "" : " (por defecto)") + '</small><br><small class="una-vez">Puedes cambiarlo una sola vez. Al guardar, queda para siempre.</small><br>') +
             "<span>Raza:</span> " + nombreRaza(h.raza) + "<br><span>Pista:</span> grama y arena" +
             "<br><span>Distancias:</span> todas<br><span>Clima:</span> todos" +
-            "<br><span>Horario:</span> día y noche<br><span>Frenos:</span> " + frenosDe(h.versatilidad) + "</details></article>").join("") +
+            "<br><span>Horario:</span> día y noche<br><span>Resistencia:</span> " + frenosDe(h.versatilidad) + "</details></article>").join("") +
               '<a class="ms-libre" href="#marketplace" data-ir="marketplace"><b>+</b><span>Caballeriza libre<br>Escoge tu próximo caballo en el Marketplace</span></a>'
             : '<a class="ms-libre" href="#marketplace" data-ir="marketplace"><b>+</b><span>Tus caballerizas están libres<br>Reclama tu caballo gratis o escoge uno en el Marketplace</span></a>';
 
