@@ -118,11 +118,8 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
     const NOMBRES = { pista: "Pista", distancia: "Distancias", estilo: "Estilo", clima: "Clima", horario: "Horario" };
     // cuántas opciones escoge el jugador; si no sale aquí, ya viene incluida
     const ESCOGE = {
-        cobre: { pista: 1, distancia: 1, estilo: 1, horario: 1 },
-        plata: { pista: 1, distancia: 2, estilo: 1, horario: 1 },
-        oro: { distancia: 2, estilo: 2, clima: 2 },
-        platino: { estilo: 2, clima: 2 },
-        diamante: {}
+        // 31-dic: todos los caballos corren en todo, no hay nada más que escoger
+        cobre: {}, plata: {}, oro: {}, platino: {}, diamante: {}
     };
     const RAZAS = [["Americano", "Americano"], ["Árabe", "Arabe"], ["Cuarto de Milla", "Cuarto_de_Milla"], ["Inglés", "Ingles", "Real Británico"]];   // [lo que recibe el cobrador, su foto, cómo se muestra]
     const COLORES = { "castaño": "#5E3418", "alazán": "#9C4A1A", "negro": "#1A1A1A", "tordillo": "#9DA3A8", "blanco": "#EDEBE6" };
@@ -142,7 +139,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
         return {
             1: "¡Hola! Soy Gloria. Entra con la misma cuenta con la que juegas: ahí va a quedar tu caballo.",
             2: "¡Muy bien! Ahora pega aquí tu código y dale a SEGUIR. Tranquilo, todavía no se gasta.",
-            3: codigo ? "¡Tu código trae un caballo de Versatilidad " + codigo.versatilidad + "! " + (Object.keys(ESCOGE[codigo.tipo]).length ? "Toca la raza que quieras y escoge lo que sabe hacer." : "Corre en todo. Solo toca la raza que quieras.") + " El color viene después." : "",
+            3: codigo ? "¡Tu código trae un caballo " + codigo.versatilidad + "! " + (Object.keys(ESCOGE[codigo.tipo]).length ? "Toca la raza que quieras y escoge lo que sabe hacer." : "Corre en todo. Solo toca la raza que quieras.") + " El color viene después." : "",
             4: "Ya casi. Escoge su color y ponle nombre. Revisa bien, porque la raza, el color y el nombre se escogen una sola vez.",
             5: "¡Felicidades! Entra al juego, toca MI CABALLO y sal a correr con él."
         }[paso];
@@ -199,8 +196,9 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
         try {
             const d = await pedir("/revisar-codigo", { codigo: $("codigo").value.trim() });
             if (!ESCOGE[d.tipo]) throw new Error("Ese código no sirve. Escríbenos y lo revisamos.");
+            if (d.versatilidad === "Excepcional") d.versatilidad = "Todoterreno";
             codigo = d; raza = ""; seg = {};
-            for (const s in OPCIONES) seg[s] = ESCOGE[d.tipo][s] ? (s === "clima" ? ["seco"] : []) : (s === "clima" && d.tipo !== "diamante" ? ["seco"] : OPCIONES[s].slice());
+            for (const s in OPCIONES) seg[s] = ESCOGE[d.tipo][s] ? (s === "clima" ? ["seco"] : []) : OPCIONES[s].slice();
             ir(3);
         } catch (e) { aviso(e.message, true); }
         b.disabled = false;

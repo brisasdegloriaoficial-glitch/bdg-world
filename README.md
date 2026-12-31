@@ -1,46 +1,47 @@
 # Brisas de Gloria
 
-**Simulador 3D de carreras de caballos. Gratis para jugar. Gana la habilidad, no el azar.**
+**Videojuego 3D de carreras de caballos. Gratis para jugar. Tu habilidad marca la diferencia.**
 
-🌐 **Juega y conoce el proyecto:** https://bdg-world.vercel.app/
+**Juega y conoce el proyecto:** https://www.brisasdegloria.com/
 
-## Descargas
+## Dónde se juega
 
-- **Navegador:** juega directo en https://bdg-world.vercel.app/
-- **Android (APK):** [BrisasDeGloria.apk](https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.apk)
-- **Windows (EXE):** [BrisasDeGloria.exe](https://github.com/brisasdegloriaoficial-glitch/bdg-world/releases/latest/download/BrisasDeGloria.exe)
+En el navegador, en Android y en Windows, desde la [página principal](https://www.brisasdegloria.com/).
 
 ## Qué es
 
-- 12 caballos en pista: el tuyo y 11 rivales.
-- Distancias reales en grama (800 a 3000 m) y en arena (1100 y 1900 m).
-- 10 niveles de dificultad en cada distancia.
-- **Desafío Multijugador:** carreras entre jugadores reales por internet, con código de invitación.
+- Múltiples distancias, en grama y en arena.
+- Clima y pista sorpresa: lluvia, nieve, charcos, ventolera, calor y carreras de noche.
+- Ligas: Debutante, Dorada, Esmeralda, Rubí y Zafiro. Al subir de liga se gana el equipo de carrera completo.
+- **Multijugador:** carreras entre jugadores reales por internet.
 
-## Gratis y con premios
+## Caballos
 
-- **Jugar es gratis siempre**, todo lo que quieras.
-- Los primeros niveles son gratis y son el camino para demostrar tu habilidad.
-- **Desde el nivel 11** puedes competir por premios con una recarga de 10 USD: se descuenta 1 USD solo el día que juegas, y cuentan 15 carreras diarias (próximamente).
-- **Becas:** al cerrar cada temporada, el 10% mejor de los que juegan gratis entra becado a la siguiente.
-- **Carreras de 1 USD** desde la Beta, del nivel 20 en adelante: 12 jugadores, 6 USD al primero, 3 al segundo y 1 al tercero.
-- **Reparto:** el 60% vuelve a los jugadores (50% pote de temporada y 10% recompensa diaria). El 40% sostiene el juego: creadores y referidos 10%, equipo 10%, desarrollo e IA 8%, publicidad 5%, servidores 4%, legal y contable 3%.
-- Sin apuestas y sin azar. Competencia por premios solo para mayores de 18 años.
+Todos corren en todas las distancias, pistas y climas. Lo que cambia es cuánto los frenan las condiciones de la carrera.
 
-Todos los detalles están en el [Whitepaper](https://bdg-world.vercel.app/whitepaper.html).
+| Categoría | Precio |
+| --- | --- |
+| Básica | Gratis, uno por cuenta |
+| Intermedia | 10 Gloria |
+| Avanzada | 20 Gloria |
+| Todoterreno | 30 Gloria |
+
+1 Gloria = 1 USD. Cada pieza del equipo quita un freno, y el equipo también se gana jugando.
+
+Las competencias, las recompensas y la hoja de ruta están en el [Whitepaper](https://www.brisasdegloria.com/whitepaper.html). Solo para mayores de 18 años.
 
 ## Estado
 
-**Fase Beta.** Lanzamiento público el 1 de diciembre de 2026.
+**Fase Beta.**
 
 ## Comunidad
 
-- Discord: https://discord.gg/Q2cyFJQBTP
 - Telegram (Sala de Juegos): https://t.me/BDG_SalaDeJuegos
+- Discord: https://discord.gg/Q2cyFJQBTP
 - YouTube: https://www.youtube.com/@BRISASDEGLORIA
 - X: https://x.com/PROYECTO_BDG
 - Correo: brisasdegloriaoficial@gmail.com
 
 ---
 
-Un proyecto de **IA Power Tech** · Equipo de Brisas de Gloria
+Un proyecto de **IA PowerTech** · Equipo de Brisas de Gloria
