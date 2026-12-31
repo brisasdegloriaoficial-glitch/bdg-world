@@ -617,7 +617,7 @@
                         <h4>Juega</h4>
                         <button type="button" onclick="mostrarJuego()">Jugar gratis</button>
                         <a href="/BrisasDeGloria.apk?v=18" download="BrisasDeGloria_1.8.apk" onclick="return avisoDescarga(this)">Descargar para Android</a>
-                        <a href="/BrisasDeGloria_Windows.zip?v=18" download="BrisasDeGloria_Windows_1.8.zip" onclick="return avisoDescarga(this)">Descargar para Windows</a>
+                        <a href="/BrisasDeGloria_Instalador.exe?v=18" download="BrisasDeGloria_Instalador_1.8.exe" onclick="return avisoDescarga(this)">Descargar para Windows</a>
                     </div>
                     <div class="menu-grupo">
                         <h4>Tus caballos</h4>
@@ -656,7 +656,7 @@
             <h1 class="v2-titulo-oro">BRISASDEGLORIA.COM</h1>
             <p class="v2-frase">Videojuego 3D de habilidad<br>Compite por grandes premios</p>
             <button id="boton-jugar" class="v2-boton-jugar" type="button" onclick="mostrarJuego()">JUGAR GRATIS</button>
-            <div class="v2-descargas">Descargar: <a href="/BrisasDeGloria.apk?v=18" download="BrisasDeGloria_1.8.apk" onclick="return avisoDescarga(this)"><svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23a11.4 11.4 0 0 0-9.76 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Android</a> – <a href="/BrisasDeGloria_Windows.zip?v=18" download="BrisasDeGloria_Windows_1.8.zip" onclick="return avisoDescarga(this)">Windows <svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A4EF" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12h8v7.7l-8-1.1zM11 12h11v9.3l-11-1.5z"/></svg></a></div>
+            <div class="v2-descargas">Descargar: <a href="/BrisasDeGloria.apk?v=18" download="BrisasDeGloria_1.8.apk" onclick="return avisoDescarga(this)"><svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.87 3.23a11.4 11.4 0 0 0-9.76 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Android</a> – <a href="/BrisasDeGloria_Instalador.exe?v=18" download="BrisasDeGloria_Instalador_1.8.exe" onclick="return avisoDescarga(this)">Windows <svg class="v2-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A4EF" d="M2 4.5l8-1.1v7.7H2zM11 3.3L22 1.8v9.3H11zM2 12h8v7.7l-8-1.1zM11 12h11v9.3l-11-1.5z"/></svg></a></div>
             <p class="v2-sin-wifi">Con el juego descargado y tu cuenta registrada, también corres sin Wi-Fi.</p>
         </div>
         <div class="v2-portada-pie">
@@ -1136,8 +1136,8 @@
                 <div class="v2-codigo-fila"><b class="v2-codigo-texto"></b><button type="button" class="v2-codigo-copiar" onclick="copiarCodigoInvitado(this)">COPY &middot; COPIAR</button></div>
                 <small>Type it when you create your account in the game.<br>Escríbelo al crear tu cuenta en el juego.</small>
             </div>
-            <!-- 30-dic (z54): Windows se entrega en un zip, con el programa y el juego por separado -->
-            <p id="v2-aviso-zip" hidden><b>Windows:</b> right click the zip &gt; <b>Extract All</b>, then open <b>BrisasDeGloria</b>.<br>Clic derecho sobre el zip &gt; <b>Extraer todo</b>, y abre <b>BrisasDeGloria</b>.</p>
+            <!-- 30-dic (z55): Windows se entrega con instalador -->
+            <p id="v2-aviso-instalador" hidden><b>Windows:</b> open the downloaded file and the game installs by itself.<br>Abre el archivo descargado y el juego se instala solo.</p>
             <p class="v2-solo-computadora">¿Prefieres no instalar nada? Juega gratis ahora mismo en el navegador.</p>
             <div class="v2-modal-botones">
                 <a id="v2-aviso-seguir" class="v2-ver" href="#">CONTINUAR CON LA DESCARGA</a>
@@ -1201,7 +1201,7 @@
     mostrarCodigoInvitado();
     function avisoDescarga(enlace) {
         mostrarCodigoInvitado();
-        document.getElementById('v2-aviso-zip').hidden = enlace.href.indexOf('_Windows.zip') < 0;
+        document.getElementById('v2-aviso-instalador').hidden = enlace.href.indexOf('_Instalador.exe') < 0;
         var seguir = document.getElementById('v2-aviso-seguir');
         seguir.href = enlace.href;
         // Android se guarda con nombre nuevo, para que no se confunda con una descarga vieja

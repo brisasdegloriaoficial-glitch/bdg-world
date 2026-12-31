@@ -156,9 +156,9 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
     var a;q=q||window.bdgSigue();
     if(q==='telegram'){window.open('https://t.me/BrisasDeGloria_bot','_blank');return;}
     // En la computadora el juego va dentro de la pagina principal: ella muestra su aviso antes de descargar.
-    if(window.parent!==window){try{a=parent.document.querySelector(q==='windows'?'a[href*="BrisasDeGloria_Windows.zip"]':'a[href*="BrisasDeGloria.apk"]');parent.cerrarJuego();parent.avisoDescarga(a);return;}catch(e){}}
+    if(window.parent!==window){try{a=parent.document.querySelector(q==='windows'?'a[href*="BrisasDeGloria_Instalador.exe"]':'a[href*="BrisasDeGloria.apk"]');parent.cerrarJuego();parent.avisoDescarga(a);return;}catch(e){}}
     a=document.createElement('a');
-    if(q==='windows'){a.href='/BrisasDeGloria_Windows.zip?v=18';a.download='BrisasDeGloria_Windows_1.8.zip';}
+    if(q==='windows'){a.href='/BrisasDeGloria_Instalador.exe?v=18';a.download='BrisasDeGloria_Instalador_1.8.exe';}
     else{a.href='/BrisasDeGloria.apk?v=18';a.download='BrisasDeGloria_1.8.apk';}
     document.body.appendChild(a);a.click();a.remove();
   };
