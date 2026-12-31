@@ -21,6 +21,7 @@
   Marketplace. Diseño basado en la propuesta de ChatGPT (14-nov-2026).
   31-dic-2026: GRATIS, 10, 20 Y 30 GLORIA. Todos corren en todo; cambian los frenos. Equipo de 6 piezas con los nombres
   de las ligas (Dorado, Esmeralda, Rubí, Zafiro). Los precios los pone el cobrador; aquí solo se muestran.
+  Cada caballo se compra en su mismo cuadro: raza, entrada, confirmación, recarga y resultado, sin moverse de sitio.
   La vitrina acepta ?raza= para llegar filtrada desde la página principal.
 -->
 <style>
@@ -149,7 +150,7 @@
     .ficha-caballo .mantilla { height: 7px; border-radius: 4px; margin: 4px 0 6px; }
     .ficha-caballo span { color: var(--dorado-claro); font-weight: 700; }
     /* 23-dic (Javier): los avisos de "¡Listo!" se tienen que ver */
-    #aviso_tienda.bien, #aviso_stud.bien, #aviso_recarga.bien { color:#39FF14 !important; font-size:24px !important; font-weight:800 !important; line-height:1.25; text-shadow:0 0 14px #39ff1477; }
+    #aviso_stud.bien, #aviso_recarga.bien { color:#39FF14 !important; font-size:24px !important; font-weight:800 !important; line-height:1.25; text-shadow:0 0 14px #39ff1477; }
     .ficha-caballo .pelajes { justify-content: flex-start; gap: 5px; margin: 4px 0 2px; }
     .ficha-caballo .pelaje { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #3a4560; cursor: pointer; }
     .ficha-caballo .pelaje.si { border-color: #ffe9a8; box-shadow: 0 0 0 2px rgba(255,233,168,.5); }
@@ -608,7 +609,43 @@
     .como-det[open] > summary { margin-bottom: 12px; }
     .como-det .presenta { margin: 0; }
     @media (min-width: 760px) { .como-det { margin: 0 24px; } }
-    @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }  }
+    /* ===== Comprar en el mismo cuadro (31-dic-2026) — VALORES AJUSTABLES aquí ===== */
+    :root { --vt-listo: #39FF14; --vt-raza-tam: 40px; }
+    .vt-grilla { grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
+    .vt-card.activo { box-shadow: 0 0 0 2px #ffe9a8, 0 0 24px rgba(255,214,106,.55); }
+    .vt-foto { aspect-ratio: 5 / 4; } .vt-foto img { object-position: 50% 12%; }
+    /* mientras se compra, lo demás se aparta y el cuadro no crece */
+    .vt-card.activo .vt-razas, .vt-card.activo .vt-frenos, .vt-card.conentrada .vt-foto { display: none; }
+    .vt-card.activo .vt-botones { margin: auto 0; padding-top: 10px; }
+    .vt-badge { font-size: 11px; padding: 3px 9px; }
+    .vt-precio { font-size: 20px; padding: 3px 10px; } .vt-precio small { font-size: 10px; }
+    .vt-cuerpo { padding: 10px 12px 12px; }
+    .vt-cuerpo h4 { font-size: 18px; text-align: center; }
+    .vt-razas { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
+    .vt-razas button { width: var(--vt-raza-tam); height: var(--vt-raza-tam); padding: 0; border-radius: 50%; border: 2px solid #3a4258; background: #0b0f19 60% 45% / 210%; }
+    .vt-razas button.si { border-color: #ffd65a; box-shadow: 0 0 9px rgba(255,214,90,.7); }
+    .vt-razas button:disabled { opacity: .5; }
+    .vt-frenos { margin-top: 10px; text-align: center; font-size: 13px; color: #e5e7eb; }
+    .vt-frenos b { font-size: 14px; color: #fff; }
+    .vt-frenos i { display: block; height: 8px; margin: 5px 0; border-radius: 6px; background: #1f5d33; overflow: hidden; }
+    .vt-frenos u { display: block; height: 8px; background: #e8864a; }
+    .vt-frenos small { font-size: 12px; color: #cbd5e1; }
+    .vt-botones button { min-height: 44px; font-size: 14px; }
+    .vt-pregunta { text-align: center; font-size: 15px; line-height: 1.4; color: #fff; } .vt-pregunta b { color: #ffd65a; }
+    .vt-pregunta small { display: block; margin-top: 4px; font-size: 12.5px; color: #cbd5e1; }
+    .vt-listo { text-align: center; font: 800 26px 'Cinzel', serif; color: var(--vt-listo); }
+    .vt-listo small { display: block; margin-top: 3px; font: 600 14px/1.45 'Montserrat', sans-serif; color: #fff; }
+    .vt-mal { text-align: center; font-size: 13px; line-height: 1.4; font-weight: 700; color: #fca5a5; }
+    .vt-monto { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; color: #f3e5ab; }
+    .vt-monto input { width: 74px; padding: 8px; border-radius: 8px; border: 1.5px solid #c5a059; background: #0b0f19; color: #fff; font-size: 16px; text-align: center; }
+    .vt-entrada #pantalla_entrada { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; max-width: none; }
+    .vt-entrada #pantalla_entrada h3 { font-size: 15px; } .vt-entrada #pantalla_entrada p { font-size: 12px; }
+    .vt-entrada #pantalla_entrada label { margin-top: 8px; } .vt-entrada #pantalla_entrada .enlace { margin-top: 8px; margin-right: 10px; }
+    #pantalla_entrada.ventanita { position: fixed; z-index: 9000; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 400px); max-height: 92vh; overflow: auto; margin: 0; background: #0d1322; box-shadow: 0 0 0 100vmax rgba(0,0,0,.72); }
+    #barra_saldo { font-size: 14px; color: #f3e5ab; } #barra_saldo b { color: #ffd65a; }
+    .equipo-no { width: 100%; margin-top: 5px; padding: 7px; border-radius: 9px; border: 1.5px solid #c5a059; background: #0d1322; color: #f3e5ab; font-weight: 800; }
+    @media (min-width: 600px) { .vt-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .vt-grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } .vt-foto { aspect-ratio: 1 / 1; } }
 </style>
     <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -643,7 +680,6 @@
 <nav class="barra-mk">
     <a href="/">Inicio</a>
     <a href="#vitrina" class="activo">Caballos</a>
-    <a href="#seccion_caballos">Arma el tuyo</a>
     <a href="#explorar">Artículos</a>
     <a href="#como_funciona">Cómo funciona</a>
     <a href="/whitepaper.html">Whitepaper</a>
@@ -664,21 +700,15 @@
     </div>
 
     <span class="rombo"></span>
-    <div id="barra_jugador" class="sesion oculto"><span>Sesión iniciada</span><button id="boton_salir" type="button">Salir</button></div>
+    <div id="barra_jugador" class="sesion oculto"><span id="barra_saldo">Sesión iniciada</span><button id="boton_salir" type="button">Salir</button></div>
 
-    <!-- ===== VITRINA DE CABALLOS (13-dic-2026): caballos ya armados para ver lo que puede hacer cada uno ===== -->
-    <section id="vitrina" style="scroll-margin-top:12px">
+    <!-- ===== CABALLOS (31-dic-2026): cada caballo se ve, se escoge y se compra en su mismo cuadro ===== -->
+    <section id="vitrina" style="scroll-margin-top:52px">
         <div class="vt-intro marco">
             <h2 class="foil">Escoge tu caballo</h2>
-            <p>Todos corren en todas las distancias, pistas y climas. Lo que cambia es cuánto los frenan la lluvia, los charcos, la nieve, la ventolera, el calor, la noche y la arena.</p>
-            <div class="vt-dos">
-                <button type="button" class="vt-oro" id="vt_ir_vitrina">VER LA VITRINA</button>
-                <button type="button" class="vt-linea" id="vt_ir_armar">ARMAR EL MÍO</button>
-            </div>
+            <p>Todos corren en todas las distancias, pistas y climas. Mientras más categoría tiene, menos lo frenan la lluvia, los charcos, la nieve, la ventolera, el calor, la noche y la arena.</p>
         </div>
-        <div class="vt-filtros" id="vt_filtros"></div>
         <div class="vt-grilla" id="vt_grilla"></div>
-        <button type="button" class="vt-mas vt-linea" id="vt_mas">VER MÁS CABALLOS</button>
     </section>
 
     <!-- ===== POTENCIAS: la dualidad (caballo + potencias que tú le sumas) ===== -->
@@ -692,28 +722,6 @@
         </div>
         <div class="vt-pot-lista" id="vt_pot_lista"></div>
         <button type="button" class="vt-mas vt-oro" id="vt_ver_equipo">VER EL EQUIPO DE CARRERA</button>
-    </section>
-
-    <!-- ===== CABALLO RETADOR (lo único que se cobra hoy) ===== -->
-    <section class="destacada marco" id="seccion_caballos">
-        <div class="escena"></div><div class="luces"></div><div class="chispas"></div>
-        <span class="cinta">PRIMERA TEMPORADA<small>TODOS CORREN EN TODO</small></span>
-        <div class="contenido">
-            <h2 class="foil" id="nombre_producto">Arma tu caballo</h2>
-            <div id="vt_aviso_armar" class="vt-armar-aviso"></div>
-            <p class="sub">1. Escoge tu caballo</p>
-            <div class="tipos" id="tipos"></div>
-            <div class="pestanas" id="pestanas"></div>
-            <p class="sub" id="texto_eleccion">2. Escoge su raza</p>
-            <div class="razas" id="razas"></div>
-            <p class="sub">3. Así corre</p>
-            <div class="segmentos" id="segmentos"></div>
-            <p class="mas-razas">✦ Más razas muy pronto ✦</p>
-            <div class="promo-lanzamiento"><b>TODOS CORREN EN TODO</b><span>El precio no compra velocidad: compra un caballo al que las condiciones lo frenan menos.</span></div>
-            <button class="comprar" id="boton_pagar" type="button"><span id="precio_producto">10</span> GLORIA <small>COMPRAR</small></button>
-            <p class="pago">Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1). Las compras son definitivas.</p>
-            <div id="aviso_tienda" class="aviso"></div>
-        </div>
     </section>
 
     <!-- ===== Edición Fundadora ===== -->
@@ -743,7 +751,8 @@
         <span class="flecha">›</span>
     </button>
 
-    <!-- ===== ENTRADA (aparece al pulsar COMPRAR sin haber entrado) ===== -->
+    <!-- ===== ENTRADA: sale dentro del cuadro del caballo; para lo demás, en una ventanita ===== -->
+    <div id="entrada_casa">
     <div id="pantalla_entrada" class="entrada marco oculto">
         <h3>Entra con tu cuenta del juego</h3>
         <p>La misma con la que juegas. Así tu caballo queda directo en tu cuenta.</p>
@@ -763,7 +772,9 @@
             <button id="boton_entrar" class="boton-oro" type="submit">ENTRAR</button>
         </form>
         <button id="boton_olvide_clave" class="enlace" type="button">Olvidé mi clave</button>
+        <button id="boton_cerrar_entrada" class="enlace" type="button">Cancelar</button>
         <div id="aviso_entrada" class="aviso"></div>
+    </div>
     </div>
 
 
@@ -1290,34 +1301,25 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     // ---------- AJUSTES (se cambian aquí) ----------
     const DIRECCION_COBRADOR = "https://cobrador-pagos-bdg.brisasdegloriaoficial.workers.dev/crear-cobro";
-    // ----- VALOR AJUSTABLE: oferta de lanzamiento 2x1 (true = se escogen 2 caballos; false = 1) -----
-    const OFERTA_2X1 = false;   // 31-dic: desaparece la oferta 2x1
     const BASE_COBRADOR = DIRECCION_COBRADOR.replace("/crear-cobro", "");
     // ----- TIPOS DE CABALLO (deben ser iguales a los del cobrador) -----
     const OPCIONES = {
         pista: ["grama", "arena"], distancia: ["cortas", "medianas", "largas"], estilo: ["puntero", "acechador", "fondista", "rematador"],
         clima: ["seco", "lluvia", "nieve"], condicion: ["normal", "mojada", "restos de nieve"], horario: ["diurno", "nocturno"]
     };
-    const NOMBRE_SEGMENTO = { pista: "Pista", distancia: "Distancias", estilo: "Estilo", clima: "Clima", condicion: "Condición de pista", horario: "Horario" };
     // 31-dic-2026 (Javier): todos corren en todo; lo que cambia son los FRENOS: [al empezar, con todos los skins], en %.
-    const CORRE_EN_TODO = { pista: { n: 2 }, distancia: { n: 3 }, estilo: { n: 4 }, clima: { n: 3 }, condicion: { sigue_clima: true }, horario: { n: 2 } };
     const TIPOS_CABALLO = {
         // ----- CABALLO GRATIS: uno solo por cuenta (lo entrega el cobrador, no la página) -----
-        gratis:   Object.assign({ nombre: "Básica", precio: 0, gratis: true, frenos: [100, 25] }, CORRE_EN_TODO),
-        plata:    Object.assign({ nombre: "Intermedia", precio: 10, frenos: [50, 25] }, CORRE_EN_TODO),
-        platino:  Object.assign({ nombre: "Avanzada", precio: 20, frenos: [25, 25] }, CORRE_EN_TODO),
-        diamante: Object.assign({ nombre: "Todoterreno", precio: 30, frenos: [0, 0] }, CORRE_EN_TODO)
+        gratis:   Object.assign({ nombre: "Básica", precio: 0, gratis: true, frenos: [100, 25] }),
+        plata:    Object.assign({ nombre: "Intermedia", precio: 10, frenos: [50, 25] }),
+        platino:  Object.assign({ nombre: "Avanzada", precio: 20, frenos: [25, 25] }),
+        diamante: Object.assign({ nombre: "Todoterreno", precio: 30, frenos: [0, 0] })
     };
     function textoFrenos(tp) {
         return !tp.frenos ? "" : tp.frenos[0] === 0 ? "No lo frena nada: ni lluvia, ni nieve, ni viento, ni calor, ni noche, ni arena."
             : tp.frenos[0] === tp.frenos[1] ? "Siente solo el " + tp.frenos[0] + " % de los frenos, desde el primer día."
             : "Siente el " + tp.frenos[0] + " % de los frenos. Con todos los skins baja a " + tp.frenos[1] + "\u00a0%.";
     }
-    // La condición de pista va con el clima (no se escoge aparte).
-    const CONDICION_DEL_CLIMA = { seco: "normal", lluvia: "mojada", nieve: "restos de nieve" };
-    // Tipo futuro: se muestra cerrado, con incógnita.
-    const TIPO_INCOGNITA = "Imperial";
-    const CABALLOS_POR_COMPRA = OFERTA_2X1 ? 2 : 1;
     // "valor" es lo que recibe el cobrador; "nombre" y "estilo" es lo que ve el jugador.
     // Para agregar una raza nueva, se agrega un renglón.
     const RAZAS_A_LA_VENTA = [
@@ -1411,28 +1413,9 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
 
     const $ = (id) => document.getElementById(id);
     let jugador = null;
-    let tipoEscogido = "plata";
-    let caballoActivo = 0;
-    let caballos = [];
-    let codigoActivo = null;                 // (22-dic) código que se está canjeando: { codigo, clase, nombre_clase, tipo, versatilidad }
     function fechaLarga(iso) {
         const f = new Date(iso);
         return isNaN(f) ? "" : f.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
-    }
-    function caballoNuevo() { return { raza: "", segmentos: {} }; }
-    function reiniciarCaballos() {
-        caballos = Array.from({ length: TIPOS_CABALLO[tipoEscogido].gratis ? 1 : CABALLOS_POR_COMPRA }, caballoNuevo);
-        caballos.forEach((c) => Object.keys(OPCIONES).forEach((s) => { c.segmentos[s] = valorInicial(s); }));
-        caballoActivo = 0;
-    }
-    function reglaDe(s) { return TIPOS_CABALLO[tipoEscogido][s]; }
-    function condicionDe(climas) { return OPCIONES.condicion.filter((x) => climas.some((cl) => CONDICION_DEL_CLIMA[cl] === x)); }
-    function valorInicial(s) {
-        const r = reglaDe(s), op = OPCIONES[s];
-        if (r.sigue_clima) return condicionDe(valorInicial("clima"));
-        if (r.fijo) return r.fijo.slice();
-        if (r.n >= op.length) return op.slice();
-        return r.incluye ? [r.incluye] : [];
     }
     $("defs_dibujos").innerHTML = DEFS_DIBUJOS;
     document.querySelectorAll("img[data-moneda]").forEach((i) => { i.src = IMAGENES["moneda_" + i.dataset.moneda]; });
@@ -1459,110 +1442,13 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         return "Algo falló. Intenta de nuevo en un momento.";
     }
 
-    // ---------- razas ----------
-    $("razas").innerHTML = RAZAS_A_LA_VENTA.map((r, i) =>
-        '<button class="raza ' + r.color + '" type="button" data-raza="' + r.valor + '" aria-label="Raza ' + r.nombre + '">' +
-        '<div class="foto" style="background-image:url(' + r.foto + ");background-position:" + r.encuadre + '"></div>' +
-        '<div class="rotulo">' + r.nombre + "<small>Cualquier estilo</small></div></button>").join("");
-    $("razas").addEventListener("click", (ev) => {
-        const b = ev.target.closest("button[data-raza]");
-        if (!b) return;
-        caballos[caballoActivo].raza = b.dataset.raza;
-        pintarCompra();
-    });
-
-    // ---------- tipos, pestañas y segmentos ----------
-    $("tipos").innerHTML = Object.entries(TIPOS_CABALLO).map(([clave, tp]) =>
-        (tp.gratis ? '<button class="tipo gratis" type="button" data-tipo="' + clave + '">GRATIS<small>1 por cuenta</small></button>'
-                  : '<button class="tipo" type="button" data-tipo="' + clave + '">' + tp.nombre + "<small>" + tp.precio + " Gloria</small></button>")).join("") +
-        '<button class="tipo incognita" type="button" disabled>' + TIPO_INCOGNITA + " 🔒<small>? Gloria</small></button>";
-    $("tipos").addEventListener("click", (ev) => {
-        const b = ev.target.closest("button[data-tipo]");
-        if (!b) return;
-        tipoEscogido = b.dataset.tipo;
-        codigoActivo = null;                 // escogió otra cosa: el código no se gasta, lo puede escribir otra vez
-        reiniciarCaballos();
-        pintarCompra();
-    });
-    $("pestanas").addEventListener("click", (ev) => {
-        const b = ev.target.closest("button[data-caballo]");
-        if (!b) return;
-        caballoActivo = Number(b.dataset.caballo);
-        pintarCompra();
-    });
-    $("segmentos").addEventListener("click", (ev) => {
-        const b = ev.target.closest("button[data-seg]");
-        if (!b || b.classList.contains("fijo")) return;
-        const s = b.dataset.seg, o = b.dataset.op, r = reglaDe(s);
-        let lista = caballos[caballoActivo].segmentos[s].slice();
-        if (lista.includes(o)) {
-            if (o !== r.incluye) lista = lista.filter((x) => x !== o);
-        } else {
-            lista.push(o);
-            // si se pasa de la cuenta, sale la más vieja (nunca la que siempre va)
-            while (lista.length > r.n) { const i = lista.findIndex((x) => x !== r.incluye); lista.splice(i, 1); }
-        }
-        // dos grupos de distancia van juntos solo si son vecinos: si quedan cortas y largas, la otra se cambia por medianas
-        if (s === "distancia" && r.n === 2 && lista.length === 2 && !lista.includes("medianas")) lista = [o, "medianas"];
-        caballos[caballoActivo].segmentos[s] = OPCIONES[s].filter((x) => lista.includes(x));
-        if (s === "clima") caballos[caballoActivo].segmentos.condicion = condicionDe(caballos[caballoActivo].segmentos.clima);
-        pintarCompra();
-    });
-    function pintarCompra() {
-        const tp = TIPOS_CABALLO[tipoEscogido];
-        $("boton_pagar").innerHTML = codigoActivo ? 'CANJEAR <small>' + codigoActivo.nombre_clase.toUpperCase() + '</small>'
-            : tp.gratis ? 'GRATIS <small>RECLAMAR</small>'
-            : '<span id="precio_producto">' + tp.precio + '</span> GLORIA <small>COMPRAR</small>';
-        document.querySelector(".cinta").classList.toggle("oculto", !!tp.gratis);
-        document.querySelector(".promo-lanzamiento").classList.toggle("oculto", !!tp.gratis);
-        document.querySelector(".pago").textContent = codigoActivo
-            ? "Con tu " + codigoActivo.nombre_clase + " te llevas un caballo " + nombreTipo(codigoActivo.versatilidad) + ". Escoge bien: el código sirve una sola vez."
-            : tp.gratis
-            ? "Un caballo gratis por cuenta, para que pruebes el juego. Escoge bien: se reclama una sola vez."
-            : "Se descuenta de tu saldo de Gloria. ¿No tienes suficiente? Recárgala en Mi Stud (1 Gloria = $1). Las compras son definitivas.";
-        document.querySelectorAll(".tipo").forEach((x) => x.classList.toggle("activo", x.dataset.tipo === tipoEscogido));
-        $("pestanas").innerHTML = caballos.length < 2 ? "" : caballos.map((c, i) =>
-            '<button class="pestana' + (i === caballoActivo ? " activa" : "") + '" type="button" data-caballo="' + i + '">Caballo ' + (i + 1) +
-            (i === 1 ? " (regalo 2x1)" : "") + (c.raza ? " ✓" : "") + "</button>").join("");
-        const c = caballos[caballoActivo];
-        document.querySelectorAll(".raza").forEach((x) => {
-            x.classList.toggle("escogida", x.dataset.raza === c.raza);
-            x.dataset.marca = "✓";
-        });
-        $("texto_eleccion").textContent = caballos.length > 1 ? "2. Escoge la raza del caballo " + (caballoActivo + 1) : "2. Escoge su raza";
-        // un código de los de antes puede traer un tipo que ya no se vende: se muestra igual
-        $("segmentos").innerHTML = '<div class="segmento"><b>Dónde corre</b><div class="chips"><span class="chip si fijo">Todas las distancias</span><span class="chip si fijo">Grama y arena</span>' +
-            '<span class="chip si fijo">Todos los climas</span><span class="chip si fijo">Día y noche</span></div></div>' +
-            '<div class="segmento"><b>Frenos</b><p style="margin:6px 0 0">' + textoFrenos(tp) + "</p></div>";
-    }
-    function faltaEscoger() {
-        for (let i = 0; i < caballos.length; i++) {
-            const c = caballos[i];
-            if (!c.raza) return caballos.length > 1 ? "Escoge la raza del caballo " + (i + 1) + "." : "Escoge la raza de tu caballo.";
-            for (const s of Object.keys(OPCIONES)) {
-                const r = reglaDe(s);
-                if (!r.fijo && !r.sigue_clima && r.n < OPCIONES[s].length && c.segmentos[s].length !== r.n)
-                    return "Caballo " + (i + 1) + ": en " + NOMBRE_SEGMENTO[s].toLowerCase() + " escoge " + r.n + ".";
-                if (s === "distancia" && c.segmentos[s].length === 2 && !c.segmentos[s].includes("medianas"))
-                    return "Caballo " + (i + 1) + ": las distancias van juntas solo si son vecinas (cortas con medianas, o medianas con largas).";
-            }
-        }
-        return "";
-    }
-    reiniciarCaballos();
-    pintarCompra();
-
-
     // =====================================================================
     // ---------- VITRINA DE CABALLOS (13-dic-2026) ----------
-    // Muestra cada combinación posible de cada versatilidad y cada raza, ya armada,
-    // para que la gente vea lo que hace cada caballo. "ELEGIR ESTE" llena el armador
-    // de abajo (la compra sigue igual, por el cobrador).
+    // Un cuadro por precio. La raza se cambia ahí mismo, y ahí mismo se compra:
+    // COMPRAR -> (entrar, si hace falta) -> confirmar -> listo. Sin moverse de sitio.
     // =====================================================================
-    // ----- VALORES AJUSTABLES -----
-    const VT_POR_PAGINA = 12;                                         // tarjetas que se muestran cada vez
-    const VT_ORDEN_VERSATILIDAD = ["diamante", "platino", "plata", "gratis"];  // la de arriba sale primero
-    const VT_ORDEN_RAZA = ["Americano", "Árabe", "Cuarto de Milla", "Inglés"];       // prioridad: Americano y Árabe
+    // ----- VALORES AJUSTABLES: orden de los cuadros y raza con que se abre cada uno -----
+    const VT_ORDEN = [["gratis", "Americano"], ["plata", "Árabe"], ["platino", "Cuarto de Milla"], ["diamante", "Inglés"]];
     // Potencias: nombre, pieza del equipo y para qué sirve.
     const VT_POTENCIAS = [
         { clave: "remate",      nombre: "Contra la ventolera", pieza: "Fusta / látigo",      dibujo: "latigo",     texto: "El empujón que rompe el viento en contra." },
@@ -1581,12 +1467,6 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     function vtIcono(p, metal, tam) {
         return vtConImagenes ? '<img src="' + VT_IMAGEN_POTENCIA[p.clave] + '" alt="">' : dibujo(p.dibujo, metal, tam);
     }
-    // Estilo que mejor le va a cada grupo de distancias (para ordenar las mejores combinaciones primero).
-    const VT_AFINIDAD = { puntero: ["cortas"], acechador: ["medianas"], fondista: ["largas"], rematador: ["medianas", "largas"] };
-    const VT_PALABRA = { grama: "Grama", arena: "Arena", cortas: "Cortas", medianas: "Medianas", largas: "Largas",
-        puntero: "Puntero", acechador: "Acechador", fondista: "Fondista", rematador: "Rematador",
-        seco: "Seco", lluvia: "Lluvia", nieve: "Nieve", diurno: "Día", nocturno: "Noche" };
-
     // Dibujo de las herraduras (en el mismo estilo de los demás dibujos del equipo).
     if (!DIBUJOS.herraduras) DIBUJOS.herraduras = `
       <path d="M27 17 C19 50 29 80 48 80 C67 80 77 50 69 17" fill="none" stroke="{MD}" stroke-width="19" stroke-linecap="round"/>
@@ -1595,177 +1475,151 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
       <g fill="{MD}"><circle cx="25.5" cy="33" r="2.3"/><circle cx="26.5" cy="49" r="2.3"/><circle cx="32" cy="64" r="2.3"/>
       <circle cx="70.5" cy="33" r="2.3"/><circle cx="69.5" cy="49" r="2.3"/><circle cx="64" cy="64" r="2.3"/></g>`;
 
-    function vtGrupos(op, n) {                 // todas las maneras de escoger n opciones (en orden)
-        if (n >= op.length) return [op.slice()];
-        const out = [];
-        (function rec(i, acc) {
-            if (acc.length === n) { out.push(acc.slice()); return; }
-            for (let k = i; k < op.length; k++) { acc.push(op[k]); rec(k + 1, acc); acc.pop(); }
-        })(0, []);
-        return out;
-    }
-    function vtOpcionesDe(tipo, s) {
-        const r = TIPOS_CABALLO[tipo][s], op = OPCIONES[s];
-        if (r.fijo) return [r.fijo.slice()];
-        let g = vtGrupos(op, r.n);
-        if (r.incluye) g = g.filter((x) => x.includes(r.incluye));
-        if (s === "distancia" && r.n === 2) g = g.filter((x) => x.includes("medianas"));   // solo grupos vecinos
-        return g;
-    }
-    function vtCombinaciones(tipo) {
-        let lista = [{}];
-        for (const s of ["pista", "distancia", "estilo", "clima", "horario"]) {
-            const nuevas = [];
-            for (const base of lista) for (const o of vtOpcionesDe(tipo, s)) nuevas.push(Object.assign({}, base, { [s]: o }));
-            lista = nuevas;
-        }
-        lista.forEach((c) => { c.condicion = condicionDe(c.clima); });
-        return lista;
-    }
-    function vtPuntaje(raza, seg) {
-        let p = 0;
-        seg.estilo.forEach((e) => {
-            seg.distancia.forEach((d) => { if ((VT_AFINIDAD[e] || []).includes(d)) p += 1; });
-        });
-        return p;
-    }
-    // Arma la vitrina: cada versatilidad × cada combinación × cada raza.
-    const VT_CABALLOS = [], vtPorTipo = [];
-    VT_ORDEN_VERSATILIDAD.forEach((tipo) => {
-        if (!TIPOS_CABALLO[tipo]) return;
-        const combos = vtCombinaciones(tipo);
-        // una lista por raza (mejores combinaciones primero) y luego se turnan las razas,
-        // arrancando cada precio por una raza distinta, para que la vitrina se vea variada
-        const porRaza = VT_ORDEN_RAZA.map((valorRaza) => RAZAS_A_LA_VENTA.find((r) => r.valor === valorRaza)).filter(Boolean)
-            .map((raza) => combos.map((seg, iCombo) => ({ tipo, raza, seg, puntaje: vtPuntaje(raza, seg), iCombo }))
-                .sort((a, b) => b.puntaje - a.puntaje || a.iCombo - b.iCombo));
-        const arranque = vtPorTipo.length % porRaza.length, deEsta = [];
-        for (let i = 0; porRaza.some((l) => i < l.length); i++)
-            for (let k = 0; k < porRaza.length; k++) { const l = porRaza[(arranque + k) % porRaza.length]; if (i < l.length) deEsta.push(l[i]); }
-        vtPorTipo.push(deEsta);
-    });
-    // Se intercalan las versatilidades (uno de cada precio por turno), para que desde el principio se vea todo el abanico.
-    for (let i = 0; vtPorTipo.some((l) => i < l.length); i++)
-        vtPorTipo.forEach((l) => { if (i < l.length) { l[i].id = VT_CABALLOS.length; VT_CABALLOS.push(l[i]); } });
+    const vtRazaEnlace = new URLSearchParams(location.search).get("raza");
+    const vtRazaPedida = RAZAS_A_LA_VENTA.find((r) => r.nombre === vtRazaEnlace || r.valor === vtRazaEnlace);
+    // paso: ver · entrar · confirmar · falta · espera · listo · error
+    const vtCuadro = {};
+    VT_ORDEN.forEach(([tipo, raza]) => { vtCuadro[tipo] = { raza: vtRazaPedida ? vtRazaPedida.valor : raza, paso: "ver", texto: "" }; });
+    let vtSaldo = null;                      // Gloria del jugador (null = todavía no se sabe)
+    const vtNumero = (n) => Number(n || 0).toLocaleString("es", { maximumFractionDigits: 2 });
+    const vtSeguro = (t) => String(t).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[x]);
 
-    // ---------- filtros ----------
-    const vtFiltro = { tipo: "", raza: "", distancia: "", estilo: "", pista: "", clima: "", horario: "" };
-    let vtMasAbierto = false;
-    let vtMostrando = VT_POR_PAGINA;
-    const VT_FILAS = [
-        { clave: "tipo", nombre: "Precio", ops: VT_ORDEN_VERSATILIDAD.slice().reverse().filter((t) => TIPOS_CABALLO[t]).map((t) => [t, (TIPOS_CABALLO[t].gratis ? "Gratis" : TIPOS_CABALLO[t].precio) + " · " + TIPOS_CABALLO[t].nombre]) },
-        { clave: "raza", nombre: "Raza", ops: VT_ORDEN_RAZA.map((v) => [v, (RAZAS_A_LA_VENTA.find((r) => r.valor === v) || { nombre: v }).nombre]) }
-    ];
-    function vtFila(f) {
-        return '<div class="fila"><b>' + f.nombre + "</b>" +
-            '<button type="button" class="chip' + (vtFiltro[f.clave] ? "" : " si") + '" data-vtf="' + f.clave + '" data-vtv="">Todos</button>' +
-            f.ops.map(([v, t]) => '<button type="button" class="chip' + (vtFiltro[f.clave] === v ? " si" : "") + '" data-vtf="' + f.clave + '" data-vtv="' + v + '">' + t + "</button>").join("") +
-            "</div>";
+    function vtPaso(tipo) {                  // lo que va en la parte de abajo del cuadro
+        const tp = TIPOS_CABALLO[tipo], c = vtCuadro[tipo], raza = nombreRaza(c.raza);
+        const b = (que, texto, clase) => '<button type="button" class="' + (clase || "vt-oro") + '" data-hacer="' + que + '">' + texto + "</button>";
+        if (c.paso === "entrar") return '<div class="vt-entrada"></div>';
+        if (c.paso === "confirmar") return '<p class="vt-pregunta">' + (tp.gratis ? "¿Te llevas este <b>" + raza + "</b>?<small>Es uno solo por cuenta.</small>"
+                : "¿Compras este <b>" + raza + "</b> por <b>" + tp.precio + " Gloria</b>?<small>" +
+                  (vtSaldo === null ? "" : "Tienes " + vtNumero(vtSaldo) + " · después: " + vtNumero(vtSaldo - tp.precio) + ".<br>") + "La compra es definitiva.</small>") + "</p>" +
+            b("si", tp.gratis ? "SÍ, LO QUIERO" : "SÍ, COMPRAR") + b("no", "NO", "vt-linea");
+        if (c.paso === "falta") { const falta = Math.ceil((tp.precio - vtSaldo) * 100) / 100;
+            return '<p class="vt-pregunta">Te faltan <b>' + vtNumero(falta) + " Gloria</b><small>Tienes " + vtNumero(vtSaldo) + ". 1 Gloria = $1.</small></p>" +
+            '<label class="vt-monto">Recargar <input type="number" min="0" step="1" inputmode="decimal" value="' + Math.ceil(falta) + '" aria-label="Gloria a recargar"> Gloria</label>' +
+            b("recargar", "RECARGAR") + b("no", "AHORA NO", "vt-linea") + (c.texto ? '<p class="vt-mal">' + vtSeguro(c.texto) + "</p>" : ""); }
+        if (c.paso === "espera") return '<p class="vt-pregunta">' + vtSeguro(c.texto) + "</p>";
+        if (c.paso === "listo") return '<p class="vt-listo">¡LISTO!<small>Tu ' + raza + " <b>" + vtSeguro(c.texto) + "</b> ya es tuyo." +
+            (vtSaldo === null ? "" : "<br>Tu saldo: " + vtNumero(vtSaldo) + " Gloria.") + "</small></p>" + b("stud", "VER EN MI STUD") + b("no", "SEGUIR AQUÍ", "vt-linea");
+        return (c.paso === "error" ? '<p class="vt-mal">' + vtSeguro(c.texto) + "</p>" : "") +
+            b("comprar", tp.gratis ? "LLÉVALO GRATIS" : "COMPRAR · " + tp.precio + " GLORIA");
     }
-    function vtPintarFiltros() {
-        const hayFiltro = Object.values(vtFiltro).some(Boolean);
-        $("vt_filtros").innerHTML = VT_FILAS.filter((f) => !f.mas).map(vtFila).join("") +
-            '<div class="vt-fila-botones">' +
-            (hayFiltro ? '<button type="button" class="vt-limpiar" id="vt_limpiar">Quitar filtros</button>' : "") + "</div>";
-    }
-    function vtPasa(c) {
-        if (vtFiltro.tipo && c.tipo !== vtFiltro.tipo) return false;
-        if (vtFiltro.raza && c.raza.valor !== vtFiltro.raza) return false;
-        if (vtFiltro.distancia && !c.seg.distancia.includes(vtFiltro.distancia)) return false;
-        if (vtFiltro.estilo && !c.seg.estilo.includes(vtFiltro.estilo)) return false;
-        if (vtFiltro.pista && !c.seg.pista.includes(vtFiltro.pista)) return false;
-        if (vtFiltro.clima && !c.seg.clima.includes(vtFiltro.clima)) return false;
-        if (vtFiltro.horario && !c.seg.horario.includes(vtFiltro.horario)) return false;
-        return true;
-    }
-    function vtTarjeta(c) {
-        const tp = TIPOS_CABALLO[c.tipo];
-        const f = tp.frenos, barra = (n) => '<span style="display:block;height:8px;border-radius:6px;background:#2a2f3d;margin-top:4px"><i style="display:block;height:8px;border-radius:6px;width:' + n + '%;background:' + (n ? "#e8864a" : "#39ff88") + '"></i></span>';
-        return '<article class="vt-card vt-t-' + (c.tipo === "gratis" ? "cobre" : c.tipo) + '">' +
-            '<div class="vt-foto"><img loading="lazy" src="' + c.raza.foto + '" alt="Caballo ' + c.raza.nombre + '">' +
+    function vtTarjeta(tipo) {
+        const tp = TIPOS_CABALLO[tipo], c = vtCuadro[tipo], r = RAZAS_A_LA_VENTA.find((x) => x.valor === c.raza), f = tp.frenos;
+        const fijo = ["espera", "listo"].includes(c.paso) ? " disabled" : "";
+        return '<div class="vt-foto"><img src="' + r.foto + '" alt="Caballo ' + r.nombre + '">' +
             '<span class="vt-badge">' + tp.nombre.toUpperCase() + "</span>" +
             '<span class="vt-precio">' + (tp.gratis ? "GRATIS" : tp.precio + " <small>GLORIA</small>") + "</span></div>" +
-            '<div class="vt-cuerpo"><h4>' + c.raza.nombre + "</h4>" +
-            '<p class="vt-estilo">Corre en todo</p>' +
-            '<p class="vt-gancho">' + textoFrenos(tp) + "</p>" +
-            '<ul class="vt-donde">' +
-            '<li style="display:block"><b>Frenos al empezar: ' + f[0] + " %</b>" + barra(f[0]) + "</li>" +
-            '<li style="display:block"><b>Con todos los skins: ' + f[1] + " %</b>" + barra(f[1]) + "</li></ul>" +
-            '<div class="vt-botones"><button type="button" class="vt-oro" data-vt="' + c.id + '">' + (tp.gratis ? "LLÉVALO GRATIS" : "ELEGIR ESTE") + "</button>" +
-            (f[0] > f[1] ? '<button type="button" class="vt-linea" data-vtpot="1">VER LOS SKINS</button>' : "") +
-            "</div></div></article>";
+            '<div class="vt-cuerpo"><h4>' + r.nombre + (c.paso === "entrar" ? " · " + (tp.gratis ? "Gratis" : tp.precio + " Gloria") : "") + "</h4>" +
+            '<div class="vt-razas" role="group" aria-label="Raza">' + RAZAS_A_LA_VENTA.map((x) =>
+                '<button type="button" data-raza="' + x.valor + '" class="' + (x.valor === c.raza ? "si" : "") + '" title="' + x.nombre + '" aria-label="' + x.nombre + '" aria-pressed="' + (x.valor === c.raza) + '"' + fijo +
+                ' style="background-image:url(' + x.foto + ')"></button>').join("") + "</div>" +
+            '<p class="vt-frenos"><b>Frenos: ' + f[0] + " %</b><i><u style=\"width:" + f[0] + '%"></u></i><small>' +
+                (f[0] === 0 ? "No lo frena nada." : f[0] === f[1] ? "Desde el primer día." : "Con todos los skins: " + f[1] + " %.") + "</small></p>" +
+            '<div class="vt-botones">' + vtPaso(tipo) + "</div></div>";
     }
-    function vtPintar() {
-        const lista = VT_CABALLOS.filter(vtPasa);
-        $("vt_grilla").innerHTML = lista.length ? lista.slice(0, vtMostrando).map(vtTarjeta).join("")
-            : '<p class="vt-vacio">No hay caballos con esa combinación. Prueba otro filtro o ármalo a tu gusto.</p>';
-        $("vt_mas").classList.toggle("oculto", lista.length <= vtMostrando);
+    function vtPintar(tipo) {                // sin tipo: todos los cuadros
+        vtPintarSaldo();
+        if ($("vt_grilla").contains($("pantalla_entrada"))) guardarEntrada();
+        if (!$("vt_grilla").children.length) $("vt_grilla").innerHTML = VT_ORDEN.map(([t]) =>
+            '<article class="vt-card vt-t-' + (t === "gratis" ? "cobre" : t) + '" data-cuadro="' + t + '"></article>').join("");
+        (tipo ? [tipo] : VT_ORDEN.map((x) => x[0])).forEach((t) => {
+            const e = document.querySelector('[data-cuadro="' + t + '"]');
+            e.innerHTML = vtTarjeta(t);
+            e.classList.toggle("activo", !["ver", "error"].includes(vtCuadro[t].paso));
+            e.classList.toggle("conentrada", vtCuadro[t].paso === "entrar");
+        });
+        const conEntrada = VT_ORDEN.map((x) => x[0]).find((t) => vtCuadro[t].paso === "entrar");
+        if (conEntrada) {
+            document.querySelector('[data-cuadro="' + conEntrada + '"] .vt-entrada').appendChild($("pantalla_entrada"));
+            $("pantalla_entrada").classList.remove("oculto", "ventanita");
+        }
     }
+    function vtPintarSaldo() { $("barra_saldo").innerHTML = vtSaldo === null ? "Sesión iniciada" : "Tu saldo: <b>" + vtNumero(vtSaldo) + " Gloria</b>"; }
+    function vtIr(tipo, paso, texto) {
+        // un solo cuadro abierto a la vez (el que está comprando no se toca)
+        VT_ORDEN.forEach(([t]) => { if (t !== tipo && vtCuadro[t].paso !== "ver" && vtCuadro[t].paso !== "espera") { vtCuadro[t].paso = "ver"; vtPintar(t); } });
+        vtCuadro[tipo].paso = paso; vtCuadro[tipo].texto = texto || "";
+        vtPintar(tipo);
+    }
+    // ---------- la entrada: en el cuadro del caballo, o en ventanita para lo demás ----------
+    function guardarEntrada() {
+        $("pantalla_entrada").classList.add("oculto");
+        $("pantalla_entrada").classList.remove("ventanita");
+        $("entrada_casa").appendChild($("pantalla_entrada"));
+        aviso("aviso_entrada", "");
+    }
+    function pedirEntrada() {
+        VT_ORDEN.forEach(([t]) => { if (vtCuadro[t].paso === "entrar") vtIr(t, "ver"); });
+        $("pantalla_entrada").classList.remove("oculto");
+        $("pantalla_entrada").classList.add("ventanita");
+        $("entrada_correo").focus();
+    }
+    $("boton_cerrar_entrada").addEventListener("click", () => {
+        const t = VT_ORDEN.map((x) => x[0]).find((x) => vtCuadro[x].paso === "entrar");
+        if (t) vtIr(t, "ver"); else guardarEntrada();
+    });
+    // ---------- comprar ----------
+    async function vtSeguir(tipo) {          // ya entró: se confirma, o se dice cuánto falta
+        const tp = TIPOS_CABALLO[tipo];
+        if (!tp.gratis) { vtIr(tipo, "espera", "Revisando tu saldo…"); await cargarSaldo(); }
+        vtIr(tipo, !tp.gratis && vtSaldo !== null && vtSaldo < tp.precio ? "falta" : "confirmar");
+    }
+    async function vtComprar(tipo) {
+        const tp = TIPOS_CABALLO[tipo], c = vtCuadro[tipo];
+        if (c.paso !== "confirmar") return;  // un doble toque no compra dos veces
+        vtIr(tipo, "espera", tp.gratis ? "Reclamando tu caballo…" : "Comprando tu caballo…");
+        const caballo = { raza: c.raza, segmentos: Object.fromEntries(Object.keys(OPCIONES).map((k) => [k, OPCIONES[k].slice()])) };
+        try {
+            const d = tp.gratis ? await pedirAlCobrador("/caballo-gratis", { caballo: caballo })
+                : await pedirAlCobrador("/comprar-caballo", { tipo: tipo, caballos: [caballo] });
+            if (!tp.gratis) { vtSaldo = Number(d.saldo_gloria || 0); $("saldo_gloria").textContent = vtNumero(vtSaldo); }
+            vtIr(tipo, "listo", tp.gratis ? d.codigo : d.codigos[0]);
+            cargarStud();
+        } catch (e) {
+            vtIr(tipo, "error", e instanceof TypeError ? "Se cortó la conexión. Mira en Mi Stud si tu caballo ya está antes de intentarlo otra vez."
+                : e.message || "No se pudo completar. Intenta de nuevo.");
+        }
+    }
+    async function vtRecargar(tipo, monto) {
+        if (!(monto > 0)) { vtIr(tipo, "falta", "Escribe cuánto quieres recargar."); return; }
+        vtIr(tipo, "espera", "Preparando tu recarga…");
+        try {
+            const d = await pedirAlCobrador("/crear-recarga", { monto: monto });
+            if (!d.enlace_pago) throw new Error("No se pudo preparar la recarga.");
+            location.href = d.enlace_pago;
+        } catch (e) { vtIr(tipo, "falta", e.message || "No se pudo preparar la recarga. Intenta de nuevo."); }
+    }
+    $("vt_grilla").addEventListener("click", (ev) => {
+        const cuadro = ev.target.closest("[data-cuadro]");
+        if (!cuadro) return;
+        const tipo = cuadro.dataset.cuadro, r = ev.target.closest("button[data-raza]"), h = ev.target.closest("button[data-hacer]");
+        if (r) { vtCuadro[tipo].raza = r.dataset.raza; if (vtCuadro[tipo].paso === "error") vtCuadro[tipo].paso = "ver"; if (vtCuadro[tipo].paso === "entrar") vtCuadro[tipo].paso = "ver"; vtPintar(tipo); return; }
+        if (!h) return;
+        const que = h.dataset.hacer;
+        if (que === "comprar") { if (jugador) vtSeguir(tipo); else vtIr(tipo, "entrar"); }
+        if (que === "si") vtComprar(tipo);
+        if (que === "no") vtIr(tipo, "ver");
+        if (que === "stud") { vtIr(tipo, "ver"); abrirStud(); }
+        if (que === "recargar") vtRecargar(tipo, Number(cuadro.querySelector(".vt-monto input").value));
+    });
     function vtPintarPotencias() {
         $("vt_pot_lista").innerHTML = VT_POTENCIAS.map((p) =>
             '<div class="vt-pot-item">' + vtIcono(p, "oro", 40) + "<div><b>" + p.nombre + "</b><i>" + p.pieza + "</i><small>" + p.texto + "</small></div></div>").join("");
     }
     vtPintarPotencias();
-    const vtRazaEnlace = new URLSearchParams(location.search).get("raza");
-    const vtRazaPedida = (RAZAS_A_LA_VENTA.find((r) => r.nombre === vtRazaEnlace) || { valor: vtRazaEnlace }).valor;
-    if (vtRazaPedida && VT_ORDEN_RAZA.includes(vtRazaPedida)) vtFiltro.raza = vtRazaPedida;
-    vtPintarFiltros();
     vtPintar();
     // si las seis imágenes de las potencias están en la página, se usan en vez de los dibujos
     Promise.all(Object.values(VT_IMAGEN_POTENCIA).map((src) => new Promise((ok) => {
         const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = src;
     }))).then((r) => { if (r.every(Boolean)) { vtConImagenes = true; vtPintarPotencias(); vtPintar(); } });
 
-    $("vt_filtros").addEventListener("toggle", (ev) => {
-        if (ev.target.classList && ev.target.classList.contains("vt-mas-filtros")) vtMasAbierto = ev.target.open;
-    }, true);
-    $("vt_filtros").addEventListener("click", (ev) => {
-        if (ev.target.closest("#vt_limpiar")) {
-            Object.keys(vtFiltro).forEach((k) => { vtFiltro[k] = ""; });
-            vtMostrando = VT_POR_PAGINA; vtPintarFiltros(); vtPintar(); return;
-        }
-        const b = ev.target.closest("button[data-vtf]");
-        if (!b) return;
-        vtFiltro[b.dataset.vtf] = b.dataset.vtv;
-        vtMostrando = VT_POR_PAGINA;
-        vtPintarFiltros();
-        vtPintar();
-    });
-    $("vt_mas").addEventListener("click", () => { vtMostrando += VT_POR_PAGINA; vtPintar(); });
-    $("vt_ir_vitrina").addEventListener("click", () => $("vt_filtros").scrollIntoView({ behavior: "smooth", block: "start" }));
-    $("vt_ir_armar").addEventListener("click", () => $("seccion_caballos").scrollIntoView({ behavior: "smooth", block: "start" }));
     $("vt_ver_equipo").addEventListener("click", () => {
         const b = document.querySelector('button[data-categoria="equipo"]');
         if (b) b.click();
     });
 
-    // ELEGIR ESTE / LLÉVALO GRATIS: llena el armador con ese caballo y baja hasta allá
-    function vtElegir(c, tipo) {
-        // (22-dic) con un código puesto, un caballo de esa misma versatilidad se arma para el código
-        if (codigoActivo && tipo === codigoActivo.tipo) tipo = "codigo";
-        else codigoActivo = null;
-        if (tipoEscogido !== tipo) { tipoEscogido = tipo; reiniciarCaballos(); }
-        const destino = caballos[caballoActivo];
-        destino.raza = c.raza.valor;
-        Object.keys(OPCIONES).forEach((s) => { destino.segmentos[s] = (c.seg[s] || valorInicial(s)).slice(); });
-        const libre = caballos.findIndex((x) => !x.raza);
-        let texto = "✓ Listo: " + c.raza.nombre + " " + (codigoActivo ? "con tu código" : TIPOS_CABALLO[tipo].gratis ? "gratis" : TIPOS_CABALLO[tipo].nombre) + ".";
-        if (libre >= 0) { caballoActivo = libre; texto += " Ahora escoge tu caballo " + (libre + 1) + "."; }
-        pintarCompra();
-        $("vt_aviso_armar").textContent = texto;
-        $("seccion_caballos").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    $("vt_grilla").addEventListener("click", (ev) => {
-        const e = ev.target.closest("button[data-vt]");
-        if (e) { vtElegir(VT_CABALLOS[Number(e.dataset.vt)], VT_CABALLOS[Number(e.dataset.vt)].tipo); return; }
-        if (ev.target.closest("button[data-vtpot]")) $("vt_potencias").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
     // "Cómo funciona" está recogido: el enlace del menú lo abre
     document.querySelectorAll('a[href="#como_funciona"]').forEach((a) => a.addEventListener("click", () => { $("como_det").open = true; }));
     if (location.hash === "#como_funciona") $("como_det").open = true;
-    // si el jugador cambia el armador a mano, se borra el aviso de la vitrina
-    $("tipos").addEventListener("click", () => { $("vt_aviso_armar").textContent = ""; });
-
     // ---------- categorías ----------
     const flecha = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#e6c25a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     $("categorias").innerHTML = CATEGORIAS.map((c) =>
@@ -1791,7 +1645,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
                 '<article class="tile ' + COLOR_EQUIPO[e.metal] + '"><div class="arte" style="display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;padding:6px;">' +
                 Object.keys(PARTES_EQUIPO).map((p) => dibujo(p, COLOR_EQUIPO[e.metal], 44)).join("") + '</div>' +
                 '<div class="info"><b>' + e.nombre + '</b><small>6 piezas · el caballo gratis pasa a sentir el ' + sentir(100, e.alivio) + ' % de los frenos, y el Intermedia el ' + sentir(50, e.alivio) + '\u00a0%</small>' +
-                '<button class="precio" type="button" data-equipo="' + e.metal + '"><img src="' + IMAGENES.moneda_gloria + '" alt="">' + e.precio + ' Gloria</button></div></article>').join("") + "</div>";
+                '<button class="precio" type="button" data-equipo="' + e.metal + '"><img src="' + IMAGENES.moneda_gloria + '" alt="">' + e.precio + ' Gloria</button><button class="equipo-no oculto" type="button" data-equipo-no="1">NO</button></div></article>').join("") + "</div>";
             return html + "</section>";
         }
         html += '<div class="rejilla' + (chico ? " tres" : "") + '">' + ARTICULOS[c.clave].map((a) => tarjeta(a, chico)).join("") + "</div>";
@@ -1803,7 +1657,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (!b) return;
         const clave = b.dataset.categoria;
         document.querySelectorAll(".categoria").forEach((x) => x.classList.toggle("activa", x === b));
-        if (clave === "caballos") { $("seccion_caballos").scrollIntoView({ behavior: "smooth" }); return; }
+        if (clave === "caballos") { $("vitrina").scrollIntoView({ behavior: "smooth" }); return; }
         document.querySelectorAll("[data-seccion]").forEach((s) => s.classList.toggle("oculto", s.dataset.seccion !== clave));
         document.querySelector('[data-seccion="' + clave + '"]').scrollIntoView({ behavior: "smooth" });
     });
@@ -1822,15 +1676,25 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     });
 
     // ---------- comprar equipo de carrera (el precio lo pone el cobrador) ----------
+    function equipoNormal(b) {
+        b.innerHTML = b.dataset.normal; delete b.dataset.seguro;
+        b.nextElementSibling.classList.add("oculto");
+    }
+    document.addEventListener("click", (ev) => { const n = ev.target.closest("button[data-equipo-no]"); if (n) equipoNormal(n.previousElementSibling); });
     document.addEventListener("click", async (ev) => {
         const b = ev.target.closest("button[data-equipo]");
         if (!b) return;
         if (!jugador) {
-            $("pantalla_entrada").classList.remove("oculto");
-            $("pantalla_entrada").scrollIntoView({ behavior: "smooth", block: "center" });
-            avisoFlotante("Entra con tu cuenta del juego para comprar.");
+            pedirEntrada();
             return;
         }
+        if (!b.dataset.seguro) {             // el primer toque pregunta; el segundo compra
+            document.querySelectorAll("button[data-seguro]").forEach(equipoNormal);
+            b.dataset.normal = b.innerHTML; b.dataset.seguro = "1";
+            b.textContent = "SÍ, COMPRAR"; b.nextElementSibling.classList.remove("oculto");
+            return;
+        }
+        equipoNormal(b);
         b.disabled = true;
         try {
             const r = await fetch(BASE_COBRADOR + "/comprar-equipo", {
@@ -1840,7 +1704,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             const d = await r.json();
             if (!d.ok) throw new Error(d.error || "No se pudo completar la compra.");
             avisoFlotante("¡Listo! Tu equipo ya está en Mi Stud.");
-            $("saldo_gloria").textContent = Number(d.saldo_gloria || 0).toLocaleString("es", { maximumFractionDigits: 2 });
+            vtSaldo = Number(d.saldo_gloria || 0); $("saldo_gloria").textContent = vtNumero(vtSaldo); vtPintarSaldo();
             cargarStud();
         } catch (e) {
             avisoFlotante(e.message || "No se pudo completar la compra. Intenta de nuevo.");
@@ -1882,10 +1746,11 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         jugador = usuario;
         $("stud_fuera").classList.toggle("oculto", !!usuario);
         $("stud_dentro").classList.toggle("oculto", !usuario);
-        if (!usuario) { $("barra_jugador").classList.add("oculto"); return; }
-        $("pantalla_entrada").classList.add("oculto");
+        if (!usuario) { $("barra_jugador").classList.add("oculto"); vtSaldo = null; VT_ORDEN.forEach(([t]) => { vtCuadro[t].paso = "ver"; }); vtPintar(); return; }
+        const esperando = VT_ORDEN.map((x) => x[0]).find((t) => vtCuadro[t].paso === "entrar");
+        guardarEntrada();
+        if (esperando) vtSeguir(esperando);
         $("barra_jugador").classList.remove("oculto");
-        aviso("aviso_tienda", "Listo. Escoge tu caballo y pulsa COMPRAR.", "bien");
         cargarSaldo();
         cargarStud();
     });
@@ -2023,8 +1888,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         pintarStud();
     });
     $("boton_entrar_stud").addEventListener("click", () => {
-        $("pantalla_entrada").classList.remove("oculto");
-        $("pantalla_entrada").scrollIntoView({ behavior: "smooth", block: "center" });
+        pedirEntrada();
     });
     $("boton_guardar_stud").addEventListener("click", async () => {
         if (!jugador) return;
@@ -2067,7 +1931,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
             });
             const d = await r.json();
             if (d.ok) {
-                $("saldo_gloria").textContent = Number(d.gloria || 0).toLocaleString("es", { maximumFractionDigits: 2 });
+                vtSaldo = Number(d.gloria || 0); $("saldo_gloria").textContent = vtNumero(vtSaldo); vtPintarSaldo();
                 $("saldo_centi").textContent = Number(d.centi || 0).toLocaleString("es", { maximumFractionDigits: 0 });
             }
         } catch (e) { /* si falla, el saldo se queda como está */ }
@@ -2078,8 +1942,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     });
     $("boton_recargar").addEventListener("click", async () => {
         if (!jugador) {
-            $("pantalla_entrada").classList.remove("oculto");
-            $("pantalla_entrada").scrollIntoView({ behavior: "smooth", block: "center" });
+            pedirEntrada();
             aviso("aviso_recarga", "Entra con tu cuenta del juego y vuelve a pulsar RECARGAR.");
             return;
         }
@@ -2106,7 +1969,7 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
     }
 
     // ---------- Código de Regalo o de Beca (22-dic-2026) ----------
-    // Primero se revisa (no se gasta) y se abre el armador con el caballo que trae; se gasta solo al pulsar CANJEAR.
+    // El canje completo se hace en canjear_codigo.html.
     async function pedirAlCobrador(ruta, datos) {
         const r = await fetch(BASE_COBRADOR + ruta, {
             method: "POST", headers: { "Content-Type": "application/json" },
@@ -2122,97 +1985,8 @@ const IMAGENES = {"moneda_gloria": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg
         if (!escrito) { aviso("aviso_codigo", "Escribe tu código.", "error"); return; }
         // (23-dic) el canje completo se hace en una sola página, con Gloria de guía
         location.href = "/canjear_codigo.html#" + encodeURIComponent(escrito); return;
-        $("boton_usar_codigo").disabled = true;
-        aviso("aviso_codigo", "Revisando tu código…");
-        try {
-            const d = await pedirAlCobrador("/revisar-codigo", { codigo: escrito });
-            if (!TIPOS_CABALLO[d.tipo]) throw new Error("Ese código no sirve. Escríbenos y lo revisamos.");
-            codigoActivo = d;
-            TIPOS_CABALLO.codigo = Object.assign({}, TIPOS_CABALLO[d.tipo], { gratis: true, precio: 0 });
-            tipoEscogido = "codigo";
-            reiniciarCaballos();
-            pintarCompra();
-            aviso("aviso_codigo", "✓ " + d.nombre_clase + ": un caballo " + nombreTipo(d.versatilidad) + ".", "bien");
-            aviso("aviso_tienda", "✓ Código aceptado. Arma tu caballo y pulsa CANJEAR.", "bien");
-            $("vt_aviso_armar").textContent = "";
-            $("seccion_caballos").scrollIntoView({ behavior: "smooth", block: "start" });
-        } catch (e) {
-            aviso("aviso_codigo", e.message || "No se pudo revisar el código. Intenta de nuevo.", "error");
-        }
-        $("boton_usar_codigo").disabled = false;
     });
     $("codigo_caballo").addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); $("boton_usar_codigo").click(); } });
-    async function canjearCodigo() {
-        aviso("aviso_tienda", "Canjeando tu código…");
-        try {
-            const d = await pedirAlCobrador("/canjear-codigo", { codigo: codigoActivo.codigo, caballo: caballos[0] });
-            aviso("aviso_tienda", "¡Listo! Tu caballo " + d.codigo_caballo + " ya está en tu stud" +
-                (d.beca_hasta ? ", con beca hasta el " + fechaLarga(d.beca_hasta) : "") + ".", "bien");
-            aviso("aviso_codigo", "");
-            $("codigo_caballo").value = "";
-            codigoActivo = null;
-            tipoEscogido = "plata";
-            reiniciarCaballos();
-            pintarCompra();
-            cargarStud();
-        } catch (e) {
-            aviso("aviso_tienda", e.message || "No se pudo canjear el código. Intenta de nuevo.", "error");
-        }
-        $("boton_pagar").disabled = false;
-    }
-
-    // ---------- pagar ----------
-    $("boton_pagar").addEventListener("click", async () => {
-        if (!jugador) {
-            // El Marketplace se ve sin entrar; para comprar hace falta la cuenta del juego.
-            $("pantalla_entrada").classList.remove("oculto");
-            $("pantalla_entrada").scrollIntoView({ behavior: "smooth", block: "center" });
-            aviso("aviso_tienda", "Entra con tu cuenta del juego y vuelve a pulsar COMPRAR.");
-            return;
-        }
-        const falta = faltaEscoger();
-        if (falta) { aviso("aviso_tienda", falta, "error"); $("aviso_tienda").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-        $("boton_pagar").disabled = true;
-        if (codigoActivo) { await canjearCodigo(); return; }
-        if (TIPOS_CABALLO[tipoEscogido].gratis) {
-            aviso("aviso_tienda", "Reclamando tu caballo gratis…");
-            try {
-                const r = await fetch(BASE_COBRADOR + "/caballo-gratis", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ idToken: await jugador.getIdToken(), caballo: caballos[0] })
-                });
-                const d = await r.json();
-                if (!d.ok) throw new Error(d.error || "No se pudo reclamar el caballo.");
-                aviso("aviso_tienda", "¡Listo! Tu caballo gratis: " + d.codigo + ". Ya está en tu stud.", "bien");
-                cargarStud();
-                reiniciarCaballos();
-                pintarCompra();
-            } catch (e) {
-                aviso("aviso_tienda", e.message || "No se pudo reclamar el caballo. Intenta de nuevo.", "error");
-            }
-            $("boton_pagar").disabled = false;
-            return;
-        }
-        aviso("aviso_tienda", "Comprando tu caballo…");
-        try {
-            const r = await fetch(BASE_COBRADOR + "/comprar-caballo", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ idToken: await jugador.getIdToken(), tipo: tipoEscogido, caballos: caballos })
-            });
-            const d = await r.json();
-            if (!d.ok) throw new Error(d.error || "No se pudo completar la compra.");
-            aviso("aviso_tienda", (d.codigos.length > 1 ? "¡Listo! Tus caballos: " + d.codigos.join(" y ") + ". Ya están" : "¡Listo! Tu caballo: " + d.codigos[0] + ". Ya está") + " en tu stud.", "bien");
-            cargarStud();
-            $("saldo_gloria").textContent = Number(d.saldo_gloria || 0).toLocaleString("es", { maximumFractionDigits: 2 });
-            reiniciarCaballos();
-            pintarCompra();
-        } catch (e) {
-            aviso("aviso_tienda", e.message || "No se pudo completar la compra. Intenta de nuevo.", "error");
-        }
-        $("boton_pagar").disabled = false;
-    });
 </script>
 <script src="/Tutorial_De_recarga.js"></script>
     <!-- ===== Recuadro "Tu enlace de referido" (7-dic): cualquiera crea su enlace con su apodo y su correo; se guarda en "enlaces_referidos" ===== -->
