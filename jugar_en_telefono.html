@@ -158,7 +158,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
     // En la computadora el juego va dentro de la pagina principal: ella muestra su aviso antes de descargar.
     if(window.parent!==window){try{a=parent.document.querySelector(q==='windows'?'a[href*="BrisasDeGloria_Instalador.exe"]':'a[href*="BrisasDeGloria.apk"]');parent.cerrarJuego();parent.avisoDescarga(a);return;}catch(e){}}
     a=document.createElement('a');
-    if(q==='windows'){a.href='/BrisasDeGloria_Instalador.exe?v=18';a.download='BrisasDeGloria_Instalador_1.8.exe';}
+    if(q==='windows'){a.href='/BrisasDeGloria_Instalador.exe?v=19';a.download='BrisasDeGloria_Instalador_1.9.exe';}
     else{a.href='/BrisasDeGloria.apk?v=19';a.download='BrisasDeGloria_1.9.apk';}
     document.body.appendChild(a);a.click();a.remove();
   };
@@ -215,7 +215,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
     if(gl&&gl.getExtension('WEBGL_compressed_texture_s3tc'))PAQUETE='BrisasDeGloria.pck';
     var suelta=gl&&gl.getExtension('WEBGL_lose_context');if(suelta)suelta.loseContext();}catch(e){}
   new Engine({args:[],canvasResizePolicy:2,executable:'BrisasDeGloria',mainPack:PAQUETE,experimentalVK:true,focusCanvas:false,gdnativeLibs:[],
-    fileSizes:{'BrisasDeGloria_Telefono.pck':62899952,'BrisasDeGloria.pck':57991648,'BrisasDeGloria.wasm':13790961},
+    fileSizes:{'BrisasDeGloria_Telefono.pck':64106608,'BrisasDeGloria.pck':59198304,'BrisasDeGloria.wasm':13790961},
     onProgress:function(a,b){if(b>0){paso(a>=b?T.abre:T.baja+' '+Math.round(a/1e6)+' / '+Math.round(b/1e6)+' MB');barra(60*a/b);}}
   }).startGame().catch(function(e){falla(e&&e.message||e);});
 })();
