@@ -224,6 +224,8 @@ table.doc-table td {
     color: #d1d5db;
 }
 table.doc-table tr:nth-child(even) td { background: #131c2e; }
+/* 1-ene: en el telefono los cuadros se salian de la pantalla; ahora se deslizan dentro de su sitio */
+@media (max-width: 760px) { table.doc-table { display: block; max-width: 100%; overflow-x: auto; } table.doc-table th, table.doc-table td { padding: 9px 8px; font-size: 13px; letter-spacing: 0; } .detalle { min-width: 0; } .tarjeta { min-width: 0; } }
 
 .callout {
     border-left: 3px solid #c5a059;
@@ -988,7 +990,12 @@ footer.wp-footer p.brand {
     </ul>
     <h2 class="sub-title">1. Carreras de Honor (gratis) <span class="estado disponible">Disponible</span></h2>
     <p><strong>Participa, corre, gana y obtén tu equipo gratis.</strong> Sube de liga, haz crecer tu caballo y mejóralo con Centi, la moneda gratis del juego. Cada carrera ganada da Centi, y al subir de liga recibes el equipo completo de tu nueva liga.</p>
+    <h2 class="sub-title">Méritos de la Beta <span class="estado desarrollo">En desarrollo</span></h2>
+    <p>Los méritos son un marcador aparte de Centi y de los puntos del caballo. Cuentan las carreras que corres, las que ganas y las ligas que superas, y se verán en una tabla de posiciones pública. Con los méritos se asignan los 400 caballos de la Edición Fundadora, que pasan a NFT el día del lanzamiento del token. Anotarse es gratis.</p>
+    <h2 class="sub-title">Premiación en $BDG <span class="estado desarrollo">En desarrollo</span></h2>
+    <p>Los jugadores de la Beta tendrán una premiación en $BDG, que sale de la parte de Comunidad y se entrega el mismo día del lanzamiento del token. Sus reglas se publican aquí antes de ponerla en marcha.</p>
     <h2 class="sub-title">2. Jornada de Gloria: 1 Gloria por día <span class="estado desarrollo">En desarrollo</span></h2>
+    <p>La Jornada de Gloria y la Carrera Élite se abren cuando haya jugadores suficientes para competir.</p>
     <p>Desde la Liga Rubí, con 1 Gloria compites todo el día contra jugadores reales, nunca contra la IA. Cada carrera suma puntos y cuentan las carreras oficiales del día; el que más puntos acumula es el 1.º de la jornada. La jornada arranca con un mínimo de 3 jugadores y las recompensas se entregan al cierre del día. Recarga libre: diaria, semanal o mensual (recomendado: 7 Gloria a la semana o 10 de una vez).</p>
     <table class="doc-table">
         <tr><th>Reparto de lo recargado en el día</th><th>%</th></tr>
@@ -1029,7 +1036,7 @@ footer.wp-footer p.brand {
     <h2 class="sub-title">Modelo diario</h2>
     <p>Las carreras oficiales de cada día gastan la condición del caballo. Con un día de descanso, el caballo recupera solo toda su fuerza. <strong>¿Quieres seguir disfrutando de las carreras oficiales? Compite, mejora tu caballo y gana tu equipo.</strong> La comida, los cuidados y el entrenamiento devuelven energía para correr de más el mismo día: entrenar, practicar o divertirse contra la IA.</p>
     <h2 class="sub-title">Puntos y desarrollo del caballo</h2>
-    <p>Las carreras gratis y las de recarga dan puntos; las de recarga dan muchos más puntos. Las recompensas son solo de las competencias con recarga. Los puntos desarrollan al caballo y se suman para las recompensas de fin de temporada.</p>
+    <p>Las carreras gratis y las de recarga dan puntos; las de recarga dan muchos más puntos. Las recompensas en Gloria son solo de las competencias con recarga. Los puntos desarrollan al caballo y se suman para las recompensas de fin de temporada.</p>
     <table class="doc-table">
         <tr><th>Puesto</th><th>Carrera gratis</th><th>Carrera con recarga</th></tr>
         <tr><td>1.º</td><td>10 puntos</td><td>100 puntos</td></tr>
@@ -1084,7 +1091,7 @@ footer.wp-footer p.brand {
 <p>Aquí no gana quien más compra: gana quien mejor compite. El caballo mejora la estrategia, pero nunca sustituye la habilidad.</p>
     <h2 class="sub-title">Caballos del proyecto <span class="estado disponible">Disponible</span></h2>
     <p>Los caballos del proyecto salen por ediciones cerradas. La primera es la Edición Fundadora: 400 caballos. Al agotarse, se anuncia «Espera la próxima edición», y cada nueva edición sale según el comportamiento del juego y de la comunidad. El límite previsto es de 4.000 caballos del proyecto; como en todo juego vivo, las cifras pueden ajustarse para mantener el equilibrio. El jugador elige la raza, le pone el nombre y el caballo recibe un número de registro único e inmutable.</p>
-    <p>Los caballos de la Edición Fundadora llevan un sello permanente y pasan a NFT el día del lanzamiento del token, como reconocimiento a quienes apoyaron el proyecto desde el principio.</p>
+    <p>Los caballos de la Edición Fundadora llevan un sello permanente y pasan a NFT el día del lanzamiento del token, como reconocimiento a quienes apoyaron el proyecto desde el principio. Se asignan a los jugadores con más méritos en la Beta, según el reglamento publicado en Preguntas frecuentes.</p>
     <p>Todo caballo se puede mejorar, sin importar el precio al que se compró, e incluso el caballo gratuito puede volverse competitivo y venderse en el Marketplace.</p>
     <h2 class="sub-title">Caballos y equipo como NFT <span class="estado desarrollo">En desarrollo</span></h2>
     <p>Los caballos y los skins especiales del equipo de carrera pasarán a ser NFT: activos digitales registrados en blockchain que pertenecen al jugador, quien podrá usarlos, venderlos o transferirlos. Los caballos NFT siguen la misma regla que todos: al terminar su vida deportiva, se queman. Cada temporada larga tiene un cupo fijo de NFT, y solo pueden optar los caballos de las ligas más altas. Los skins de venta tienen existencias limitadas por liga y por temporada. Llegarán junto con el token $BDG, previsto para octubre de 2027.</p>
@@ -1234,7 +1241,7 @@ footer.wp-footer p.brand {
         <li>El 20 % de cada comisión se quema y el 80 % vuelve al fondo del ecosistema.</li>
         <li>El $BDG minado queda en la cuenta del juego hasta pasar la revisión antitrampa. El día del lanzamiento estará disponible el 10 %.</li>
     </ul>
-    <p>Red prevista: BNB Chain, la misma red en la que ya se hacen las recargas del juego. Fecha estimada: octubre de 2027, sujeta al crecimiento de la comunidad. La creación del token no depende de terceros; su listado en exchanges centralizados no está garantizado y dependerá de cada plataforma.</p>
+    <p>Red prevista: BNB Chain, la misma red en la que ya se hacen las recargas del juego. Fecha estimada: octubre de 2027. Según el crecimiento de la comunidad, puede adelantarse o ajustarse. La creación del token no depende de terceros; su listado en exchanges centralizados no está garantizado y dependerá de cada plataforma.</p>
 
     <h2 class="sub-title">Por qué Gloria y Centi fuera de blockchain</h2>
     <p>Así no se pagan comisiones por cada movimiento dentro del juego, y quien no maneja criptomonedas puede jugar, ganar y gastar sin necesidad de una wallet.</p>
@@ -1258,7 +1265,7 @@ footer.wp-footer p.brand {
         <tr><th>Fase</th><th>Estado</th><th>Contenido</th></tr>
         <tr><td>Fase 1 — Desarrollo</td><td><span style="color:#c5a059;">● Completada</span> — septiembre y octubre de 2026</td><td>Pruebas de rendimiento y mecánicas; versiones web, Android y Windows</td></tr>
         <tr><td>Fase 2 — Pruebas cerradas</td><td><span style="color:#c5a059;">● Completada</span> — noviembre de 2026</td><td>Desafío Multijugador, clima, noche y condición de pista, comunidad en Discord, Marketplace con el Caballo Retador</td></tr>
-        <tr><td>Fase 3 — Beta Pública</td><td><span style="color:#c5a059;">● En curso</span> — desde el 1 de diciembre de 2026</td><td>Grados de dificultad, primera temporada con recompensas, carreras de 1 Gloria, becas y Marketplace completo</td></tr>
+        <tr><td>Fase 3 — Beta Pública</td><td><span style="color:#c5a059;">● En curso</span> — desde el 1 de diciembre de 2026</td><td>Grados de dificultad, méritos con tabla de posiciones, becas y Marketplace. La Jornada de Gloria y la Carrera Élite se abren cuando haya jugadores suficientes</td></tr>
         <tr><td>Fase 4 — Prelanzamiento del $BDG</td><td><span style="color:#c5a059;">● En curso</span> — desde diciembre de 2026</td><td>Lista de prelanzamiento abierta: los primeros en anotarse quedan registrados para el lanzamiento. Edición Fundadora de 400 caballos</td></tr>
         <tr><td>Fase 5 — Patrocinadores</td><td><span style="color:#c5a059;">● En curso</span> — desde diciembre de 2026</td><td>Espacios para marcas en el hipódromo, abiertos para Patrocinadores Fundadores: curvas, partida y llegada. Más adelante, copas patrocinadas</td></tr>
         <tr><td>Fase 6 — Blockchain</td><td><span style="color:#6b7280;">● Pendiente</span> — prevista para octubre de 2027, sujeta al crecimiento de la comunidad</td><td>Token $BDG en BNB Chain (red prevista), caballos y skins especiales como NFT, y cría NFT con Triple Corona y Copa de Criadores</td></tr>
