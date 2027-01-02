@@ -10,6 +10,7 @@
   gtag('config', 'G-J8PNZQ5K3D');
 </script>
     <meta charset="UTF-8">
+    <script src="/idiomas/idioma.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brisas de Gloria</title>
     <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
@@ -380,10 +381,10 @@
     <style>
         /* ===== Página principal nueva (14-dic-2026) — valores ajustables ===== */
         :root { --v2-dorado:#d4a94a; --v2-dorado-claro:#f3e5ab; --v2-vino:#5a1624; --v2-vino-oscuro:#2a0910; --v2-negro:#120508; --v2-suave:#c9b8a0;
-                --v2-portada-alto:440px; --v2-titulo-tamano:42px; --v2-encabezado-color:#ffd84a; --v2-encabezado-tamano:32px; --v2-boton-jugar-tamano:30px; --v2-mistud-color:#b8953a; }
+                --v2-portada-alto:440px; --v2-titulo-tamano:min(42px,3.2vw); --v2-encabezado-color:#ffd84a; --v2-encabezado-tamano:32px; --v2-boton-jugar-tamano:30px; --v2-mistud-color:#b8953a; }
         body.pagina-v2 { background:linear-gradient(180deg,var(--v2-vino-oscuro),var(--v2-negro) 60%,var(--v2-vino-oscuro)); }
         .v2-portada { position:relative; height:var(--v2-portada-alto); background:var(--v2-vino-oscuro) url(/Ejemplar_Fundador_1_Full.jpg) -100px center/auto 100% no-repeat; border-bottom:4px solid var(--v2-dorado); border-radius:0 0 50% 50%/0 0 60px 60px; overflow:hidden; }
-        .v2-portada::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(18,5,8,0) 0%,rgba(18,5,8,0) 36%,rgba(42,9,16,.9) 48%,var(--v2-vino-oscuro) 53.5%); }
+        .v2-portada::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(18,5,8,0) 0%,rgba(18,5,8,0) min(36%,490px),rgba(42,9,16,.9) min(48%,620px),var(--v2-vino-oscuro) min(53.5%,670px)); }
         .v2-portada-interior { position:absolute; right:3%; top:22px; width:44%; text-align:center; }
         .v2-titulo-oro { font-family:'Cinzel Decorative','Cinzel',serif; font-weight:900; font-size:var(--v2-titulo-tamano); line-height:1.1; white-space:nowrap; background:linear-gradient(180deg,#fff1b8 0%,#f0c868 35%,#b07c28 55%,#e8bf62 75%,#8a5a18 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 2px rgba(0,0,0,.9)); margin:0; }
         .v2-frase { font-family:'Montserrat',sans-serif; font-size:18px; font-weight:700; color:#f5ecd9; margin:10px 0 16px; text-shadow:0 2px 8px #000; }
@@ -555,7 +556,7 @@
                 catch (e) { $("aviso_enlace_referido").textContent = "Copia tu enlace: " + enlace; }
             };
             $("boton_compartir_enlace_referido").onclick = () => {
-                if (navigator.share) { navigator.share({ title: "Brisas de Gloria", text: "Juega gratis a Brisas de Gloria:", url: enlace }).catch(() => {}); }
+                if (navigator.share) { navigator.share({ title: "Brisas de Gloria", text: (window.bdgTexto || String)("Juega gratis a Brisas de Gloria:"), url: enlace }).catch(() => {}); }
                 else { $("boton_copiar_enlace_referido").click(); }
             };
             if (!navigator.share) { $("boton_compartir_enlace_referido").style.display = "none"; }
@@ -856,7 +857,7 @@
         function compartirJuego() {
             var datos = {
                 title: 'Brisas de Gloria',
-                text: 'Videojuego 3D: juega gratis y compite por grandes premios con tu habilidad.',
+                text: (window.bdgTexto || String)('Videojuego 3D: juega gratis y compite por grandes premios con tu habilidad.'),
                 url: ENLACE_JUEGO
             };
             if (navigator.share) {

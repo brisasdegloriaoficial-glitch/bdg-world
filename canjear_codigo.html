@@ -9,6 +9,7 @@
   Con canjear_codigo.html#BDG-R-... el código llega ya escrito (se borra de la dirección al abrir).
 -->
 <meta charset="UTF-8">
+<script src="/idiomas/idioma.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <title>Canjea tu código · Brisas de Gloria</title>
@@ -21,7 +22,7 @@
 html,body { margin:0; }
 body { min-height:100vh; background:radial-gradient(90% 60% at 50% 0,#4a121f 0,var(--fondo) 70%); color:var(--crema); font:500 16px/1.45 'Montserrat',sans-serif; padding:14px 14px 40px; }
 .hoja { max-width:860px; margin:0 auto; }
-.arriba { display:flex; justify-content:space-between; gap:12px; font-size:14px; }
+.arriba { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; }
 .arriba a { color:var(--amarillo); text-decoration:none; font-weight:700; }
 h1 { margin:10px 0 14px; text-align:center; color:var(--amarillo); font:800 clamp(24px,5vw,36px) 'Cinzel',serif; }
 .pasos { display:flex; gap:6px; margin:0 0 16px; padding:0; list-style:none; }
@@ -65,7 +66,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
 </head>
 <body>
 <div class="hoja">
-    <div class="arriba"><a href="/">← Inicio</a><span id="quien"></span></div>
+    <div class="arriba"><a href="/">← Inicio</a><span id="quien" style="margin-left:auto;text-align:right;overflow-wrap:anywhere"></span><span data-idioma></span></div>
     <h1>Canjea tu código</h1>
     <ol class="pasos" id="pasos"><li><b>1</b>Tu cuenta</li><li><b>2</b>Tu código</li><li><b>3</b>Tu caballo</li><li><b>4</b>Color y nombre</li><li><b>5</b>¡Listo!</li></ol>
     <div class="gloria"><img src="/Gloria_BrisasDeGloria.jpg" alt="Gloria"><div class="nube" id="nube" aria-live="polite">Un momento…</div></div>
@@ -248,7 +249,7 @@ input { width:100%; padding:14px; border-radius:10px; border:2px solid var(--bor
             const s = await pedir("/mi-stud", {});
             await pedir("/guardar-stud", { nombre: s.nombre, colores: s.colores, equipo: s.equipo, pelajes: { [numero]: color }, nombres: nombre ? { [numero]: nombre } : {} });
             $("foto_final").src = foto(raza);
-            const f = codigo.beca_hasta ? new Date(codigo.beca_hasta).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }) : "";
+            const f = codigo.beca_hasta ? new Date(codigo.beca_hasta).toLocaleDateString(window.bdgIdioma || "es", { day: "numeric", month: "long", year: "numeric" }) : "";
             $("resumen_final").textContent = (nombre || codigo.caballo) + " · " + nombreRaza(raza) + " " + color + " · " + codigo.versatilidad + (f ? " · beca hasta el " + f : "");
             ir(5);
         } catch (e) {

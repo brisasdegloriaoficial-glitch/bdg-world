@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+    <script src="/idiomas/idioma.js?v=1" data-sin-boton></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Jugar Brisas de Gloria en el teléfono</title>
 <meta name="robots" content="noindex">
@@ -145,7 +146,7 @@ h1{margin:0 0 10px;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spaci
 <script src="BrisasDeGloria.js"></script>
 <script>
 (function(){
-  var ES=/^es/i.test(navigator.language||'es');
+  var ES=window.bdgIdioma?window.bdgIdioma==='es':/^es/i.test(navigator.language||'es');
   var T=ES?{baja:'Descargando el juego',abre:'Abriendo el juego…',carga:'Preparando la pista',arma:'Sacando los caballos a la pista…',nota:'La primera vez tarda un poco. Deja esta pantalla abierta.',empezar:'EMPEZAR',gira:'Gira tu teléfono para correr. Si no gira, activa el giro automático.',falla:'Este teléfono no pudo abrir el juego en el navegador. Con la aplicación sí lo puedes jugar.',fallaI:'Este teléfono no pudo abrir el juego en el navegador. Ábrelo en una computadora: www.brisasdegloria.com',salir:'Volver a la página',app:'DESCARGAR'}
     :{baja:'Downloading the game',abre:'Opening the game…',carga:'Preparing the track',arma:'Bringing the horses to the track…',nota:'The first time takes a while. Keep this screen open.',empezar:'START',gira:'Turn your phone sideways to ride. If it does not turn, switch on auto-rotate.',falla:'This phone could not open the game in the browser. You can play it with the app.',fallaI:'This phone could not open the game in the browser. Open it on a computer: www.brisasdegloria.com',salir:'Back to the page',app:'DOWNLOAD'};
   window.bdgPrueba=function(n){cuenta(n);};
